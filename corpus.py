@@ -34,6 +34,10 @@ ROOT_CANDIDATES = [
     ("rustide", ["rustide"]),
 ]
 ROOTS = [(repo, cands[0]) for repo, cands in ROOT_CANDIDATES]
+# rustide is a tiny sandbox-only example repo (1 unique .rs); it does
+# not exist on Joel's box, where RustyIDE is the real folder. Absence
+# is expected there, so it never triggers the missing-repos warning.
+OPTIONAL_REPOS = {"rustide"}
 
 
 def resolve_roots(workspace=None):
@@ -56,13 +60,22 @@ def scan(workspace=None):
     ws = workspace or WORKSPACE
     entries, seen, dupes = [], {}, []
     roots = resolve_roots(ws)
-    missing = [r for r, rel in roots.items() if rel is None]
+    missing = [r for r, rel in roots.items()
+               if rel is None and r not in OPTIONAL_REPOS]
     if missing:
         print(f"WARNING missing repos under {ws}: {missing} "
               f"(skipped; check folder names)", flush=True)
+    claimed = {}  # realpath -> repo, so a symlink alias (e.g. a
+    # rustide -> RustyIDE link) is not scanned a second time
     for repo, rel_root in roots.items():
         if rel_root is None:
             continue
+        real = os.path.realpath(os.path.join(ws, rel_root))
+        if real in claimed:
+            print(f"note: {repo} ({rel_root}) is the same folder as "
+                  f"{claimed[real]}; scanned once", flush=True)
+            continue
+        claimed[real] = repo
         root = os.path.join(ws, rel_root)
         paths = []
         for dirpath, dirnames, filenames in os.walk(root):

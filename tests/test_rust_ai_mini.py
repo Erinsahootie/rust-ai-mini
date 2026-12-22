@@ -2,7 +2,7 @@ import json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-from corpus import PLUTO_SHARE_CAP, build_manifest
+from corpus import PLUTO_SHARE_CAP, build_manifest, scan
 from train_rust import (BPE_VOCAB, CFG, DOC_SEP, FIM_SPAN, MID, PRE, SUF,
                         TARGET, FimBPE, fim_sequence)
 from model2 import init_params
@@ -60,3 +60,21 @@ def test_fim_sequence_invariants():
     prefix, suffix, middle = seq[1:suf_at], seq[suf_at + 1:mid_at], \
         seq[mid_at + 1:-1]
     assert np.array_equal(np.concatenate([prefix, middle, suffix]), span)
+
+
+def test_scan_optional_rustide_and_symlink_alias(tmp_path=None):
+    # Joel's box layout: RustyIDE present, no rustide folder, and a
+    # rustide -> RustyIDE symlink left from the first AIO check.
+    # Neither may warn-as-missing nor double-scan RustyIDE.
+    import tempfile
+    with tempfile.TemporaryDirectory() as ws:
+        os.makedirs(os.path.join(ws, "RustyIDE"))
+        with open(os.path.join(ws, "RustyIDE", "a.rs"), "w") as f:
+            f.write("fn a() {}\n")
+        entries, dupes = scan(ws)
+        assert [e["repo"] for e in entries] == ["RustyIDE"]
+        os.symlink(os.path.join(ws, "RustyIDE"),
+                   os.path.join(ws, "rustide"))
+        entries, dupes = scan(ws)
+        assert [e["repo"] for e in entries] == ["RustyIDE"]
+        assert dupes == []

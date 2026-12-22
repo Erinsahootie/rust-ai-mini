@@ -23,7 +23,7 @@ Repo `Erinsahootie/rust-ai-mini` was created by Erin 2026-12-22
 Corpus repos must sit under `/media/infektedpc/1TB/Workspace/`
 (directly, or under `infektedpc/` — both auto-detected):
 `pluto rustos RustyIDE risky-riscv-emulator rustv tok-ui
-pluto-android rustide`. Missing ones are skipped with a warning,
+pluto-android`. Missing ones are skipped with a warning,
 but pluto/rustos/RustyIDE/risky/rustv should all be there.
 Nothing is copied; the manifest reads them in place.
 

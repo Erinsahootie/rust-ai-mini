@@ -24,7 +24,7 @@ echo "workspace (repos): $WS"
 command -v python3 >/dev/null || fail "python3 not found"
 python3 -c "import numpy; print('numpy', numpy.__version__)" \
   || fail "numpy missing: python3 -m pip install --user numpy"
-for repo in pluto rustos RustyIDE risky-riscv-emulator rustv tok-ui pluto-android rustide; do
+for repo in pluto rustos RustyIDE risky-riscv-emulator rustv tok-ui pluto-android; do
   if [ -d "$WS/$repo" ] || [ -d "$WS/infektedpc/$repo" ]; then
     echo "repo ok: $repo"
   else
