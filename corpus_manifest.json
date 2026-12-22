@@ -1,0 +1,6113 @@
+{
+ "workspace": "/home/hatch/workspace",
+ "roots": {
+  "pluto": "infektedpc/pluto",
+  "rustos": "infektedpc/rustos",
+  "RustyIDE": "infektedpc/RustyIDE",
+  "risky": "infektedpc/risky-riscv-emulator",
+  "rustv": "infektedpc/rustv",
+  "tok-ui": "tok-ui",
+  "pluto-android": "pluto-android",
+  "rustide": "rustide"
+ },
+ "exclude_dirs": [
+  ".git",
+  "build",
+  "deps",
+  "dist",
+  "extern",
+  "node_modules",
+  "target",
+  "third-party",
+  "vendor"
+ ],
+ "unique_files": 665,
+ "total_chars": 26558893,
+ "duplicates_dropped": [
+  {
+   "repo": "rustide",
+   "path": "rustide/examples/hello-world/src/f_main_ui.rs",
+   "duplicate_of": "infektedpc/RustyIDE/examples/hello-world/src/f_main_ui.rs"
+  }
+ ],
+ "probe_repo": "rustv",
+ "pluto_share_cap": 0.3,
+ "target_shares": {
+  "pluto": 0.3,
+  "rustos": 0.3071,
+  "RustyIDE": 0.2233,
+  "risky": 0.1651,
+  "tok-ui": 0.0027,
+  "pluto-android": 0.0019,
+  "rustide": 0.0
+ },
+ "summary": {
+  "pluto": {
+   "files": 215,
+   "chars": 14686597,
+   "train_files": 204,
+   "held_files": 11,
+   "probe_files": 0,
+   "train_chars": 14266574,
+   "held_chars": 420023,
+   "probe_chars": 0
+  },
+  "rustos": {
+   "files": 284,
+   "chars": 4688370,
+   "train_files": 270,
+   "held_files": 14,
+   "probe_files": 0,
+   "train_chars": 4539553,
+   "held_chars": 148817,
+   "probe_chars": 0
+  },
+  "RustyIDE": {
+   "files": 49,
+   "chars": 3334731,
+   "train_files": 47,
+   "held_files": 2,
+   "probe_files": 0,
+   "train_chars": 3300770,
+   "held_chars": 33961,
+   "probe_chars": 0
+  },
+  "risky": {
+   "files": 54,
+   "chars": 2933696,
+   "train_files": 51,
+   "held_files": 3,
+   "probe_files": 0,
+   "train_chars": 2440397,
+   "held_chars": 493299,
+   "probe_chars": 0
+  },
+  "rustv": {
+   "files": 57,
+   "chars": 847915,
+   "train_files": 0,
+   "held_files": 0,
+   "probe_files": 57,
+   "train_chars": 0,
+   "held_chars": 0,
+   "probe_chars": 847915
+  },
+  "tok-ui": {
+   "files": 3,
+   "chars": 39648,
+   "train_files": 3,
+   "held_files": 0,
+   "probe_files": 0,
+   "train_chars": 39648,
+   "held_chars": 0,
+   "probe_chars": 0
+  },
+  "pluto-android": {
+   "files": 2,
+   "chars": 27396,
+   "train_files": 2,
+   "held_files": 0,
+   "probe_files": 0,
+   "train_chars": 27396,
+   "held_chars": 0,
+   "probe_chars": 0
+  },
+  "rustide": {
+   "files": 1,
+   "chars": 540,
+   "train_files": 1,
+   "held_files": 0,
+   "probe_files": 0,
+   "train_chars": 540,
+   "held_chars": 0,
+   "probe_chars": 0
+  }
+ },
+ "files": [
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/address_glow.rs",
+   "sha256": "e478485150d1db3122a9ad113ae90b16181c9ffe627eb601a29c9e28f8b0e4f7",
+   "chars": 29669,
+   "lines": 718,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/cli.rs",
+   "sha256": "d185c49099f105045c18ff6ae2c92426fa34f3362712ac68353df319a8897e64",
+   "chars": 31872,
+   "lines": 761,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/compositor.rs",
+   "sha256": "4abecf5fa82920e460024c23949c56ce540564eed1f0fbfc3eed21a7e9fda7bc",
+   "chars": 281,
+   "lines": 7,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/embed_host.rs",
+   "sha256": "9aedf90e99298d219d788ce0161a65647cd74e81d0492f924558b65c24dfe399",
+   "chars": 2586,
+   "lines": 81,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/extensions.rs",
+   "sha256": "dab843a9220e8372ad071bebbcfd613bf67e698cedf1e5bae38971fc1ac7b51e",
+   "chars": 13229,
+   "lines": 377,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/lib.rs",
+   "sha256": "7a770fee5a6bd47f0fa55a2b336b29720e09494efd5db045adc759ff0adb56ce",
+   "chars": 913249,
+   "lines": 20811,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/main.rs",
+   "sha256": "0c0021ef772fdea3b480240e44757196b6c916b4e4e82cf775ac6df2a307a097",
+   "chars": 132,
+   "lines": 6,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/shell_theme.rs",
+   "sha256": "895445013be3c7bed121bbc171507649ca9c4a4d838204972b9facdfeba7f013",
+   "chars": 4149,
+   "lines": 96,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/src/viewport.rs",
+   "sha256": "5308e0c9c40d1a956986c66bcd4ca717950f520988173495f8c8321e9b971c8c",
+   "chars": 27061,
+   "lines": 697,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/tests/frame_stage4.rs",
+   "sha256": "695baae35573bfa6205b5acae1163ec44596003445bd146797733a3f5a33e7ef",
+   "chars": 4906,
+   "lines": 91,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/tests/record131_no_tab_anim.rs",
+   "sha256": "fdc89339dc1548eb06842906437fd180169d936fed855b636bbb04064a004042",
+   "chars": 2393,
+   "lines": 81,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/tests/record134_header_tabs.rs",
+   "sha256": "17e0f0ab71992dfec69c668fd7edc06e602c8952d794b6479b8e954a8ee3a894",
+   "chars": 6200,
+   "lines": 164,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/tests/record135_window_geometry.rs",
+   "sha256": "605df791011005746a6d5e57d6f7f37a1ee6915a134f1400c9bc2209f262adca",
+   "chars": 4742,
+   "lines": 142,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-browser/tests/renderer_process_spawn.rs",
+   "sha256": "52c2145ca99933c6ea5bbecd9f14bc4936fb4ab98f62e5f29e7cb22770f2d5e9",
+   "chars": 26463,
+   "lines": 635,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-cli-core/src/lib.rs",
+   "sha256": "d24e700c37ea8517667084068f735770a3b10f72d9f37eb1776759a8f363caa5",
+   "chars": 23252,
+   "lines": 740,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-cli/src/main.rs",
+   "sha256": "d79af71fbd25d02cac80c01b8d0f8318570dffce782aefc0816bf4294d627165",
+   "chars": 2735,
+   "lines": 77,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-css/src/lib.rs",
+   "sha256": "8cb3815631533b185f97335b627a1e2b06cadfd2a7fb90ca37a42914f06e1834",
+   "chars": 566045,
+   "lines": 14758,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-embed/src/compositor.rs",
+   "sha256": "1c0f7f20a0e5ebc97b83d860c5ec57a7de860898fd7cefbf176ead59cc5ba73d",
+   "chars": 31311,
+   "lines": 785,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-embed/src/lib.rs",
+   "sha256": "46fb106ab8ddcff606d363286132da42412a6125beebeb30248bf2f4fe40b840",
+   "chars": 19884,
+   "lines": 518,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-embed/src/scrollbar.rs",
+   "sha256": "50f6637ecd0e20db58076ae1be80b18c39b90f92c231ac6b2e85031a78d2c94c",
+   "chars": 9010,
+   "lines": 229,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/examples/tok_live_smoke.rs",
+   "sha256": "2bd1cae139a0bff1f2292109d5618ab5f8d23949e43fa0f77b626ffb4a9be23f",
+   "chars": 8321,
+   "lines": 213,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/atomic.rs",
+   "sha256": "c128596c411000694e06dfe2bbe0f0e2f72fb5917c51657a2f180f20286e5453",
+   "chars": 5388,
+   "lines": 147,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/bookmarks.rs",
+   "sha256": "6fd0e732ab01f4db054d5883ecedc8101f277315c92e86022780ec6cd0c01344",
+   "chars": 48836,
+   "lines": 1281,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/broker.rs",
+   "sha256": "0019f9bd929809f310310af5fb868b9741aab74a6324e4c875d4ba7a8189dcde",
+   "chars": 93420,
+   "lines": 2148,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/cookies.rs",
+   "sha256": "985230fa6985508fb15f86cb3185bee585bbe1d0ac69301d66c7384a58d25e8f",
+   "chars": 14654,
+   "lines": 369,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/downloads.rs",
+   "sha256": "f62b45ff64c147956b913fcc1a318963d4545ac663eb3ef3ff7878b7aa2fa148",
+   "chars": 75185,
+   "lines": 1932,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/frames.rs",
+   "sha256": "2ebba0500c1bde305b35c6b60af74876fe607f9faf916064f3173cc9c0e8a7c4",
+   "chars": 41222,
+   "lines": 1147,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/frozen.rs",
+   "sha256": "a697d61d553f4059d5ac53ae95569f5db7f3a15ab9d0ea1049f9391a7489a63a",
+   "chars": 12044,
+   "lines": 324,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/headless.rs",
+   "sha256": "b3d78aa3bc9fa1592b0ebe27fcbb688802ca7858487c97a39ba7cda875c2ada5",
+   "chars": 41571,
+   "lines": 1007,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/history.rs",
+   "sha256": "9aad0237ebbeebb61ce108cbc2c1493563382a7bfeddf1c46fcf549fd32b403c",
+   "chars": 21425,
+   "lines": 565,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/images.rs",
+   "sha256": "6a6b92bc877ef27414347cfd060cf50e0a4e88b30de779f9032fd7d44d07cfbc",
+   "chars": 52612,
+   "lines": 1314,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/indexed_db.rs",
+   "sha256": "432d40b7b25276451ced05830edd4c5a228da66d10ae4c3e75daa98954c28d68",
+   "chars": 12786,
+   "lines": 342,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/js_host.rs",
+   "sha256": "4b7a4e08c61f39dc7ed7f3fdfb0873d4303760b934b17c0a852829cc12a50733",
+   "chars": 352412,
+   "lines": 8605,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/lib.rs",
+   "sha256": "ffc3904dae47fc0f2bfa87d6f7961dfe373b9106aa8f67e7d9b80db98ba3ea39",
+   "chars": 5305,
+   "lines": 130,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/observers.rs",
+   "sha256": "690907eb951caf3221dc8657e47e9b4887f23b081563171595cbe5062d9270be",
+   "chars": 21789,
+   "lines": 523,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/page.rs",
+   "sha256": "0247b191f66be3cc625422cfefd2b3a729db14f8ad49064b9e8d5e9cb3035099",
+   "chars": 277127,
+   "lines": 6296,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/permissions.rs",
+   "sha256": "977ec9d4d74f6b6a4adf88b07d7c6cbe62fea0e35f797d4a200a8aa8282d008d",
+   "chars": 27130,
+   "lines": 794,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/renderer.rs",
+   "sha256": "eae98a1337b8eb848158aa10d37de539bfe6f855b827d9deb316847e844eeeeb",
+   "chars": 992989,
+   "lines": 22594,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/renderer_process.rs",
+   "sha256": "5ae5d80dd1366b63df08f5bb7d50b1570fd980d4a178a830175f280baa8981c3",
+   "chars": 114640,
+   "lines": 2899,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/security.rs",
+   "sha256": "6fec0bbb0e4187a4739da340b25f837039e07ce90da6656c0dd8f062410873af",
+   "chars": 20405,
+   "lines": 537,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/service_worker.rs",
+   "sha256": "732ab43754aae7c0d1cffbdf802aa01d65b1bcaa460d3271c591516abf55fac3",
+   "chars": 26870,
+   "lines": 674,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/storage.rs",
+   "sha256": "6e23c1cf7c076bb187d1e6ad85d5194e771936e44aec692fa17830b4b429d6e8",
+   "chars": 69854,
+   "lines": 1842,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/src/zoom.rs",
+   "sha256": "6d53e366f4b09a959007253d7209ec94db923327084713390ba391c57191b090",
+   "chars": 11129,
+   "lines": 303,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-engine/tests/tok_production.rs",
+   "sha256": "feb531ae79bdfc1186439cab091f1a4acf69f6b79443e321e0301009ac2d7d8b",
+   "chars": 10839,
+   "lines": 283,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext-sample/src/lib.rs",
+   "sha256": "be2e667b41ff824403eee626eac8c61fcd3ef16d83c9ed99367a41f306524c53",
+   "chars": 1598,
+   "lines": 54,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext-sdk/src/lib.rs",
+   "sha256": "ce4a6aa3f1067d12514afff73cf62f0f1266eb41b75b5cd7a31bc064d552e5ec",
+   "chars": 9074,
+   "lines": 281,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext-ua-switcher/src/lib.rs",
+   "sha256": "8c23a702735b3c57e6fc4ec0b67a08662882b8f7845f928af2a4b0dff997e492",
+   "chars": 8953,
+   "lines": 290,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext/src/bin/pluto-ext.rs",
+   "sha256": "cac1d38dabd1eab2d3a75c7d1ae3d98e0444f55da135a53e4c8e485f5d001da0",
+   "chars": 11978,
+   "lines": 343,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext/src/host.rs",
+   "sha256": "fda8b20d8a4b909cedbbe72fdda092e7cd419702225163145cc3bae00bc0ff5a",
+   "chars": 27896,
+   "lines": 820,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext/src/lib.rs",
+   "sha256": "ac2751ab8e8ef3333db313a695926482b5749b74337c0e384ca5c3f62acfdf74",
+   "chars": 1108,
+   "lines": 30,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext/src/manifest.rs",
+   "sha256": "fcaaf358c02205402d92582e731502d221893aa573f46397a22d1df4defefd57",
+   "chars": 11056,
+   "lines": 292,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext/src/popup.rs",
+   "sha256": "035688e9d14571a42ba16594a690898235a70e3e187e5feaa961060e6eb78c56",
+   "chars": 5992,
+   "lines": 193,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ext/tests/host.rs",
+   "sha256": "a8600b927877b249c81f57bec34628633703761fdb42f1dac5f5b12e499a33b4",
+   "chars": 28096,
+   "lines": 763,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/build.rs",
+   "sha256": "270f1291f1c8c9931a9a7b0d60b76e74837f9d30a330db638122ec0252cdf26e",
+   "chars": 5334,
+   "lines": 141,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/builder.rs",
+   "sha256": "19efc174b1f4c1d499cbdd79611a2251b54f2d76355e87dd6794327c78a937dc",
+   "chars": 208150,
+   "lines": 4946,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/entities.rs",
+   "sha256": "4767792f3e9210523999e2381fb904bf4799dd31975a97ae243f0adc62150ccc",
+   "chars": 2375,
+   "lines": 70,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/lib.rs",
+   "sha256": "c8c950054518de6b7ac6c2907ba9c8e6bbe3b7955af226f8b5cd6025c3986fb3",
+   "chars": 184664,
+   "lines": 4537,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/observers.rs",
+   "sha256": "176f6c78305923a5bd74fad9420f6af225985eb6f94dc134f2aabbfb3acea2bc",
+   "chars": 15882,
+   "lines": 404,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/scanner.rs",
+   "sha256": "027d092b59f7830aae4a7eeb0c150d5240c3d9acacf18493a90b4eddfa6fb578",
+   "chars": 95657,
+   "lines": 2226,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/scripts.rs",
+   "sha256": "1c7dc2b68a97983152d4c39965346f81b10a13eae526f21f7ef373acc3bdff6e",
+   "chars": 37435,
+   "lines": 1050,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/serialize.rs",
+   "sha256": "b46483214600b215803a7acad88366bba51248e3af5d4fc59aa0f6ab59a98063",
+   "chars": 7157,
+   "lines": 196,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/streaming.rs",
+   "sha256": "986ee0cacad39998092db7621f9909c4a31ec0a3709ccfea6d9980beb52d9da3",
+   "chars": 67323,
+   "lines": 1616,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/src/tokenizer.rs",
+   "sha256": "16abd5df90214bad3f69f817607afb48c7c97fc40637382c56bc572eacf6b612",
+   "chars": 87024,
+   "lines": 2217,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/tests/html5lib.rs",
+   "sha256": "5b1596ab000d39e5e5c3d278dd52fb4a23da27cf4b9277368946fec5d4723bb4",
+   "chars": 15760,
+   "lines": 430,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/tests/round2_perf.rs",
+   "sha256": "3486539778ab47958cbccacef93e8de1b7f254940cd1bd0735f07abbd7f1a180",
+   "chars": 10876,
+   "lines": 280,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-html/tests/tokenizer.rs",
+   "sha256": "749006d5fac8203a6c53688a2f00bab86df9bd4cbc88d44711986328bc64e488",
+   "chars": 19873,
+   "lines": 534,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ipc/src/lib.rs",
+   "sha256": "69e81eb5ab0300b86889adcdf8e54a090f50a351620ba20eb743a232ac3c2f1d",
+   "chars": 138422,
+   "lines": 3129,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-ipc/src/transport.rs",
+   "sha256": "f9d522317e050981f9a2fc268f67ba720b25676f79f0517fc8df79d5966d381c",
+   "chars": 42689,
+   "lines": 983,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/build.rs",
+   "sha256": "4ae044b9151014531fee80fdbbbf6ab30bfa8d92f1b19b5a6ba73656b70f5ac8",
+   "chars": 39338,
+   "lines": 1031,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/examples/tok_bench.rs",
+   "sha256": "80264e5ef623c17e9222fb213198459b8573505a91867caa848eae42a702e0ac",
+   "chars": 2748,
+   "lines": 76,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/examples/tok_install_cost.rs",
+   "sha256": "5ef700cbae917b730a715f65e06dde019c811572505cd828312b9cfc2eac5487",
+   "chars": 3519,
+   "lines": 101,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/examples/tok_worker_host.rs",
+   "sha256": "1133f8f071c9034040e8c67d13747b6b532955d4a759a28893a0a57f7f9d791c",
+   "chars": 524,
+   "lines": 15,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/activation.rs",
+   "sha256": "24943a6cd1fc056d40ea65c6a448279021a7439fcfe0b6dff86b1c740a96411b",
+   "chars": 7319,
+   "lines": 199,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/api178.rs",
+   "sha256": "04605bf493dd7ada90011cb78ca00e66b64c32830263930cd6331ec3d1f0ea5a",
+   "chars": 19037,
+   "lines": 402,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/blob.rs",
+   "sha256": "af6cb87b16a2c4ada078c3de6ff785a032d0c7a4c579a49f79da0076519edfb9",
+   "chars": 17814,
+   "lines": 482,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/broadcast.rs",
+   "sha256": "548d6deb41b0798018d4ae2fbecc761f2ba32a29c23c7278b4aba009ea9d4855",
+   "chars": 6676,
+   "lines": 177,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/custom_elements.rs",
+   "sha256": "8bd6384319f426f7f6a4734ef3583e8ccb65869063b654bff927be70c63eea77",
+   "chars": 23432,
+   "lines": 657,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/dom.rs",
+   "sha256": "893f7acd117215b8b5d267d527ac3a98d927358140159d1a3b34b0981d3f68c5",
+   "chars": 462728,
+   "lines": 11642,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/events.rs",
+   "sha256": "2762e51e3a8d5d163a22747cd8762896b70e4af27f72452f48c3c218a255ee9c",
+   "chars": 97081,
+   "lines": 2356,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/eventsource.rs",
+   "sha256": "e550f308a80a414a358e00d8cf39f7d7901959818a94e45568cff54e5203b157",
+   "chars": 29375,
+   "lines": 794,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/fetch.rs",
+   "sha256": "5bb9d3291826fb6998ce6221b27fefa147a0ce92148333e7ac4c4f017ea8c658",
+   "chars": 136995,
+   "lines": 3535,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/fonts.rs",
+   "sha256": "4067efce5a96caba9fb43f4cadca11c7b327e5d36a696686ecf1826d979c29ac",
+   "chars": 11089,
+   "lines": 311,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/forms.rs",
+   "sha256": "1e1ad25b4486a0a50007cedd554c55606555ad9ad266ea861e15a4b2052baefa",
+   "chars": 50634,
+   "lines": 1258,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/history.rs",
+   "sha256": "0d99f2dfd45f07d73621da8b6d322c3fb64f281cdd700caeba57ef8860409fac",
+   "chars": 9690,
+   "lines": 255,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/host_completion.rs",
+   "sha256": "cd9c0661f73a2d00fa7111789a3741fab3b3830084880598c373ec5e15aced26",
+   "chars": 19609,
+   "lines": 515,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/indexed_db.rs",
+   "sha256": "f700d05143a75381840eaf7a541f1958c2e6a2186e9d2a506b0bc42a29fc301d",
+   "chars": 12431,
+   "lines": 349,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/media.rs",
+   "sha256": "cd72d4f3f6c7eed445c006ddb39108438be03592cbf9bd6e12e3577769d8bfb9",
+   "chars": 59762,
+   "lines": 1621,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/mod.rs",
+   "sha256": "89539dbad45b39fc052a9d964e4df52797ac8bf24c5adef43409ee046e5b2571",
+   "chars": 59176,
+   "lines": 1302,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/mse.rs",
+   "sha256": "d008d8f4857e72adabe573dbec56253bb66ecf5350b6fee827a6d090b4d803be",
+   "chars": 22634,
+   "lines": 570,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/observers.rs",
+   "sha256": "71ba9d0ed79c62951564f19963e43755704320a18101dd4e4f88d353b1a946e9",
+   "chars": 35863,
+   "lines": 887,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/opfs.rs",
+   "sha256": "8cba8a0d5fb1857cef574c96461dfb657e15b67f961a6ab0becf2a2ad8f16602",
+   "chars": 7801,
+   "lines": 195,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/performance.rs",
+   "sha256": "904a58c31a2cd9df92deea83a135f6f40fcbbf1deca5f1821fddffd8cd84ad8d",
+   "chars": 773,
+   "lines": 21,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/permissions.rs",
+   "sha256": "5f3b97522d7131c52d58f5e8338a0816060a946aa25e19444340f3fb0773393c",
+   "chars": 45427,
+   "lines": 1235,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/range.rs",
+   "sha256": "d06292c6b0373431e3d35d46b9188a22def509537f5f9d6201d3934419bce335",
+   "chars": 71883,
+   "lines": 1932,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/service_worker.rs",
+   "sha256": "90cf485cf09fb8e1423779f5476f3404df8f688f8e4308dba208015fada6d533",
+   "chars": 195255,
+   "lines": 5149,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/storage.rs",
+   "sha256": "12b19da6d7f4eda12d95af97203d66038feecdbfd1bc7193fad67a6aba8b8be4",
+   "chars": 33143,
+   "lines": 928,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/streams.rs",
+   "sha256": "a285d5a4d49d532c79d8fac06a4a1d1759d9415964e01a3c52d6daf3232347fe",
+   "chars": 23279,
+   "lines": 608,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/subtle.rs",
+   "sha256": "322c69cde67a18c6d200b1ae000d7ec326f83ebf5ad63f5790a5fbc38f56bcff",
+   "chars": 120382,
+   "lines": 3265,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/test_host.rs",
+   "sha256": "09e0dd4fb5715d23f367e3f83f175cb03a5cb7c01544999e30668f723c7f05a5",
+   "chars": 124400,
+   "lines": 3354,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/tests.rs",
+   "sha256": "4d014b97d1ee0cf841fa0c78040d86b98dfb9fe5bb10302ea611b65e54ec9ca1",
+   "chars": 381957,
+   "lines": 9449,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/tests_canvas.rs",
+   "sha256": "172a2fbfe2e578c7b60501768a18d4025f15a0c7581d44e97bd5127e1dafc0c8",
+   "chars": 9207,
+   "lines": 251,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/tests_media.rs",
+   "sha256": "a698044d45b1248e484d53c533d3eb9f96f0dbd425dae5eeafcbfe2fae9b320e",
+   "chars": 20323,
+   "lines": 513,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/tests_webgl.rs",
+   "sha256": "8887a82f2c194eb532c8985dad0412f95e901e98b747fd64036cec2aa72fb9d4",
+   "chars": 22922,
+   "lines": 543,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/text_encoding.rs",
+   "sha256": "0eb756624ea8ca46c2fbfd88cfe106c2089541600dfb7a2a6c9d2f8087fa72d7",
+   "chars": 11749,
+   "lines": 312,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/webcodecs.rs",
+   "sha256": "86012762b3f27fb6dde0854359183108630aa72be0ef7d81ffdd5f5a12532d14",
+   "chars": 14048,
+   "lines": 333,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/webgl.rs",
+   "sha256": "0429734a9662265aa205d31a8740bb3a142cd2a5532c57dc86880c6fd6e85491",
+   "chars": 8465,
+   "lines": 228,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/websocket.rs",
+   "sha256": "ea582f9620db023b679445b07899fe5efe17a82877eb3f389888722ac86b06f3",
+   "chars": 26331,
+   "lines": 709,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/worker.rs",
+   "sha256": "33bf4c82bce2f9751837dac845786665b028c6be17146772413fbc05ebfc977d",
+   "chars": 88180,
+   "lines": 2255,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bindings/xhr.rs",
+   "sha256": "497bed01f38d91fd36bc9be5575e10cc82651d8bb5ba482c4e67a7152827b5af",
+   "chars": 62343,
+   "lines": 1632,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/broadcast.rs",
+   "sha256": "f3d4649a9140f79ef19e5661181c3d67204ceae625835b178afd741f598d29a8",
+   "chars": 9944,
+   "lines": 310,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/bytecode.rs",
+   "sha256": "4c86c1183a64217e6738bc4f434ab312b42156e1fb511d04c4945b6977e85e71",
+   "chars": 17808,
+   "lines": 516,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/engine.rs",
+   "sha256": "f5d705d7fc05ac490b13e00d2adee8c117a21fbaeaee0e9c5a314512d996dcf9",
+   "chars": 6367,
+   "lines": 149,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/error.rs",
+   "sha256": "e8a05fa16f424ddf4493e97a3fec3c02eee8dda2fcad0b3f4fc3e9bef2b77266",
+   "chars": 3602,
+   "lines": 81,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/event_loop.rs",
+   "sha256": "c9c6f7a7991bf23c5255e407a7d2d49d29715bca193e83e589eb3adf5c1978f0",
+   "chars": 21746,
+   "lines": 550,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/host.rs",
+   "sha256": "6680751caca007c1f7b1ebbc15b49dbb1d6dc77303d9165d684ccd879032cd7e",
+   "chars": 81483,
+   "lines": 2086,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/lib.rs",
+   "sha256": "df58301f550b4e36165e124d2d7401d923eb216dfe722e384c6fa1b78f821258",
+   "chars": 3578,
+   "lines": 87,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/module_loader.rs",
+   "sha256": "5cfeed14634e62da0b71a9a1e3930e5f31b5bccd1b5892645f5172ab9e00cc6a",
+   "chars": 34453,
+   "lines": 939,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/observers.rs",
+   "sha256": "b3bb32535710e7f5a82b7164b83c37f62adbb1c5a205138211a6de085e4682fe",
+   "chars": 47037,
+   "lines": 1204,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/probe.rs",
+   "sha256": "dc48a2c8d1d53a61a3e22d4b6bb14e6352740562bdaee05f1e9c1293157ccd5b",
+   "chars": 14584,
+   "lines": 444,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/realm.rs",
+   "sha256": "f3bf9e7b8392f05ee2f712a8bfd94192d61506d6fba88486106b15a42281e494",
+   "chars": 60825,
+   "lines": 1420,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/scriptlets.rs",
+   "sha256": "4296eef368d36da50a045db82f483076cff133c4ebb7bb975771124c7ad903f2",
+   "chars": 12200,
+   "lines": 292,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/tab.rs",
+   "sha256": "0d10e0cd76e7a70bd79da57688c8580cb0f10e31b3e3003e7d7f264cf4c260be",
+   "chars": 149043,
+   "lines": 3594,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/tab_engine.rs",
+   "sha256": "91145e92ebcd1966c33de954f8a253b9bd8b6108f74f9d60c48889b4c0691022",
+   "chars": 55020,
+   "lines": 1448,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/tok_host.rs",
+   "sha256": "66b3c48f2fa8cd6dd18e60cbd65a00b700e3bbd67472a67a3ac21052d45b9f9d",
+   "chars": 292624,
+   "lines": 7448,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/tok_realm.rs",
+   "sha256": "9f24906f4aabab8d4391b2db680482f09104b2c96001b587b4e66eb37455550c",
+   "chars": 364130,
+   "lines": 8762,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/src/tok_worker.rs",
+   "sha256": "1937e2dae8e6f61cf71e4090707a0a7b53bba96c0f40566db85287c0fa46ac3b",
+   "chars": 165473,
+   "lines": 4203,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_animation.rs",
+   "sha256": "4ddcd1e66084a0283e192c0bea44fb9c2b9275952a227a3acd00c7cf0a364cec",
+   "chars": 39147,
+   "lines": 1131,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_crypto.rs",
+   "sha256": "c7b03a922d7bfb5af0bf5950bc8c419ab9532a6baeb633ed97f9da03975e34a9",
+   "chars": 58306,
+   "lines": 1123,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_cssobs.rs",
+   "sha256": "f9407765cc07ffad3448b96d01b3b94d88068f9a714418af07e067867f216991",
+   "chars": 61977,
+   "lines": 1654,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_devices.rs",
+   "sha256": "ce000e25042d59e4a0bfa1463248fc4951169229496fbb9f6d977ddac62d969f",
+   "chars": 29998,
+   "lines": 575,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_domcore.rs",
+   "sha256": "e04715c7f21415bc3f1a86b7ba0c08282b5ed6ac0c6e2ab98f6550a9cf9ca0f6",
+   "chars": 43009,
+   "lines": 1065,
+   "test_tag": true,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_file_payment.rs",
+   "sha256": "125cb27dbb01d4980d025ea465f1d3f3ab12aed3ef113e1ae9fb0b13e3e27f82",
+   "chars": 43532,
+   "lines": 928,
+   "test_tag": true,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_host_completion.rs",
+   "sha256": "9b78ec2e1d7fbe47faf18ff03b988f42f05863d354cfa8d06f83e78f0be62bb0",
+   "chars": 16272,
+   "lines": 428,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_ijk.rs",
+   "sha256": "d49d8376ee06ddb9d16958eeefa046df6fa7527cdd03a70be92401cd4ef3b793",
+   "chars": 74741,
+   "lines": 2062,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_indexeddb.rs",
+   "sha256": "a57e76d8c6b1d97c7095183f3e4e9164dc5165b37858ae4dbf1586573e23bfc4",
+   "chars": 56135,
+   "lines": 1263,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_l.rs",
+   "sha256": "be935a923e7893c18ba1eb58fe8cf28b416eef7b17ff96616459e9a18bdb7ab0",
+   "chars": 55956,
+   "lines": 1504,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_m.rs",
+   "sha256": "42bae51ee74e6a943729c5954faf99f43fd92ac084f7a0bd59a0f15c358ae385",
+   "chars": 67011,
+   "lines": 1866,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_media_components.rs",
+   "sha256": "417f1c391f104a106a0528f693272bd6054a5900accafa832da48a625ad4c9cf",
+   "chars": 48909,
+   "lines": 834,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_permissions_devices.rs",
+   "sha256": "d3b117e4dc9069b9de45d424de17ecb7b7498d91844827fcd12b26bc2226504e",
+   "chars": 41819,
+   "lines": 755,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_popover_fsobs.rs",
+   "sha256": "6661638e0bb1dd7b84cbc2bc39db03668ee795b444bcc38dd56a5e269f3a9870",
+   "chars": 39934,
+   "lines": 833,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_rest.rs",
+   "sha256": "9ebf8439efeef9febef662aa16a8ca657e1250fc75eff8286d417801f3588b37",
+   "chars": 100232,
+   "lines": 2609,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_selection.rs",
+   "sha256": "9ae310468662c0bf1119d40b63d80f355b8011091502801db6e60843a19b55d4",
+   "chars": 43103,
+   "lines": 1141,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_serviceworker.rs",
+   "sha256": "31ab1f3aa1de5340e63cf86854a51616b282bac29b5f0f91189711be974df628",
+   "chars": 49903,
+   "lines": 1441,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_soap.rs",
+   "sha256": "97168a248f501f778925a863ca0ed0c8a0b24dbd4468924bf005cdd795aebbb6",
+   "chars": 50053,
+   "lines": 1217,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_tail.rs",
+   "sha256": "80d00f7a0dc7e54dbb7e0d6af3dc6944586ff2b51e6bbcf3b72adb2f9d3ba37c",
+   "chars": 44373,
+   "lines": 733,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_typed_om.rs",
+   "sha256": "eb14af367c9e79c03afcfc4425298680f48cd3f5b539ae58c9afefaa08b1f0e6",
+   "chars": 37716,
+   "lines": 671,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_wasm.rs",
+   "sha256": "3a3ac6351c044450bfcc881f79095bd2573b14775d6ca636184ecfb2a80aed68",
+   "chars": 31782,
+   "lines": 836,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_webaudio.rs",
+   "sha256": "a5396e3b064ec942f295fb02a5b6115a6410a861c83ac29f7ef1f543291e07dd",
+   "chars": 37791,
+   "lines": 1039,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_webcodecs.rs",
+   "sha256": "0034ecf6caf2dcdad221049725cc25664f4c02a032e8aeccacb6d55f0b7312e3",
+   "chars": 36982,
+   "lines": 681,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_webgl.rs",
+   "sha256": "d7933dec9f19b71346fa684504c60bba5cec10b5762ba83c16e0a17d28fff44a",
+   "chars": 32424,
+   "lines": 902,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_webrtc.rs",
+   "sha256": "a4fd73187a94d39f3432d67269015c6c6c81c79bd123b1285354b5c53d2b8b2f",
+   "chars": 47232,
+   "lines": 868,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_window.rs",
+   "sha256": "0ab0604da5b0913a34bad8305ffaa17c2f8b0385c01a0cb6da5dcd784b6070ee",
+   "chars": 17872,
+   "lines": 450,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_wintertc.rs",
+   "sha256": "0097ed1a966ca1397cf0739087deadea47cc9e33aafe2d8b552869c751fa6ed7",
+   "chars": 43103,
+   "lines": 1240,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/dom_stage_worker_canvas.rs",
+   "sha256": "3568dc2cc372ec0e18d10565acd5115a14a532738fc35c46d9b92647127947c3",
+   "chars": 58463,
+   "lines": 1566,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/page_proof.rs",
+   "sha256": "46826a790242e756c6340e9141eb518a54bc1a57e0304aab9f8080bb6a8a7fdd",
+   "chars": 32666,
+   "lines": 820,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/probe_table.rs",
+   "sha256": "6c91ae3e41de39cc78cff7f2fab0e093cec3dfa42f4e6fc31fdc5c41d26df30d",
+   "chars": 12543,
+   "lines": 329,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/react_proof.rs",
+   "sha256": "a7ecbb514272809c8454286b26b6d689e119661beff67b02c1b5bcf43259b52f",
+   "chars": 12408,
+   "lines": 318,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/tok_deopt.rs",
+   "sha256": "a672afffe2c36a69925d9b7cd5810c0e69a7ba549f593ad9af1846d088528326",
+   "chars": 9834,
+   "lines": 286,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-js/tests/tok_worker_sw.rs",
+   "sha256": "59186369a063c6b2a114f66d65e9f697d4fd4f9d2dba4bb2240260e8e1eef774",
+   "chars": 40644,
+   "lines": 1152,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-layout/src/animation.rs",
+   "sha256": "bde467685bec5b5591edc1556ddf375b9ed8d6ba4ac723e0571b0a66050bd1ef",
+   "chars": 93029,
+   "lines": 2426,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-layout/src/font.rs",
+   "sha256": "17d2b5f9642d1751e9431e31cda9f074eaed8652f07206137d34a9142e158bf0",
+   "chars": 30064,
+   "lines": 786,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-layout/src/incremental.rs",
+   "sha256": "28c41b288ca13876e20c863050ab8981fd4e345e0386f8769b0c93cb09501d93",
+   "chars": 231241,
+   "lines": 5622,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-layout/src/lib.rs",
+   "sha256": "e3c923361d6220c5cce5e34511aa9c16dfff0c7bfa5159571f4bb774670d087e",
+   "chars": 1407485,
+   "lines": 33688,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/audio.rs",
+   "sha256": "d300aeccd9e7ca698ea6568ccd74c085d151c7a55231b0f5471207007c872646",
+   "chars": 6221,
+   "lines": 176,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/canplay.rs",
+   "sha256": "9691d497331aafedbcb14f71f2f5caaaf7e7bbfc997f12d6a2d874ac20351059",
+   "chars": 7952,
+   "lines": 212,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/caption.rs",
+   "sha256": "338f1e9935f16d78958428807bf05eeb294c42d7e77656b38fad8a934ffc234a",
+   "chars": 8045,
+   "lines": 230,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/caption_font.rs",
+   "sha256": "39c8628ab1ae51bfcf4bf0e289266b4c19f07b63cf0f242385f1c2b02378e77e",
+   "chars": 9440,
+   "lines": 106,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/demux.rs",
+   "sha256": "ace00a84fe359cc485c63d6a11963f0bd5e15c4cc66e94870cb783e8b2372de1",
+   "chars": 11607,
+   "lines": 336,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/frame.rs",
+   "sha256": "1b9078bf06b07645497fbfe323a044f33a2838493e44ca4d30eea863abad2fe8",
+   "chars": 3154,
+   "lines": 113,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/lib.rs",
+   "sha256": "a9a8c0ec5ed5dcbb504484478b2e25ff70abbff43d0bacaa92c244221b3ba8bd",
+   "chars": 7122,
+   "lines": 192,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/mse.rs",
+   "sha256": "d014e3155175cf4524fe5aed972c67ba184ef47799d7acfa02d58c3fcbb617c4",
+   "chars": 79034,
+   "lines": 2090,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/session.rs",
+   "sha256": "b165438dfd3dfc47df91b47dd55f38636dbfe50f5ae1c505ed713d9fadc24346",
+   "chars": 99438,
+   "lines": 2591,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/sink.rs",
+   "sha256": "c724eecf549a91b13009efec93de5438a050c07125e94da936a24570a5056ffa",
+   "chars": 26754,
+   "lines": 754,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/video.rs",
+   "sha256": "442294c4c4a676bfd7b603fe33fe837535d1293ba95b597cb9d7f903a1d94bef",
+   "chars": 11847,
+   "lines": 338,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/webvtt.rs",
+   "sha256": "67086707754d92823cc789779585c0a382ecff66e3c4fb47503b803d28425eb2",
+   "chars": 9068,
+   "lines": 267,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-media/src/yuv.rs",
+   "sha256": "59a4847a0e64ef3846c21bc67d18e16ffea0f2f51f992c27700780ee4cf5a1b6",
+   "chars": 5219,
+   "lines": 146,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/blocker.rs",
+   "sha256": "c909f45be1dd8f1be5b868bad30560c765221b20079c465d2f38b71eaa85b252",
+   "chars": 131051,
+   "lines": 3520,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/cache.rs",
+   "sha256": "149fc7d84c1247803c0c44975f12edd9eab92b70c8e32ef9531e92c41f8958bd",
+   "chars": 53957,
+   "lines": 1469,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/client.rs",
+   "sha256": "e970b1535ef6cdf80525fefecf899f25d341e2801e3103f83aa60131dd64162e",
+   "chars": 13801,
+   "lines": 306,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/cors.rs",
+   "sha256": "a5286c7908a68b80047abf6066f552c5ea417b454d793ae2e9a907edf27cd035",
+   "chars": 59190,
+   "lines": 1583,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/csp.rs",
+   "sha256": "125a1726e06e772411e1ff7d0030cced5ced9f70d871dd0e85ec54219b17bf72",
+   "chars": 105666,
+   "lines": 2775,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/decode.rs",
+   "sha256": "8194827f62bd0668975f024a561ed231ef2066e0d5d7fed70ce1c19ca1647361",
+   "chars": 5001,
+   "lines": 139,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/dns.rs",
+   "sha256": "12f7a41fc3221ada4385daa061cdafaaa902aea1ee5ae892b3a9f0758e7f3238",
+   "chars": 8944,
+   "lines": 248,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/hsts.rs",
+   "sha256": "d4aaaf4dd7ab4a924c25408e2099898f3a07d75ee0da7c772a032ec2931d6b27",
+   "chars": 22913,
+   "lines": 587,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/https_only.rs",
+   "sha256": "8dc2d0d261d42c686c02b3968c8da67c54b7e2568890368ac8fff7abc086c936",
+   "chars": 11657,
+   "lines": 303,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/jar.rs",
+   "sha256": "330fa225e7587e58f165cb09a1e5193b661feb522c42c2466866c263302d1974",
+   "chars": 56277,
+   "lines": 1572,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/lib.rs",
+   "sha256": "eba87df3654116a1422a66a4b7b05d5a61645c5e7f754cf2a26366b20fa68429",
+   "chars": 36164,
+   "lines": 895,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/mixed.rs",
+   "sha256": "308edd807eb929aaae2bb82a8a3738abcf5cef9838d66d41e476533996704e7c",
+   "chars": 19750,
+   "lines": 560,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/proxy.rs",
+   "sha256": "fd32d4b1c78e95af6b9240d9815bd18f2de74185488e912a39b46e216147dc02",
+   "chars": 24005,
+   "lines": 616,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/redirect.rs",
+   "sha256": "0fb84f2121673762c3c74f0409959e95b807ed496eae3b192d825b96f36e19f6",
+   "chars": 9011,
+   "lines": 255,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/referrer.rs",
+   "sha256": "ef8d1c98d5e870ca93ae3cc1aa2eecf2aa056c02230ec7e86c916006040dfb2d",
+   "chars": 12926,
+   "lines": 372,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/service.rs",
+   "sha256": "435cce40b3627851a3078bcfd91b98b9916e6f624b4fe72fd65d9846df50ade3",
+   "chars": 279913,
+   "lines": 6866,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/sri.rs",
+   "sha256": "5b20979d93d99a92aaf5f2648727586f128a79ce33d399a6414072f5aa42f236",
+   "chars": 14678,
+   "lines": 382,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-net/src/websocket.rs",
+   "sha256": "17c0d8691186ac745001e44e840ffd47a3429fd0a11df13e9672aa5954524353",
+   "chars": 19402,
+   "lines": 454,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/canvas.rs",
+   "sha256": "bb2fa8dfd9069cdd7f380e5877bfebe5d8cd9cab04dacbde17d62239bd2982e3",
+   "chars": 146027,
+   "lines": 4097,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/glyph_key.rs",
+   "sha256": "a39f13c273dda6658e584a2e7132cf6b37913acb5e43d29c2804b837048d5798",
+   "chars": 6244,
+   "lines": 172,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/gpu.rs",
+   "sha256": "dc43537334b0d8b9f78a50634f2a52cbad5a6938e832ff393e4a1b04e927cdd2",
+   "chars": 5783,
+   "lines": 158,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/image.rs",
+   "sha256": "0438de298f94988910ad4acc0d7fa51c31eb909a3c0533c58c679bd22b4c996f",
+   "chars": 67758,
+   "lines": 1765,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/lib.rs",
+   "sha256": "48719c011e6f51647ea89f39a311973b51f8093c7c3d936c819302f38e7a4ddf",
+   "chars": 281535,
+   "lines": 7129,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/path.rs",
+   "sha256": "a4a9459fdc861489e62604d8a24535e578dcb2abeab1185c8348549a7383fb71",
+   "chars": 63346,
+   "lines": 1723,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/perf.rs",
+   "sha256": "c115e236fb304cc7edec41ccbbda51e88420565c91ad2e404e41524419800ffc",
+   "chars": 14862,
+   "lines": 405,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/raster.rs",
+   "sha256": "1151119b258a22249cf52cc7948a0a17625b561b3cdc85026ac114c8b2a602e4",
+   "chars": 12776,
+   "lines": 333,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/raster_spike.rs",
+   "sha256": "2c834d59ce18dda784023cf2a943f69badc22926026d322551c4fd7fc36a4d9a",
+   "chars": 18170,
+   "lines": 416,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/renderer.rs",
+   "sha256": "921d5a5d58b437a62360a68732adf988fa85aee6597b7f46fcba79d06c971a68",
+   "chars": 328758,
+   "lines": 8267,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/svg.rs",
+   "sha256": "a4876743f9bf5fbeaa01b8c6d7302767762d813976509594e80ee5ed5b5d3326",
+   "chars": 163669,
+   "lines": 4139,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/webgl.rs",
+   "sha256": "58a1ce23dc4f68addad11983d0b25de1276fafcbe58bb40c78d763a8cdc08db8",
+   "chars": 261488,
+   "lines": 6882,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-paint/src/webgl_glsl.rs",
+   "sha256": "5ec87f8ef727f5e170df503059d055f33774672b5c0986f21211828581a4eef3",
+   "chars": 40268,
+   "lines": 1176,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/collector.rs",
+   "sha256": "ec2305792c8de033b0d002597120c84fea4ea2bc292a6f8a5923ed59b6b0c009",
+   "chars": 5522,
+   "lines": 138,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/driver.rs",
+   "sha256": "aa0b23760dfd8e5654bae4698424eb86531e7fa5713fce00e2029f874f124592",
+   "chars": 14095,
+   "lines": 367,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/lib.rs",
+   "sha256": "7d5321cd970b9b289e2e6daaeaf700c8e9fc75499e645ff4489f8be1bb9371d0",
+   "chars": 440,
+   "lines": 14,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/main.rs",
+   "sha256": "c4b000266e70e3b153102569320a63a1e483dd12f42692e8b369d95bd087248d",
+   "chars": 8521,
+   "lines": 276,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/manifest.rs",
+   "sha256": "c200c8501ce8277fb50701d873352ca6435488e5b278bb357511c5e96ef504e0",
+   "chars": 11042,
+   "lines": 314,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/report.rs",
+   "sha256": "b38898ad2cc0a6e5905b13e84f9765981c5fde19c270de3dd5ddcdb7fc8bb84d",
+   "chars": 7092,
+   "lines": 211,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/crates/pluto-wpt/src/server.rs",
+   "sha256": "206a13de1592b2ae8f742c1906cd15ab3f8d40abb27ec0a90eb099266536bab1",
+   "chars": 11488,
+   "lines": 310,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto",
+   "path": "infektedpc/pluto/pluto-extensions/pluto-archiver/src/lib.rs",
+   "sha256": "d9501a75907ef9f1aa2cac06fdac2d5905cc6761c21661255fc04d9dfb7b9496",
+   "chars": 14064,
+   "lines": 435,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/backend.rs",
+   "sha256": "82be28aae4d1026641099a68f5e7d9d16eeff6b5dd845a17105eb54bf3f5d636",
+   "chars": 1685,
+   "lines": 40,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/backend_mock.rs",
+   "sha256": "79c351212e761df35bae75e2ffd29368c9d87871502ca693aa641b1a019a277b",
+   "chars": 2813,
+   "lines": 93,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/backend_real.rs",
+   "sha256": "fb57d18348ccd7911582193ba377553f99677ecca53f1fe2647e11034566af32",
+   "chars": 18334,
+   "lines": 490,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/backend_software.rs",
+   "sha256": "e1635d1249b2e2e26e7ae0626a50f5c7d570fcee8f9fa78272b74a39d7b7bd14",
+   "chars": 6481,
+   "lines": 196,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/compositor.rs",
+   "sha256": "238c6fa24be905d721f21fcdfcb6e09abc6237e950779ae653b04f6d010363bd",
+   "chars": 17395,
+   "lines": 444,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/drm.rs",
+   "sha256": "aef15df910e364b186b0c260e942795af565cfccfdd8e185954ed5b115e5951d",
+   "chars": 5317,
+   "lines": 161,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/frame.rs",
+   "sha256": "82869e37eb56de7a1cd72230c61b4f77713be6d12f2acedaeffd3794df35954d",
+   "chars": 13063,
+   "lines": 376,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/input.rs",
+   "sha256": "b890dc09e35765655602c65b3eb0d8046bf226479351a753b0b279e9479954b2",
+   "chars": 20046,
+   "lines": 618,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/lib.rs",
+   "sha256": "7befeab4419556adc0a44aa225fae98aa39e692f74d91b9bb6b52202f06c2ca8",
+   "chars": 1519,
+   "lines": 41,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/main.rs",
+   "sha256": "22d36564708d9bcfffc337bfa79cd75b8be6055915051921fcb36720a22c9882",
+   "chars": 6884,
+   "lines": 182,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/seat.rs",
+   "sha256": "6c99889b14d09ea3ca8a3be278ea0394ba289046f1254c070e613e1adfebf9a6",
+   "chars": 3129,
+   "lines": 89,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/wayland.rs",
+   "sha256": "e45750d0449a9280334c276a33476d3e97a7ffd85782c4fd8a91baf06c076d2e",
+   "chars": 46598,
+   "lines": 1237,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/src/windows.rs",
+   "sha256": "60568a71e6e0552a28f78c5b6b690072d6ef694a6a3a2895d30f127654b820e0",
+   "chars": 28426,
+   "lines": 759,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/tests/fd_intake.rs",
+   "sha256": "4eb4731be14344d7f8b8154165d0252e764cf06d68defead1d8f7245f98443b2",
+   "chars": 2811,
+   "lines": 75,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/tests/switch_rerequest.rs",
+   "sha256": "d199a10dd0f946e163835fe14688ee530af4f1c605403d6033016dda36abfa20",
+   "chars": 6713,
+   "lines": 176,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-compositor/tests/wayland.rs",
+   "sha256": "4aa138011f9023d2c5f165f804e526adf0a6e71571462b3531583cba6aa2264f",
+   "chars": 33444,
+   "lines": 970,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-files/src/client.rs",
+   "sha256": "8f7012c6a26f775eb1370edeed4e6068d2555dacbe8a41371154554439cad3a3",
+   "chars": 56008,
+   "lines": 1465,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-files/src/lib.rs",
+   "sha256": "184cc7c3efc43432f4410a841f6783c12016c6841acbe654d5c3000735a53be3",
+   "chars": 1404,
+   "lines": 33,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-files/src/main.rs",
+   "sha256": "59e7702cfe5012d8b384598ab1cb36cc0141a1625e6860de69f99fd5a591b330",
+   "chars": 2396,
+   "lines": 78,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-files/src/model.rs",
+   "sha256": "411aff5d1b6009284b3c5b0201df724aee56d47d70b60c7200c7b1df6edeeea9",
+   "chars": 95074,
+   "lines": 2425,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-files/src/ui.rs",
+   "sha256": "eb7f66dbe78c07bfa048bd72d72f7cf82a8b3b4ac863d5f75c89ddc537f66ac2",
+   "chars": 50115,
+   "lines": 1344,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-files/tests/files.rs",
+   "sha256": "0d1c6cb89c2f9b18b15c9435212ac34996cca18645a7705dec60636c03aac035",
+   "chars": 30238,
+   "lines": 827,
+   "test_tag": true,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/bin/fd_probe.rs",
+   "sha256": "68f4f40813cb586dc86ac2223593529a077d9a4972c62e36bec1492e26aaf20b",
+   "chars": 2245,
+   "lines": 59,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/bin/initctl.rs",
+   "sha256": "b857c48f574c2ddf67e345db80a128f6ec9c00596fd106882c1ef4aac590460e",
+   "chars": 4672,
+   "lines": 140,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/bin/rust_seat.rs",
+   "sha256": "ad7f3f25a328798dfee1263e9e669eb257b65d9fa216b50d407b5ab92158ec5c",
+   "chars": 4268,
+   "lines": 113,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/bin/seat_request.rs",
+   "sha256": "4e637a025ca8c6bffad4f0a398437c40637236a53385c0acadb66d7fa8711f12",
+   "chars": 3514,
+   "lines": 100,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/control.rs",
+   "sha256": "00c60e29f2e5e9af3efdccb2794987a2d68a7ee1a1e573ac29d69bc1dec9ffa6",
+   "chars": 12404,
+   "lines": 326,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/lib.rs",
+   "sha256": "3cff069b942a27ac3557ff3279b855b4873de42df7228a32bfd4e5c9d2d959af",
+   "chars": 1085,
+   "lines": 27,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/main.rs",
+   "sha256": "844deb886c0c00b13e95dc5be32a7c965c6af18b513ca9139ccd741e3923b0a8",
+   "chars": 9591,
+   "lines": 240,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/manifest.rs",
+   "sha256": "4d7ec30e24dfd3d8dc2879d999056ed428381fbf0160b9268b4a66704cd4a701",
+   "chars": 24759,
+   "lines": 659,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/mounts.rs",
+   "sha256": "35e493532c4a88c944ee1982ff68be14859677205b3456e2972d9015c183528d",
+   "chars": 4339,
+   "lines": 117,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/protocol.rs",
+   "sha256": "10e1b3615506e5426d64113e539d09d15097bc97fa7cfc2f47a550aec0f79b9d",
+   "chars": 9146,
+   "lines": 284,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/seat.rs",
+   "sha256": "96873c776eaf0faff60fa1613ecbc0f4b471b530e7493a390144e8956e413e44",
+   "chars": 65958,
+   "lines": 1700,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/signals.rs",
+   "sha256": "88c3fa787b55545f8a79c3f72d6d8b9a4cdf24f343b969e33cde6e96210e1c35",
+   "chars": 3074,
+   "lines": 84,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/src/supervisor.rs",
+   "sha256": "932b588fa9b94b7850f126f20fa071aec051d8d7b71845ab3af754f87b55fc09",
+   "chars": 41363,
+   "lines": 942,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/binary.rs",
+   "sha256": "69bbb0bb9dcf4c1e3a894dfe08c80bed1f453a5a517fb0f084d7a4c7559fb9ba",
+   "chars": 4612,
+   "lines": 131,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/control.rs",
+   "sha256": "b8a6011325c89c16333d0f371c817183872a6041e94ef3dbc31bdd4b6b1f7aae",
+   "chars": 9484,
+   "lines": 341,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/initctl.rs",
+   "sha256": "c932dbe337dcf177ed7fe921a6a52cd41710f28a065e33157471e30869df24ff",
+   "chars": 9063,
+   "lines": 255,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/manifest.rs",
+   "sha256": "7b36a38637d95baf89630da617a12269d394ba6d6c10f31a9acb2d0bc467d469",
+   "chars": 2801,
+   "lines": 70,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/seat.rs",
+   "sha256": "c7ae55f5c780dbab4041cd48dace15c5896af7943f66beac1e70ce461655d4e0",
+   "chars": 12244,
+   "lines": 313,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/signals.rs",
+   "sha256": "3b51e265ecc5014db2de197d2e3aeeb0fccf76b103509636f8576e5e26d8172c",
+   "chars": 1408,
+   "lines": 36,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-init/tests/supervisor.rs",
+   "sha256": "dfecb03e7ea910438e3f928fc26f8ba1ba2378f39109c70429aec81288a46394",
+   "chars": 34083,
+   "lines": 1008,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-initramfs/src/lib.rs",
+   "sha256": "c92e54bc2f5bc64610230f1bc89660df487d4d9713529c8331e4ebe3d0b15b55",
+   "chars": 35904,
+   "lines": 985,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-initramfs/src/main.rs",
+   "sha256": "c8b3828fc17a5bb03c1f7f42d8906e3748aa3b4470c6d97c7f49cf0ffad3eb87",
+   "chars": 7485,
+   "lines": 232,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-initramfs/tests/cli.rs",
+   "sha256": "20b0626d314d4f2664b047af8e9ea6606a5876eb99457d38b1f41e11885824df",
+   "chars": 4542,
+   "lines": 141,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/approval.rs",
+   "sha256": "800e28b0cef50a37b47ec22aac5a6255368e2e6c05b40fffb9b311f7e3cb223e",
+   "chars": 16374,
+   "lines": 445,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/audit.rs",
+   "sha256": "c9c0552999b067ddb51ed6d45b883d8d613c0f6093c6b8fc3ff659b101c79ffd",
+   "chars": 20074,
+   "lines": 553,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/base64.rs",
+   "sha256": "6d8f031d75786363b22d3060264bee74a160aa01c7d94d5a6f881ad23643c814",
+   "chars": 4003,
+   "lines": 120,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/caps.rs",
+   "sha256": "0eb10a77df347fd5990baa6353832c019f1de015b90bfc803299e0f81cf53957",
+   "chars": 17036,
+   "lines": 449,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/identity.rs",
+   "sha256": "e77ba4bb8c13b91cc82cefceaef25061f2d686e4a1b60f1ea33d76cd604dd956",
+   "chars": 10419,
+   "lines": 287,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/lib.rs",
+   "sha256": "af99cdeae16d72eb9410fa10a6c874e8f8f3f4a1a3fc6ded847bf76cd087be19",
+   "chars": 1483,
+   "lines": 38,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/main.rs",
+   "sha256": "b01c30f802f64d96e07a3eae5509fd8aba17c590da4df9a7ac737cb38ddbd944",
+   "chars": 7257,
+   "lines": 194,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/protocol.rs",
+   "sha256": "c6ee147173bbb2c2680b03eaddcd0067225c6a976e751e152e02762e9e7cd285",
+   "chars": 17580,
+   "lines": 485,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/server.rs",
+   "sha256": "839d6978380db35a84d322b2796d16cbfa648b2183b270bc96e03b10085cc84c",
+   "chars": 93296,
+   "lines": 2499,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/services.rs",
+   "sha256": "55773c3341822ceb070465128e15a18b5bbe12fe976ddf7826bf28fd22fc4dc1",
+   "chars": 11535,
+   "lines": 315,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/src/sha256.rs",
+   "sha256": "f406ea31c5e1dcc01328e0de19d3c410ca384066272310a450489610d253442d",
+   "chars": 4578,
+   "lines": 125,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-services/tests/server.rs",
+   "sha256": "7adbd37c1c01972476ede28fdbcaea1df2731fcffcd1ac1a3c7ac8c7de8d949c",
+   "chars": 64236,
+   "lines": 1702,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/config.rs",
+   "sha256": "a15e4924d164b3b25711d787eb46f1865adfa43911d48b7ba79c723f98a0b40f",
+   "chars": 8094,
+   "lines": 215,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/evdev.rs",
+   "sha256": "3e7c7d368944a2f130ec0caab83a713267a691542a6e2e09fb9ab7935490c7fe",
+   "chars": 13006,
+   "lines": 445,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/frame.rs",
+   "sha256": "4cbaf4ceeed9f832cdb704569ba703d759997ba55e7d37a0427a55d996e3de68",
+   "chars": 14592,
+   "lines": 433,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/host.rs",
+   "sha256": "d1d5b467913b9e7d05a74f0acc00486d393fdee59c6ebdd495e150825b1a4b85",
+   "chars": 30870,
+   "lines": 878,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/lib.rs",
+   "sha256": "80eb45e0e8acf0020c3f1442f28a4f8689763d24f26eca58ab46da7cbb64e964",
+   "chars": 1284,
+   "lines": 34,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/main.rs",
+   "sha256": "2826873a7e7d64ce99096bd2573e204e334ed8bfeb50fc35db030fd54aef35c4",
+   "chars": 6365,
+   "lines": 169,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/protocol.rs",
+   "sha256": "78234be69e25fbc739a535200b09770dae971b0a5b81851bf8d5763b2f907011",
+   "chars": 9095,
+   "lines": 244,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/provision.rs",
+   "sha256": "6b334e74ade4709ed7cafff780d93176a7086bcc17a0d18a76b382b2b38bdcb7",
+   "chars": 6664,
+   "lines": 183,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/scanout.rs",
+   "sha256": "e35f8d67441fa605bbfbfebde6632e738ef78bdf6b4599417cf66f5d4018cf53",
+   "chars": 9756,
+   "lines": 300,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/src/sha256.rs",
+   "sha256": "6e8a27f11090746bd5fb46d65875d4b4eb8d0359fa10aef702bff9e2b1ebce53",
+   "chars": 4098,
+   "lines": 110,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell-host/tests/host.rs",
+   "sha256": "ab6da4e257e518e4cbbfa2c95b08d74f5a59556a46c27af0907d13eecb8b84ba",
+   "chars": 8153,
+   "lines": 218,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/src/client.rs",
+   "sha256": "de8449536df319c6d8f34671a8bbd5ed8401403e9922d121091883da321a70f7",
+   "chars": 28377,
+   "lines": 822,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/src/font.rs",
+   "sha256": "6e07ecf71c20ad8d1c890b19c58ec6857a483c890c096ee14a7e57bb03a36c47",
+   "chars": 12674,
+   "lines": 355,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/src/launch.rs",
+   "sha256": "1c727031926fddd776656b914241d0ef350b43a94da9b1bb17f29e61854d661f",
+   "chars": 9540,
+   "lines": 241,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/src/lib.rs",
+   "sha256": "b6fa5e6a95549b0448321c62f9655ad8f14b0be6bf3c56e7c9f2e71c8f60bb0d",
+   "chars": 855,
+   "lines": 23,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/src/main.rs",
+   "sha256": "e0156395fe1025a50dd1ea7c22ffe71a4209840783affe2c96a9d7a6ef0e1e0d",
+   "chars": 2410,
+   "lines": 70,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/src/ui.rs",
+   "sha256": "642ca0c4ec056e95b7a7557a28fa0a620ad2552aac8a952caba6fb6a9a320751",
+   "chars": 14874,
+   "lines": 440,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-shell/tests/shell.rs",
+   "sha256": "a5d6bba2a4b50afe52a4c7ac6f6626364daa1c5239669ecd289babae7cb2cc65",
+   "chars": 16705,
+   "lines": 453,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/client.rs",
+   "sha256": "a2b8655907dc7139a6f93391e0063c6daf7213a95f14a378a2f22e762e711a13",
+   "chars": 40220,
+   "lines": 1066,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/keys.rs",
+   "sha256": "e90ca8ad3204411b1c3dfb2f0d753d54f9e1bfbf92958259c26b9d69b1119963",
+   "chars": 12082,
+   "lines": 320,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/lib.rs",
+   "sha256": "2aed01a0641ca4a0ba7837b537cd60efacec06f803442a3d08bcb4ee6ee932d7",
+   "chars": 652,
+   "lines": 21,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/main.rs",
+   "sha256": "860eebda145466c828e0930b541c0c33ff58f94145a6df0f6a47d77c49ba212a",
+   "chars": 2590,
+   "lines": 79,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/pty.rs",
+   "sha256": "26462109f889daf95b84ca74b70d863d81917aa8d8a2a49aed20c5689e889564",
+   "chars": 11349,
+   "lines": 287,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/render.rs",
+   "sha256": "8c10d7f0327dbe44ee25be74f2e6790370ac53bfb5d2a7fe4aabc1a073c63876",
+   "chars": 22490,
+   "lines": 557,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/search.rs",
+   "sha256": "a57c07b9134f72bbbf0379e23c5f815c330eba2a9077ca2414001d40205d1c04",
+   "chars": 17175,
+   "lines": 492,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/src/term.rs",
+   "sha256": "66b644dc426f6173c520f3fab60d598a114295a575ed2483fbf7e00c5e0b4955",
+   "chars": 34895,
+   "lines": 938,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rust-terminal/tests/terminal.rs",
+   "sha256": "7194e8539eeda2a050169edac61f21e139f5b336f3f71d15a206109687aef69f",
+   "chars": 33513,
+   "lines": 905,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-bootloader/src/lib.rs",
+   "sha256": "01a1df915340550123388e02de0c8e343b445da929ecd0939b929b6d8292ea5e",
+   "chars": 15298,
+   "lines": 392,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-bootloader/src/main.rs",
+   "sha256": "781ce99ff27c5d25ee2ce3c6cfe564476eaa6a53e8dbff6111f25cd9645a7cba",
+   "chars": 5113,
+   "lines": 135,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-bootloader/src/uefi.rs",
+   "sha256": "4a5f4b11d7bb4e0358b3c7126be3d23c62d01b2f1592be619431eb75b7e14dfc",
+   "chars": 5544,
+   "lines": 137,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-build/src/lib.rs",
+   "sha256": "50043c6d401c32291911df2dfffa007f5ce37fe964e36a83065e28569709e93c",
+   "chars": 50094,
+   "lines": 1254,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-build/src/main.rs",
+   "sha256": "8b4fe51e9e3e4c2faa244b27d55462381f7e3bdcb8956f58f91c0245e78e5762",
+   "chars": 33576,
+   "lines": 789,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-compositor/src/bin/compositor.rs",
+   "sha256": "0402a7e56885c1428e057ea6d735802bbd059655ccf271f63b3a15c424f0e782",
+   "chars": 26281,
+   "lines": 639,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-compositor/src/lib.rs",
+   "sha256": "e4a4e113172dff8ef7b91f9b2ddb4f0352911b64ea0cade074b9fbf50264f9a5",
+   "chars": 53128,
+   "lines": 1325,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-coreutils/src/lib.rs",
+   "sha256": "940a4ed6fe867c3fd4f4cb59753ec4169cb1691b66db05e7aa3b6d45974d12f9",
+   "chars": 47922,
+   "lines": 1240,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-drivers/src/keyboard.rs",
+   "sha256": "5ba34a5bceba95053300f649142490bf18931ee03aff8fe4f8f3b5093d44a5d4",
+   "chars": 6276,
+   "lines": 162,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-drivers/src/lib.rs",
+   "sha256": "74761b19ddba685fb6f4751cbceb80fbdca8275ad3a4bb434dc2ab76afc3e25a",
+   "chars": 688,
+   "lines": 20,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-drivers/src/pit.rs",
+   "sha256": "52e5c9926cd5311bbdc5bfd737ae4afc76fefd6024f232e9f8dde60d64685ae1",
+   "chars": 2701,
+   "lines": 72,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-drivers/src/ports.rs",
+   "sha256": "506fe5302d518e9ae475b3077a8e14f4f62eee5cb91198667dd3928a6e2d93ab",
+   "chars": 3676,
+   "lines": 108,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-drivers/src/uart.rs",
+   "sha256": "0b0763bda01f098b265dd58b563c2504ef8b5976ab361028366f25d6037a4313",
+   "chars": 4486,
+   "lines": 133,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-drivers/src/vga.rs",
+   "sha256": "5e932d1d7ec75cb94926286e81395ef418aeb179f85f134934b4641dc8e931b5",
+   "chars": 6187,
+   "lines": 183,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-fb/src/font.rs",
+   "sha256": "263be685ad75bc28d4466c011daac67eda110bf1bddc2bcf107a8ee3700b8fe4",
+   "chars": 13798,
+   "lines": 268,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-fb/src/lib.rs",
+   "sha256": "dda41d6cd090499c37b3dc516f48878c6ae7cd68fc263e3b9ed3f0c706e0fa54",
+   "chars": 20555,
+   "lines": 565,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-fs/src/bin/rustos-mkfs.rs",
+   "sha256": "a23619b700c84a61dd5c0b694895c7fd1bb2abe581ffb32d166da0b4897cd2d6",
+   "chars": 4095,
+   "lines": 109,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-fs/src/lib.rs",
+   "sha256": "33b4407a7f2c99ec277235839ba2ca35604a30e9a67772553f8a668a7ce81eb0",
+   "chars": 29480,
+   "lines": 681,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-fs/src/reader.rs",
+   "sha256": "6f12984d640e3b3f0154b100e9b4c5d609f50a68b8cfc7f909669a38368f320a",
+   "chars": 10434,
+   "lines": 276,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-gui/src/lib.rs",
+   "sha256": "3446c652b0bf785d62d2b94425bf9ff5e6ba91a455e59b7a280c200b6cfe7a7e",
+   "chars": 26974,
+   "lines": 634,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-hal/src/dtb.rs",
+   "sha256": "fe854884402b15f572ffd5bf1ad88cd087c0cd746ecb4f9e10436feeaf0f21c3",
+   "chars": 26093,
+   "lines": 652,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-hal/src/lib.rs",
+   "sha256": "e992e52ddc1b9eb3e2d4f3358caeeebe8818d188046d28908795022590f40f08",
+   "chars": 30767,
+   "lines": 835,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-hello/src/bin/hello.rs",
+   "sha256": "5d33622d949171e9763d40f1b8a95c5180a2b53b9f19ef44bbb4a3a139c6c547",
+   "chars": 5061,
+   "lines": 117,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-hello/src/lib.rs",
+   "sha256": "992b16a3683851ebf932ea3cc3441e7d8d0ffbea406d6af9b4a1a2dc11edfa49",
+   "chars": 12158,
+   "lines": 276,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-image/src/lib.rs",
+   "sha256": "f779e32de9c5d47b8d79dd7b2a08de64adb3f6ea7bf1f8b6ab69483a5ef8c1e0",
+   "chars": 59831,
+   "lines": 1565,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-image/src/main.rs",
+   "sha256": "55652f3b93499a51dd44d536c465d4b931462e8ee2262ed4f8f5f8ca95e4db85",
+   "chars": 8018,
+   "lines": 210,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-init/src/bin/init.rs",
+   "sha256": "dc830df967d163ef3c97d06e578ab606e756bf5775d5d170c88b3217399a6825",
+   "chars": 5098,
+   "lines": 120,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-init/src/lib.rs",
+   "sha256": "f05976a82880d300b69124fcbdd8e20ca03430dbde5e1e4bb1208f587787fb12",
+   "chars": 17954,
+   "lines": 442,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/archive.rs",
+   "sha256": "0228bdf42fd38288b90231d7b093389ce82b5c932db4ad925a55c0f593d12816",
+   "chars": 14456,
+   "lines": 367,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/db.rs",
+   "sha256": "6217d4f7f1f8dfdf80a519a48c0108283dda774aae33f9f7fadf37efedf6d61f",
+   "chars": 11283,
+   "lines": 308,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/fat16.rs",
+   "sha256": "4901619f22273a4262f6c3f44c922d7f8b94ac171f166312640461214e1b4afa",
+   "chars": 15127,
+   "lines": 404,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/index.rs",
+   "sha256": "051089174cccd9a10fb656395906e0e17a7a9b898bb04d7c68dcc58c71f3337f",
+   "chars": 14181,
+   "lines": 379,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/install.rs",
+   "sha256": "20fd1ae2feb08400e9bc4849f4cf48acfde605727ef490d82abee821b2bb16e1",
+   "chars": 17280,
+   "lines": 435,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/lib.rs",
+   "sha256": "8b2b5da38e2741cf5775b757edf1b4dbf2e2eaaa95f6c882741d848e9d04f94e",
+   "chars": 3358,
+   "lines": 86,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/main.rs",
+   "sha256": "d97ff8ac1a211c4f4a0110fd1577bfd601699e6e3c8de1dd74cce8e9e530e422",
+   "chars": 15207,
+   "lines": 434,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/manifest.rs",
+   "sha256": "0eac019de76e32f91d598634553e2f25c77341e78dd10424968d1cbad2048f38",
+   "chars": 13015,
+   "lines": 314,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/resolver.rs",
+   "sha256": "53d2912e8ce8c44931018f2a3ab884dee0d7c303c9c3a701b3b4fe04bfe08523",
+   "chars": 11541,
+   "lines": 295,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/system.rs",
+   "sha256": "98f0030ca2fba81f64b4367c2c8f4150db64a6f14e57a8558242b7245f1bbe3b",
+   "chars": 16002,
+   "lines": 388,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-installer/src/version.rs",
+   "sha256": "9a882de0dc54ebc58121646c46628ec2ebf4710188f65e04800328adf5156bb7",
+   "chars": 10969,
+   "lines": 294,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/apic.rs",
+   "sha256": "e7a188650bf1c996e659b2bc58a7fb8737c4b43e56d6c3bb2c2ca4253075eceb",
+   "chars": 21997,
+   "lines": 590,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/handler.rs",
+   "sha256": "df5573d44f42df918f9d286731e81d1f3c65740655452c1a52da62b47667d385",
+   "chars": 8487,
+   "lines": 237,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/idt.rs",
+   "sha256": "afba8408b04b343612dec8a3d57fbd3ee1442e08bb7d788fea18c1d548822aa1",
+   "chars": 11014,
+   "lines": 306,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/keyboard.rs",
+   "sha256": "6b3169474a0b1aa8c00ef89bb72ba46a1874958248e5fa044637d14c7402c3e2",
+   "chars": 17089,
+   "lines": 500,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/lib.rs",
+   "sha256": "a3610fb94966d9bf8ddec2a841737d6c69f8a8a2203522c9be07e71f1c293e9b",
+   "chars": 1892,
+   "lines": 48,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/pic.rs",
+   "sha256": "6fee77f1b7acecf1e1a44398e1896fa227d648be5bc6bb8fa4cda4701480ef56",
+   "chars": 12014,
+   "lines": 319,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/pit.rs",
+   "sha256": "ae04fcda40b5bde9dda64c900e792bb9c2b4847b70447029bad5a5604a6905fb",
+   "chars": 5758,
+   "lines": 165,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/ports.rs",
+   "sha256": "25411453710c2dfbfc8d387122c65e43ac959b733fb9e28b62a755b0df0ac911",
+   "chars": 4106,
+   "lines": 116,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-interrupts/src/timer.rs",
+   "sha256": "e1fe148c4c13a381a3c6027f49f97ce0db3337d22879c47e6a6dc735c3f69fe8",
+   "chars": 5641,
+   "lines": 165,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-ipc/src/lib.rs",
+   "sha256": "e8eec735817f23a870a2cb056f47a3580a90f7133a3c5b7b50dac2b868af40d1",
+   "chars": 14615,
+   "lines": 400,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/build.rs",
+   "sha256": "70db3ac3fe231ae4e8236a939e7ade2d9d34836e22db707a8772a55af34cba03",
+   "chars": 3162,
+   "lines": 72,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/mod.rs",
+   "sha256": "6a3bdd38eab68a08087527620307403241e9428bdae63d8f21b63a1d871a5eab",
+   "chars": 10525,
+   "lines": 276,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/cadence.rs",
+   "sha256": "21692177e84757ec833ab11dae441f8617c488841d5f1ad9e5598747b8a98a79",
+   "chars": 4500,
+   "lines": 105,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/console.rs",
+   "sha256": "c6a3458ea5a9b64dd3b842a90b8638cf2cb00954317f292a1d6809543a970ea5",
+   "chars": 10025,
+   "lines": 233,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/disk.rs",
+   "sha256": "5e21e1c57a02201ef8b90a8c68a8651bd95800210c02152173b4be9f93da1d4b",
+   "chars": 16314,
+   "lines": 389,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/frame.rs",
+   "sha256": "4e9e1cac175e6f9382b30ab58dab33c148af39fcc855d59611ef6c5ee01c6a27",
+   "chars": 17731,
+   "lines": 414,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/gpu.rs",
+   "sha256": "09eda406a11cd4c84877aa197f92cbd6f76fa3f36a93b611fc3633f94bffde5d",
+   "chars": 25764,
+   "lines": 637,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/heap.rs",
+   "sha256": "ae51b81bf792cfcbfac12d9afbcb6aace18c4aad2a4803a937862cbf7d29dd59",
+   "chars": 1225,
+   "lines": 31,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/input.rs",
+   "sha256": "59121519eb6cf70b72b9690ffc288d1da5de2de0a80451e7e9b6cce55a667721",
+   "chars": 7165,
+   "lines": 223,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/interrupts.rs",
+   "sha256": "bd32049855edf3a90dfa960f6d30ac3f10a7e8293a5d5f423aa08a645f95f5d0",
+   "chars": 27101,
+   "lines": 625,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/layout.rs",
+   "sha256": "7b2a54789c8f08403d407d02fcca7c9266af4020da142a393308ee2eb64befaa",
+   "chars": 11626,
+   "lines": 279,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/mmu.rs",
+   "sha256": "8729c7d48262998d98723574531973ccbf68e255d49af03d694b02576821a173",
+   "chars": 11171,
+   "lines": 266,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/mod.rs",
+   "sha256": "2be9587467462e3c9ca5ef2b8131c1193926da5a08c76e4c5049583a454a3665",
+   "chars": 12321,
+   "lines": 286,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/net.rs",
+   "sha256": "73a490014c7d4bf26921f4649902daa8da378c401ab2774ae83a7cc431b98219",
+   "chars": 25984,
+   "lines": 704,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/plic.rs",
+   "sha256": "871254ce82230152881c53e09674b2e7e0e7bf9139eae6b97870739083a619a3",
+   "chars": 14233,
+   "lines": 353,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/regions.rs",
+   "sha256": "a6b2fa5fdaaec06f3e146b48a4994647e2c0833b2257d677a6e6c1d2a0af6450",
+   "chars": 6505,
+   "lines": 157,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/sbi.rs",
+   "sha256": "a16dea78676bedda458c8a6f9b558f73f1d70f20db4a1c593938a75ebd324495",
+   "chars": 6590,
+   "lines": 146,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/smp.rs",
+   "sha256": "a6ac30fac1d3f039bb50a1fd20dc7fb452c4e078f1ff251a2d319c2e7adf3303",
+   "chars": 28880,
+   "lines": 636,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/start.rs",
+   "sha256": "69a153aca8c809571458f31af105fb15e46b43f40bca2bd085800053d314c78e",
+   "chars": 21934,
+   "lines": 446,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/syscall.rs",
+   "sha256": "5e1562ba0de7e2c73325143b3d57710f56d2f679e70c1f739ec87846d825df92",
+   "chars": 16590,
+   "lines": 387,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/tasks.rs",
+   "sha256": "1007901c2a63c51b35ed3e7a0987c526d103f79f32b9d4386fdd3eede7bd088b",
+   "chars": 22090,
+   "lines": 514,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/timer.rs",
+   "sha256": "a3c9c9ee5e259afa720cbd72c28bf4d5c621aaa01b83cd28425bab3f875aa684",
+   "chars": 6337,
+   "lines": 166,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/trap.rs",
+   "sha256": "7c6d1e45adb99531fb4ed3935ea2dabef06e2221e8a0465776bd3a195af209f2",
+   "chars": 35476,
+   "lines": 819,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/userspace.rs",
+   "sha256": "040805ef320c4ffed55251c9b9d65e43a29c5f5f09f74e87b82031c0a4fa56bc",
+   "chars": 19018,
+   "lines": 464,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/riscv64/virtio_input.rs",
+   "sha256": "6e50817d9db69d23ede92198349de7e76ca47b47ce2220f60e82aedc0902b8d6",
+   "chars": 35165,
+   "lines": 879,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/disk.rs",
+   "sha256": "cf3359ef55beb0340584dae4e9c2ab12f476c8b12e83e20fd693b6203758ba81",
+   "chars": 10844,
+   "lines": 251,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/fast_syscall.rs",
+   "sha256": "a83f33128aab9c7763d90173d251e68f11cc51df8c279a773598e5e0cdea0897",
+   "chars": 23238,
+   "lines": 524,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/fbcon.rs",
+   "sha256": "f5f70de26707c141c884fe3149ef3eb557e6ab3df15fc548fdd82339c32e99d1",
+   "chars": 8903,
+   "lines": 236,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/gdt.rs",
+   "sha256": "16482b42255ee24d5ed849f0952d2806125e80f344e81cb7413ca9cf39deedab",
+   "chars": 9915,
+   "lines": 233,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/interrupts.rs",
+   "sha256": "ca0c484d52c9a9152cb025b2bfd38c7ec89e4bfe6c58031e448c1d343283f571",
+   "chars": 70903,
+   "lines": 1635,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/memory.rs",
+   "sha256": "0264592b61176249511a7e71073975a9ea2063cc541f18896f6df23a44017400",
+   "chars": 6919,
+   "lines": 156,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/mod.rs",
+   "sha256": "e55b0bfab0bfaefaf382da963ae27117c63e28c8d7d2b36e157d32e75aa1275b",
+   "chars": 670,
+   "lines": 20,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/serial.rs",
+   "sha256": "b9af4839f46de7bb20c4ab973d5b9f9803f4b76b3ae0cca932d1df980c662b8c",
+   "chars": 5048,
+   "lines": 147,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/userspace.rs",
+   "sha256": "02955a2c42e9af8e396c79e99d23d29dcf3209d329dfab5d3e2d2c7840c87378",
+   "chars": 47130,
+   "lines": 1098,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/arch/x86_64/vga.rs",
+   "sha256": "0b3fb9914d8abb6f54c505e431315dcb65b9f5d8f5bab046a36560c829a8de7c",
+   "chars": 14677,
+   "lines": 405,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/audited/mod.rs",
+   "sha256": "04775ba19578c3806234e97042e5aa175adb4a5e22a5579c49d720e77e192baf",
+   "chars": 11505,
+   "lines": 270,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/audited/riscv64.rs",
+   "sha256": "e08dbe63ba06c8faf8c72f7e42a53ccc9eeb61358ac49a4b26a49a93ccd70826",
+   "chars": 21563,
+   "lines": 591,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/audited/x86_64.rs",
+   "sha256": "67c2bf29267a531098c902a38ac991dcf9fd2863be5443b481f8d5cb0c6c03a4",
+   "chars": 32885,
+   "lines": 828,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/fs.rs",
+   "sha256": "c12327a9e00c230c9be65265f2b5d5cfc4f6ec97bc69d152624c958b2db06a78",
+   "chars": 35819,
+   "lines": 906,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/ipc.rs",
+   "sha256": "b341c3a67e0ea33a9c7a25f22e5908bac05ee6a319cf483d4dba4d5fed23418f",
+   "chars": 6366,
+   "lines": 153,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/lib.rs",
+   "sha256": "8b11219463e02100e9f854edc97da14445956bc7acf6a316001548320e095c43",
+   "chars": 7722,
+   "lines": 177,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/main.rs",
+   "sha256": "04a01245999f890581d348d5aa3fe1ed33e96650d070e002d8414c56c82bc477",
+   "chars": 21433,
+   "lines": 495,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/riscv_entry.rs",
+   "sha256": "106fd2bbbed089adcd3be17317faa6e87e4fb8267330b43aa2dc844362d9ff7c",
+   "chars": 17501,
+   "lines": 403,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/surfaces.rs",
+   "sha256": "f80e84974a48080c24a19adb76b421518a51c737c57bffe5a0aab2e57063f41c",
+   "chars": 16267,
+   "lines": 424,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/syscall.rs",
+   "sha256": "a67b2dde8aafeb897cb796d1055c2968eb0104d5d73aee7fac76ec0cac15af15",
+   "chars": 145848,
+   "lines": 3601,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-kernel/src/tasks.rs",
+   "sha256": "a728faaf293271106e7d907190169bd676f34b3fd04052e405828d43f2082699",
+   "chars": 4114,
+   "lines": 95,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/examples/hello.rs",
+   "sha256": "5e518a8459a91c547ca716d4e6ef51121f52854e3e192c6acde5b650b2f9d1f1",
+   "chars": 2145,
+   "lines": 62,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/file.rs",
+   "sha256": "f6da49a0115c0af1bcdb4bc9bbe2f0c38449ae5bcfe391d4252fc29ab656ceea",
+   "chars": 7758,
+   "lines": 238,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/fmt.rs",
+   "sha256": "88bfdc22a020bf87c29bd6fab4f4bf230ab78194aa3030e5d988d53dfa2d5069",
+   "chars": 9665,
+   "lines": 310,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/heap.rs",
+   "sha256": "26847043d7fe7a71363ad80031842ada50636a2bfdeff65c8e9f2e411bcb344e",
+   "chars": 23817,
+   "lines": 645,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/io.rs",
+   "sha256": "74f79be11d574952b327676ec3270b3b9d69ab68a5839818acbc5319328e9885",
+   "chars": 39837,
+   "lines": 973,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/lib.rs",
+   "sha256": "b206b7c3dd48da76b3e755c507f5f737ad0c2107e07200f050c52b9cdd8519da",
+   "chars": 6652,
+   "lines": 156,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/start.rs",
+   "sha256": "828948ae2b17a1f6b25510769568a6bf2fd8868f4513e98dd4d8dd8a90f5c624",
+   "chars": 5402,
+   "lines": 147,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-libc/src/syscall.rs",
+   "sha256": "bb5aee0c7512ebbde4bfff8b19ab60167a7c013ea4b4ac4e95c5b824656d86ee",
+   "chars": 38406,
+   "lines": 959,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-memory/src/addr.rs",
+   "sha256": "40bf99dfc73237c4d757352aa25c260a08b1e80afe8b35eb592501c9a4fc396e",
+   "chars": 3361,
+   "lines": 84,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-memory/src/frame.rs",
+   "sha256": "21cb22823496e871ec9aeb8f3653aa02b35d801b2eb74f2996ffbb1ed1ec8e74",
+   "chars": 7397,
+   "lines": 201,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-memory/src/heap.rs",
+   "sha256": "058e1e0f41017e0a15b2297c385a1e3df0ec69c7175ac8f17c921b8dc21a771f",
+   "chars": 11046,
+   "lines": 297,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-memory/src/lib.rs",
+   "sha256": "08ec2a21a35c2716b8a089594717febd446d524e18e5633f913b92be136a038c",
+   "chars": 1605,
+   "lines": 43,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-memory/src/paging.rs",
+   "sha256": "f718fdb831d0f59340e73b74165661aa9d26ea97e90270d06257ac888462a014",
+   "chars": 7800,
+   "lines": 201,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-memory/src/sv39.rs",
+   "sha256": "9a034931cf1e69b05addb4939759ff593d1b4db73f22551b7f2ac0eaad724151",
+   "chars": 24631,
+   "lines": 667,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/arp.rs",
+   "sha256": "81bb99073b4e874668f7a3e1f1721563001a73178d82c2f0b9002f8c0861e87d",
+   "chars": 10514,
+   "lines": 323,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/ethernet.rs",
+   "sha256": "d4567ae9e473285d504d36f70e85de139bc16c6c7259196c4e69df28b82bd47a",
+   "chars": 5701,
+   "lines": 180,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/icmp.rs",
+   "sha256": "2f9903d1bb343fa792a1f298a345249917d4fefc95a330fd0ef2b36d37c0c1e7",
+   "chars": 3665,
+   "lines": 116,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/ipv4.rs",
+   "sha256": "49a14af3cf688f8e1b537dd4228f71fa5b2976e5c48566d809b663690467b370",
+   "chars": 15325,
+   "lines": 463,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/lib.rs",
+   "sha256": "e25fe41c1f53d255d5e616ae8d826b9165033880fbee93c2a7a76838e67d2126",
+   "chars": 2552,
+   "lines": 69,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/socket.rs",
+   "sha256": "bbf0bf5d5dcc484d39bd6c5a0700881a3fb922c91bbdc23ed067de18eeb53d4c",
+   "chars": 12365,
+   "lines": 345,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/tcp.rs",
+   "sha256": "aadd2270cbe28604632ee6602cf5bf49e46cd181d1ef317dbc77306aca1d033c",
+   "chars": 22352,
+   "lines": 585,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-net/src/udp.rs",
+   "sha256": "56fed59d56312a035977f4f613506794c66f56ecf0f4fee5781630907fdfd35f",
+   "chars": 8178,
+   "lines": 243,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/bin/rustos-dns.rs",
+   "sha256": "08039ac21d74951e5080588e9132d98e5ec6d64e85617a25885943dabffa8fc2",
+   "chars": 2166,
+   "lines": 48,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/bin/rustos-ping.rs",
+   "sha256": "6b8fdb5b271ded6660cd4e845472fda4f359b230e9714d470cb9521f60640bae",
+   "chars": 1824,
+   "lines": 44,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/dhcp.rs",
+   "sha256": "3fa81d0d3657909834005dc0a7c87b28d5643842abf07c8daadbeb6d5ecd4e70",
+   "chars": 15702,
+   "lines": 434,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/dns.rs",
+   "sha256": "caece513946ce45bd90a5ac74586e37cc13a67bf75d54b9c48fa68f9bd722d74",
+   "chars": 12585,
+   "lines": 364,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/http.rs",
+   "sha256": "42b26935206b763384b081c8268bbfefe66ce97e131e0947385393e8d3b6b90e",
+   "chars": 10098,
+   "lines": 261,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/lib.rs",
+   "sha256": "7d109f871cbac2b87b6ad74dfe21f7dd7e7395f7b4772ca69c31a7c2d637a261",
+   "chars": 847,
+   "lines": 22,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/ping.rs",
+   "sha256": "6f42a3920619b9f1eebdc8efab8cec0a96e02cf9b67ca7fc38d7bdc413d6ef22",
+   "chars": 7604,
+   "lines": 222,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-netapps/src/transport.rs",
+   "sha256": "2eb961e3892bf1d7b34e23d37419d986d3061bb4e163790d5e22af5d3b9e0283",
+   "chars": 11246,
+   "lines": 347,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nic/src/device.rs",
+   "sha256": "cd6680b9e65152412a56babc8e3d80db1368132dc68cba506199dad4402c3082",
+   "chars": 7532,
+   "lines": 238,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nic/src/e1000.rs",
+   "sha256": "139db54d128b39857d943fe0c486072cb7f62a0fbb4e4fa66038bef4dbcb2b6e",
+   "chars": 15324,
+   "lines": 476,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nic/src/lib.rs",
+   "sha256": "ac2af5a72b33ccba09a6871b2ee03829b1af4f046558bc5f5ea4a8fe28411ab2",
+   "chars": 1785,
+   "lines": 51,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nic/src/pci.rs",
+   "sha256": "5a3d2abeff016a02129b66dfba18559a6d978dd455a439743198fa41a0ed0d69",
+   "chars": 14751,
+   "lines": 422,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nic/src/ports.rs",
+   "sha256": "9bd002dbe46c77835879c9b24ee818dd4be23f6b9e718a5883140d8a4c336328",
+   "chars": 6189,
+   "lines": 189,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nic/src/virtio.rs",
+   "sha256": "ab4c2f687191b1b5839be5651fcdfc54a102b2fb3b73f9b370f63aa6880f14e0",
+   "chars": 13915,
+   "lines": 396,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nvme/src/block.rs",
+   "sha256": "e36d286935537f9d3b29fe8a48cc881f798d906b2e7c8054ec6c35589499f8ed",
+   "chars": 4479,
+   "lines": 120,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nvme/src/commands.rs",
+   "sha256": "c7050c1588b5d34349ee399fea4e668b48319b025e5ac223bd48ae39d5f59093",
+   "chars": 16261,
+   "lines": 427,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nvme/src/driver.rs",
+   "sha256": "1e6a9bd6a07f4af3677f56808c570445e219f477ad281278095cf4665ec818aa",
+   "chars": 20280,
+   "lines": 544,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nvme/src/lib.rs",
+   "sha256": "561702a42648e7b5ef3c4abc666af496469daaaecc6106bcf05198ad3bb5cde0",
+   "chars": 4301,
+   "lines": 104,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nvme/src/queue.rs",
+   "sha256": "b4f0ed6dc8faf0cd6a58c6483e0a26ee3ef498f86769626035e839d72e6f046d",
+   "chars": 12222,
+   "lines": 344,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-nvme/src/registers.rs",
+   "sha256": "d8c54741e255187e2ba29afe3838a4acf7b2b97ceda12221f8c9b42cc57ffa0b",
+   "chars": 11832,
+   "lines": 340,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/aml.rs",
+   "sha256": "b8ce512748659b6b761c67d0200757908e36af487fc9b4818004e654b29ebb65",
+   "chars": 11377,
+   "lines": 307,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/error.rs",
+   "sha256": "0c3deef9e5c8e1fdb3e33ff559d79a88b6f8fb76e38717d4330215d8aaaf915a",
+   "chars": 3308,
+   "lines": 73,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/fadt.rs",
+   "sha256": "032286ecbeb6e46b9e87e8657becdd483dbd20f6c771b95cc466a527353b5884",
+   "chars": 15604,
+   "lines": 394,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/lib.rs",
+   "sha256": "e9b4ada3b5831e319d549a9965bee16fb6f4cccdd931d9b45860f1ba3b972c88",
+   "chars": 1844,
+   "lines": 47,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/madt.rs",
+   "sha256": "8b7594b9a9c32e855889cb9cf7bb87381fd36956b9dcf7c1d14b51651f2a4518",
+   "chars": 13486,
+   "lines": 392,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/power.rs",
+   "sha256": "e09a97a9334bb7127f0f15bcf2b2f9f42442df8082417ac8608b21b83b89c0c1",
+   "chars": 16072,
+   "lines": 437,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/rsdp.rs",
+   "sha256": "88e3f858b86305fecf969d6b54d705890fe62aa1076ee9eba2f09e0abbae367f",
+   "chars": 14077,
+   "lines": 379,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/tables.rs",
+   "sha256": "03e78e26e33c952f6f6ab6df69ca57ab95d180747224906a1db3e1b364b5baeb",
+   "chars": 14287,
+   "lines": 408,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-power/src/test_tables.rs",
+   "sha256": "59c9c08961fc5cba8a79b08ca5fb17dab64f44c30b9e65da0b312699316d96f2",
+   "chars": 8859,
+   "lines": 230,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/address_space.rs",
+   "sha256": "9821474f0d5b2031a11c0c64a6acae8a9a0633ca0eb69dc3a9fd3b4f1e77ad93",
+   "chars": 11038,
+   "lines": 298,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/elf.rs",
+   "sha256": "f6e513fefce1067ff30687cbcfa1aa56086bde919470d908bc415d65564f533e",
+   "chars": 13762,
+   "lines": 372,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/lib.rs",
+   "sha256": "57abc140135e1087526d81a12c496a2437eda2e660aba8c992199679cc9836f6",
+   "chars": 1962,
+   "lines": 44,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/pcb.rs",
+   "sha256": "e739a1edd4e77c6a3a466b3d5b86c7776c1e8c3d26170d662b0ab8842835c794",
+   "chars": 7430,
+   "lines": 225,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/scheduler.rs",
+   "sha256": "0f78a2c67574d711dcbaf83920bec1fff9cc17c7d0a521cefbc1d712c47c0faf",
+   "chars": 4230,
+   "lines": 123,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/syscall.rs",
+   "sha256": "72181261c023679cfe34c07b8dcbb14b8e320c5ff5cd429f71904291c8770842",
+   "chars": 12311,
+   "lines": 301,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-process/src/table.rs",
+   "sha256": "7ab0eb30b2630cfaa9c08c841653a29944661aac01472f2546de0ff806b489e2",
+   "chars": 13156,
+   "lines": 358,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-runner/src/lib.rs",
+   "sha256": "86aabce3c4c4f5702c70dd2d9d55852d92b2cdbcdb2b80211fad074b131b2877",
+   "chars": 27519,
+   "lines": 772,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-runner/src/main.rs",
+   "sha256": "6d8ca0beeec6f118f1cb7645b6926e704b6dccf7b1b647d6ec4ec0ee6c339d8c",
+   "chars": 3054,
+   "lines": 78,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-scheduler/src/context.rs",
+   "sha256": "a18cabb0eedef08a1aa72414311bfd6861a44bc276676a29807ec29b45d0ad5a",
+   "chars": 54274,
+   "lines": 1275,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-scheduler/src/lib.rs",
+   "sha256": "28296c0e6b85fbee6f9ec25701eed95f41712940ffb60bfd1a9e1ba6331423d9",
+   "chars": 3017,
+   "lines": 68,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-scheduler/src/scheduler.rs",
+   "sha256": "5294afde422fce84f1f1f1d2030c1e6374c5d4d0539d7cc37369ecc88950d4fe",
+   "chars": 32053,
+   "lines": 802,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-scheduler/src/syscall.rs",
+   "sha256": "bec08069f400d228dfe615613b3cd4d7c5102ea0c37aa8778631a11cfe30b2cf",
+   "chars": 6390,
+   "lines": 184,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-scheduler/src/task.rs",
+   "sha256": "dc3711b93a1f6d9aaa108c26260ef062f28145d9c6b35291fbedf65866f795bf",
+   "chars": 14115,
+   "lines": 378,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-scheduler/src/timer.rs",
+   "sha256": "e7d7c0af8a293b4851e8972a1ad69aa6671c8dd927fd9e08c8f93e05002954ec",
+   "chars": 3821,
+   "lines": 136,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-sh/src/bin/sh.rs",
+   "sha256": "d809f63d3b25101edbc287d286b356bbbd6c8a8890e679b963490d9405020748",
+   "chars": 4633,
+   "lines": 110,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-sh/src/lib.rs",
+   "sha256": "d51ce9dd61d5f68b6a65313fe6688c5a81c91cebd7307b02698325735ec1660b",
+   "chars": 70190,
+   "lines": 1671,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-shell/src/fs.rs",
+   "sha256": "5ba5457a5aad94d025a7e035e873c06523b307c182619abddeaedb08e9ea1e7c",
+   "chars": 4266,
+   "lines": 139,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-shell/src/lib.rs",
+   "sha256": "dcef3e977c2cff0dfc97cd8f5e8b9774270cb1a4c7b01b3e67d9a2b1cea7e892",
+   "chars": 395,
+   "lines": 14,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-shell/src/main.rs",
+   "sha256": "abc5edb62b436ef4bbdd78df78e33cb85363c86bc22ca9204c80117f9af01b12",
+   "chars": 1439,
+   "lines": 45,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-shell/src/parser.rs",
+   "sha256": "3d7b93f5eb2882d10094e2cc448df25d51543f3b34beb0efcf99d8aa409d8f75",
+   "chars": 4835,
+   "lines": 180,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-shell/src/shell.rs",
+   "sha256": "a95dedda1516641a9d559b23965fce84d8806d8e9e11638dc25139399a391fa8",
+   "chars": 5721,
+   "lines": 173,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-shell/src/syscall.rs",
+   "sha256": "1a11b1fda8e38b0848a43909b7f9c6665439663936f1a3164a00e799cbd152b6",
+   "chars": 2976,
+   "lines": 67,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/ahci.rs",
+   "sha256": "e3d4a99ec645a002ad3c457f4c1810b4194e85726d5a27c58756c5c9024dd06f",
+   "chars": 20543,
+   "lines": 585,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/ahci_disk.rs",
+   "sha256": "dc4c8a1e6c912aada9eb77faec2fcb2ae8e0f1006ac6fbb5ba15c07e9c2a58cf",
+   "chars": 22411,
+   "lines": 564,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/ata.rs",
+   "sha256": "21e5bed93adaab835ef4bd8a4272cd87f576a430594860d6b98b12a40e7cef5a",
+   "chars": 19308,
+   "lines": 535,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/block.rs",
+   "sha256": "a3e9510dd6f4c3152b7e17ba1bf1863f598edc103f99c1298d9a4c39215682f5",
+   "chars": 6856,
+   "lines": 196,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/lib.rs",
+   "sha256": "e7c9683cee5addbb8917cc780120f675960cd66bb88611eb9990e522cc44c0f0",
+   "chars": 4069,
+   "lines": 104,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/partition.rs",
+   "sha256": "99e86c865196debbc1a5e084c19ab609502b1cf72ed2c05dd31b94026d78048a",
+   "chars": 18564,
+   "lines": 490,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/ports.rs",
+   "sha256": "0459d2ddb47cc72c72bcfae929f3851a3f983b18078fb668cc12a873e443dca7",
+   "chars": 7697,
+   "lines": 231,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/virtio_blk.rs",
+   "sha256": "255a4520407c94571988f5813b0e9937c7e5c7c37754bfebbca7e2b38282d235",
+   "chars": 61100,
+   "lines": 1447,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/virtio_gpu.rs",
+   "sha256": "d8b5a9c6f3817257b0222314820627cdad9ba297236412b8bcd19e1ece615c8c",
+   "chars": 71651,
+   "lines": 1642,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/virtio_input.rs",
+   "sha256": "938710273ed5324709eafa3dd9dc41c3995e5a65f06a839556a2d1328c7a52c7",
+   "chars": 95513,
+   "lines": 2353,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/virtio_mmio.rs",
+   "sha256": "9c20162f0b8f6e3f7200f9e5a1ee91aaf6124dd7a82e0bcdd96ed668b500cf2e",
+   "chars": 27752,
+   "lines": 652,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-storage/src/virtio_net.rs",
+   "sha256": "a5d06cd06d496793740f288bcaaaf12e650755992fa35854db2d4b0c30db384e",
+   "chars": 73060,
+   "lines": 1699,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-syscall/src/lib.rs",
+   "sha256": "66b433a3e66239386ae34cab31592fb96501863831eff5ba85010703101f7b06",
+   "chars": 40018,
+   "lines": 910,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-terminal/src/bin/terminal.rs",
+   "sha256": "936f94aab90576862cfe6365e5733139e4c64086b9427735ffccbd9f99dce36d",
+   "chars": 5705,
+   "lines": 142,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-terminal/src/lib.rs",
+   "sha256": "433772a570eef4c8ee3f440529e899bb3d5c3d17777531b30bdca855de1c8d37",
+   "chars": 41071,
+   "lines": 1019,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-toolchain/src/lib.rs",
+   "sha256": "08157ed9e44b98fbee2241a512b73410276fdc8a22e57b8692aa7f4337dbe614",
+   "chars": 26988,
+   "lines": 764,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-toolchain/src/main.rs",
+   "sha256": "e6d9b82eca21d4d01d747264da82483c420453286de264f0f23535d730578788",
+   "chars": 4472,
+   "lines": 133,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-tty/src/lib.rs",
+   "sha256": "75bc8020f5131dbb2a325869de0f7bbdcf465cb32615f3bd7c8f8515e4918493",
+   "chars": 30274,
+   "lines": 863,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-usb/src/descriptor.rs",
+   "sha256": "6fdfa624f6144f63abe9d20389f40bcfce36a54c681d2e214627e0c443f64b01",
+   "chars": 14165,
+   "lines": 449,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-usb/src/enumeration.rs",
+   "sha256": "f03c77bdf211627bfdc620dcd76be06320dd963b850d33306860206090fc3418",
+   "chars": 11553,
+   "lines": 375,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-usb/src/hid.rs",
+   "sha256": "272490332ebe02fcad9358194e9f928297a7a4be24b4f86811db3f95fe0298ec",
+   "chars": 13449,
+   "lines": 387,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-usb/src/lib.rs",
+   "sha256": "3ba2ea90098f69004a2dd37d840204e37379187172dc5f828dfb060dabb903de",
+   "chars": 3215,
+   "lines": 88,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-usb/src/mass_storage.rs",
+   "sha256": "78fb1f56a6876623982263f1ab030350a4f40a693144316e9315306e8f3035e9",
+   "chars": 16482,
+   "lines": 489,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-usb/src/xhci.rs",
+   "sha256": "5dc0c9f902e7d69f30476437d6fabf7301aa1baac08fafa570037fc492addf68",
+   "chars": 16552,
+   "lines": 486,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/db.rs",
+   "sha256": "f0c7c15d6a838a8401b7c5bf1525a0cce4a0d9790c28f73b1f7c677b535efd33",
+   "chars": 17011,
+   "lines": 497,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/lib.rs",
+   "sha256": "da742a0504c85a216d99ccbd6ef5de22efba86b8eb839fed09870c7aaf6ec684",
+   "chars": 2281,
+   "lines": 55,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/password.rs",
+   "sha256": "035db4524376f62103e68a7471d64d25304fbb9f6a83066b750ad6172e0561f8",
+   "chars": 11940,
+   "lines": 311,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/perm.rs",
+   "sha256": "0777054873a0715f1ec52464213b2976eeec922f1fdbb3a4aacde02350862c3d",
+   "chars": 12131,
+   "lines": 357,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/serialize.rs",
+   "sha256": "f6663410d1607a901e1e35d4b47ca5814a3cee38c9fe28d65e2dbf0ce80969dd",
+   "chars": 14262,
+   "lines": 412,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/session.rs",
+   "sha256": "6f6e0b412a2782c864be68ec034eae68d3761c9d302339355fb6494fa882319a",
+   "chars": 18138,
+   "lines": 564,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustos",
+   "path": "infektedpc/rustos/rustos-users/src/sha256.rs",
+   "sha256": "1e473959d2360b07cd71673e60e57b049f38a5903a0ba1b9a98ba898644fd39a",
+   "chars": 6315,
+   "lines": 183,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/ai.rs",
+   "sha256": "d267f06c3e6e48543971d0226f1d25e8fd82f7fbc6e15ed3836ee9e349e156a8",
+   "chars": 33098,
+   "lines": 923,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/ast_inject.rs",
+   "sha256": "1101fe3a85319e905b6007b32f94fd620602a60be873dbb00dc0cde22b30f212",
+   "chars": 19195,
+   "lines": 464,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/bookmarks.rs",
+   "sha256": "f52afe29ba1115aab0a70fb56eba9b60a0af9d1d1748653024daca75d2dfa0b1",
+   "chars": 10463,
+   "lines": 295,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/breakpoints.rs",
+   "sha256": "e61223dbbf37a43a5cbe2407951af89f287066f3d8ed7a0c72d168c58bef7d70",
+   "chars": 5159,
+   "lines": 180,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/codegen.rs",
+   "sha256": "f104247b24b772642ee115d21612a21ce5b5e093ab53c2d7b498637cd58ff92a",
+   "chars": 290261,
+   "lines": 6842,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/console.rs",
+   "sha256": "37d3c7e5985c36feac0416ae3a1f076e30b90d60ff067b4f9bc4bf48b5c63f99",
+   "chars": 5650,
+   "lines": 168,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/db.rs",
+   "sha256": "7e51360062bc73362a759cb0ed35de0d8a10c4fb8cf78dc7714681b8bf692615",
+   "chars": 67040,
+   "lines": 1851,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/explorer.rs",
+   "sha256": "6ed32ff3381828fb3eb3b0864ee4ae556cf01f2eb7ff94de64fa5af7dd7cb3b7",
+   "chars": 28125,
+   "lines": 774,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/flex_preview.rs",
+   "sha256": "6a80ee971d4dd75a28e84fc2e63bd90ba64213e5659b90e511becd9720c8318c",
+   "chars": 18959,
+   "lines": 498,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/form.rs",
+   "sha256": "e35b49446253bf028741e3f03a80927056c546f4aa332a67b20d1cffa3f1e220",
+   "chars": 204224,
+   "lines": 5343,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/form_class.rs",
+   "sha256": "31ebf7a6f56596d6f2210a2b40db92380de31e4341f3cee7ed0772e2a3563b19",
+   "chars": 8489,
+   "lines": 237,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/git.rs",
+   "sha256": "17b51352928a7d1ba0c65326778fa6e5d39e2eb3882090ffef8845d744fe94bf",
+   "chars": 94244,
+   "lines": 2674,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/helpers.rs",
+   "sha256": "d793253254aaf5bfe2b63afe29146d7e5509fa9d7c497cb2b97376769a127b94",
+   "chars": 8134,
+   "lines": 238,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/highlight.rs",
+   "sha256": "29be8e092090f72d43a324a5f2e9eff2e9056cad98f40945a5cc3f9c4d0df04c",
+   "chars": 16689,
+   "lines": 493,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/history.rs",
+   "sha256": "756e140314c1e330949eacc392688e443ff0ef594267bc88b4ceb725f05188bf",
+   "chars": 37586,
+   "lines": 1055,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/i18n.rs",
+   "sha256": "78ed4e58293b0c776474736964b109864b14d6754aeba93e29e4a5f70ddb9a75",
+   "chars": 42082,
+   "lines": 1029,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/icon.rs",
+   "sha256": "e9739a21de1ea4ef1b71bf9a859dc3d2182356628fb27c2d72d4b22b3eee6bd6",
+   "chars": 27658,
+   "lines": 702,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/identity.rs",
+   "sha256": "0f9f33191d4fff0b23003d65f614919666c5ddef1dd543c03622dab1b36b9a24",
+   "chars": 5444,
+   "lines": 145,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/layout.rs",
+   "sha256": "bdc2db03189eb1cd03b0c8283e3abe508f9cbef7546338caf0f6fd8ccb0fa699",
+   "chars": 78156,
+   "lines": 1976,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/lib.rs",
+   "sha256": "5e396f9e5134b0159d3578d0a40010e22f6d7d0806ce0f1b526908b3c03d377b",
+   "chars": 4115,
+   "lines": 123,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/links.rs",
+   "sha256": "4f0b198a139f99bc8101b78a6586ecdeb1f836d01d444330f19308a90e449329",
+   "chars": 7187,
+   "lines": 193,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/mcp.rs",
+   "sha256": "245c9147a8ddd26b185962c6452f4e283d8eab4a88423d6268004b2838ea4491",
+   "chars": 61200,
+   "lines": 1598,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/outline.rs",
+   "sha256": "87c5155b132867326ab4ab557c936f2ca4c136947fab763bd81496f208377b30",
+   "chars": 8782,
+   "lines": 286,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/package.rs",
+   "sha256": "fcab7cc7dfce6aec641f9169642e069d0c27a6b3513ce89fdd5eaa702cee0556",
+   "chars": 43309,
+   "lines": 1190,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/platform.rs",
+   "sha256": "3a099f4dc7a90b8f59f0d6b44c883005acbc35e774cee27841f9c9ea607069c7",
+   "chars": 6570,
+   "lines": 205,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/profile.rs",
+   "sha256": "afc969d71ab0bca832c70c3b54e7395f4f3b03b710611bd4e61eecf4c4c158e5",
+   "chars": 50471,
+   "lines": 1338,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/project.rs",
+   "sha256": "652ad6142fd6a481f4a0f984b12ba4d60bfdd27ef7a83f6b4ccaf032970049ee",
+   "chars": 61474,
+   "lines": 1338,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/project_config.rs",
+   "sha256": "1a5b63ad3fd9eb8f652c1c2193c0ff74ddcd9eb89637750ac63eb4d882e7dbfa",
+   "chars": 19844,
+   "lines": 562,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/run.rs",
+   "sha256": "8222946e4a16ee83f51d8055738bd31a251437893339a1e68ff495ac49615583",
+   "chars": 31448,
+   "lines": 782,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/scaffold.rs",
+   "sha256": "212e40ed42895f0f039210d842b92bf10b8cd76b6885ec4b8d4966a086807dfc",
+   "chars": 15407,
+   "lines": 361,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/search.rs",
+   "sha256": "949bb6728547d8baf64704cd07f0e02b2a6e183c0fc8392d2851f62e340bb49b",
+   "chars": 15335,
+   "lines": 415,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/settings.rs",
+   "sha256": "dea19a4f3bba211c11c73a35251ddaea9026b05df5344612e2246ee1db1cb0cb",
+   "chars": 22073,
+   "lines": 600,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/setup.rs",
+   "sha256": "a96dbae8df082b018ecf07f7989f7a4f21f9269fcc1712b36b9e6c1e6ff1c8c7",
+   "chars": 19574,
+   "lines": 558,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/tasks.rs",
+   "sha256": "45361a43e0cbf39674c88de056ab6e948eccceb944e083ecbf25e3f30dd8cb49",
+   "chars": 3423,
+   "lines": 113,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/theme.rs",
+   "sha256": "9e0001fe35836d74641502d9a5c64567afdd9e18f1398fd5cc092b177dd29a23",
+   "chars": 21355,
+   "lines": 605,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/tok.rs",
+   "sha256": "ba3350edb3f11de725dc10b2594f8f5fe2ab206d86d62dd807cf71d1c0c3d976",
+   "chars": 8125,
+   "lines": 229,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/tok_font.rs",
+   "sha256": "2832a0b0542da36f3d00c4560e39f5c918c78197f8d4f76f705f9ca12061907a",
+   "chars": 31106,
+   "lines": 1275,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/tok_ttf.rs",
+   "sha256": "dac6ec41f6dce5a7ce9e759735c6167a667962edc7155518dd1b1c9211c6b36b",
+   "chars": 16533,
+   "lines": 464,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/toolkit.rs",
+   "sha256": "e647418c329c91fee675d46f39e4ca166ea2c0b112c1197c38f0a3fc73e23c60",
+   "chars": 141156,
+   "lines": 3349,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide-core/src/ui_schema.rs",
+   "sha256": "c29dcadcaedccd9195a0ad71523580e2b186cfe1d2b75c7ba32526c6c7b45dce",
+   "chars": 19868,
+   "lines": 608,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide/src/app.rs",
+   "sha256": "2c924f5593061084a77b3bee0b92b6f91d8f7653efe1e49918028c30da332a24",
+   "chars": 1532344,
+   "lines": 36738,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide/src/dap.rs",
+   "sha256": "f43d355ca2ad35fbb27251d36aaffd6805af7c4702ca2d622758cc0ba232da71",
+   "chars": 53185,
+   "lines": 1389,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide/src/flex.rs",
+   "sha256": "84ef83f9517c761404906b82bea0194691fa3162d620e103aba2d1857f99e312",
+   "chars": 56139,
+   "lines": 1557,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide/src/help.rs",
+   "sha256": "90b74231513280be5acecb40e1d72874f2f3a9b9d57fb3b9c197337e20e2286b",
+   "chars": 10591,
+   "lines": 209,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide/src/lsp.rs",
+   "sha256": "27813099456db6b409208e937b734680e0affa3f8b03e6191534345903521ca1",
+   "chars": 64779,
+   "lines": 1669,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/crates/rustide/src/main.rs",
+   "sha256": "577d4a48d469ef402d39f2151679abd5f563e6277693e86a53434b830acf46e1",
+   "chars": 5032,
+   "lines": 123,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/examples/hello-world/src/f_main.rs",
+   "sha256": "9b412bd356b6803dfe524ac2334a0ddcdf33eb7862ec467ca401b21bb18ad085",
+   "chars": 311,
+   "lines": 9,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/examples/hello-world/src/f_main_ui.rs",
+   "sha256": "34a4c89450c9d3f0492647f0ba2e86450efbeb447d45866e3b3e4afc47870a93",
+   "chars": 2855,
+   "lines": 97,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "RustyIDE",
+   "path": "infektedpc/RustyIDE/examples/hello-world/src/main.rs",
+   "sha256": "564f407cc40def7ea2480dc2c2784de0fb81416c65a163ebde83eb57b5ff27f9",
+   "chars": 484,
+   "lines": 16,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-cli/src/main.rs",
+   "sha256": "26dc85ac95d0aeef19c39bf8f8d66caf8a87164102b0ba2c3af6119ace235c8f",
+   "chars": 66583,
+   "lines": 1672,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-cli/tests/differential.rs",
+   "sha256": "50bd43da79e30f7fca9684317b87b2cf4aeac99276c73005e782094c5b595eac",
+   "chars": 4836,
+   "lines": 157,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-cli/tests/hello.rs",
+   "sha256": "adea05ab17d749056123e5f340217e3e3b985f0551fe736a5851742d53a2e89e",
+   "chars": 4470,
+   "lines": 132,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-cli/tests/system.rs",
+   "sha256": "e5e83c1d299b0d20a2f9c1effc5073a848e969dd941623b5005731f792922a32",
+   "chars": 2837,
+   "lines": 97,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/cpu.rs",
+   "sha256": "4b6d318bd724e538e995aa814ce6cc3bc92b526f4b03e9a1b26a55f6c0daa3ed",
+   "chars": 524428,
+   "lines": 12702,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/csr.rs",
+   "sha256": "d92a08e9c38ec2379db56161dded6df1fbc5a60108072d633aedd792c7f084ef",
+   "chars": 59765,
+   "lines": 1305,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/decode.rs",
+   "sha256": "aab06d95152e950e7ce486e7b1c487e23ffa2eee109d3b563d3e008cf26bac42",
+   "chars": 93143,
+   "lines": 2502,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/ir.rs",
+   "sha256": "33265e63bedc1bda24ea793fbd5cb92d5d74b428073c721d8e2bb7c7eb59480a",
+   "chars": 15902,
+   "lines": 478,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/jit.rs",
+   "sha256": "8162b029331773f0ded54a2cd169d0beab06530216601acf6492e9b36ca008fa",
+   "chars": 84061,
+   "lines": 2322,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/lib.rs",
+   "sha256": "556a33e7ee81f305a39dffd77e1c78419bf0047d6de25ee7aa9c934080a59113",
+   "chars": 3796,
+   "lines": 70,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/mmu.rs",
+   "sha256": "5241b3a1ae17cd721ac267451e11168151b3fec3e654abb5249d11eabb45b1c3",
+   "chars": 216988,
+   "lines": 5518,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/vector.rs",
+   "sha256": "a4ef363e0ec6d05f714c68fd67d4d9ad3bda882f5e156747b94d77593eeeab6a",
+   "chars": 11521,
+   "lines": 349,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-core/src/versions.rs",
+   "sha256": "c12cfa6f6894ff9ea1d3241389a51c51fcd21f61862275f50fcdc46881e84fde",
+   "chars": 9680,
+   "lines": 189,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/bus.rs",
+   "sha256": "2d34fbd9b18959b1c749532e5bf0606cbe844ff8fc6902bbb5ce191473a53533",
+   "chars": 111839,
+   "lines": 2928,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/clint.rs",
+   "sha256": "f1e12de96727861da7d5d5429727b7490177422559277ceec1777f21a9793886",
+   "chars": 9916,
+   "lines": 266,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/dtb.rs",
+   "sha256": "e511bf11a777658d6c6c5ebd05db5e6605080bc5f0715c81bc82667f6f3abbc4",
+   "chars": 28671,
+   "lines": 787,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/fb.rs",
+   "sha256": "b5a12512526c6e3f00a617eceff70cf52c0a15caeecc6daf7edc44c50531a0a1",
+   "chars": 4298,
+   "lines": 152,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/gdb.rs",
+   "sha256": "e598c467b890050d76b8e726370571f8c3890d7e850d2b1ebd72f53c505c65d2",
+   "chars": 94343,
+   "lines": 2225,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/lib.rs",
+   "sha256": "0de5c3182e8e201497c6d2dfe985f24369db59e05210fd82881153fb2f36a198",
+   "chars": 3687,
+   "lines": 95,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/pci.rs",
+   "sha256": "e81a37bacfcb03c0d37934c0c8b407e0f6aa7eece43973dcc87dcba9484673ae",
+   "chars": 48984,
+   "lines": 1225,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/plic.rs",
+   "sha256": "901b46ca15b2ec55658373af19678fc47e506fd3a6f99573118466288a446dab",
+   "chars": 16006,
+   "lines": 407,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/sbi.rs",
+   "sha256": "522c9a8690c1b14950230f89b0a728a65af580845df756983e6ad4140772a2fb",
+   "chars": 36517,
+   "lines": 871,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/snapshot.rs",
+   "sha256": "6abd23f81bb413dd681e54bb79b8e462f0e74683e98cec7d71fba6f3cad153db",
+   "chars": 88523,
+   "lines": 2443,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/system.rs",
+   "sha256": "0818bdf719acca4a930181eaad22d132b0f12f13032e676eca661d41b85d4213",
+   "chars": 210416,
+   "lines": 4880,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/uart.rs",
+   "sha256": "fa61a02cd09f2281ea82dd16d1d653f16fd7071f61e57f2380b7a26b719fdc80",
+   "chars": 5714,
+   "lines": 190,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-devices/src/virtio.rs",
+   "sha256": "8ab2e69e8f5d930bc63ec3a7d35423b8385c51f125c9750eec1da9b707a4d4a8",
+   "chars": 201461,
+   "lines": 4973,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/src/elf.rs",
+   "sha256": "b8c4b31a572da9fcffdaa7847082519cd6b1dcc4fd04cb1f32c8143194a319f0",
+   "chars": 13963,
+   "lines": 408,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/src/emu.rs",
+   "sha256": "bcae06848113c5dce431b0f2612b70dcf447c7ec5fd088488b0c98906037decc",
+   "chars": 17810,
+   "lines": 499,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/src/lib.rs",
+   "sha256": "dd5928989c033f7e4fdaed7d3c0fe77b60e31e3719e40fc612c13a2f252df391",
+   "chars": 1541,
+   "lines": 35,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/src/stack.rs",
+   "sha256": "4a72d3f957249cddfc2068c2c9a4f23c2f6a9b476c3627a04246677bae78d14e",
+   "chars": 10260,
+   "lines": 322,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/src/syscall.rs",
+   "sha256": "a107d4e5e6dd6f93ed8ba4c9f50c40d50a32ced79b806103e7e21b0e141205aa",
+   "chars": 53202,
+   "lines": 1594,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/src/testelf.rs",
+   "sha256": "2652bc4613ed2c34c07d632d8e65334d34260b546644a8103f30b625713f46c1",
+   "chars": 66682,
+   "lines": 1880,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/tests/corpus.rs",
+   "sha256": "13c0e7b2da5062d6c2b9c553a015848d528cedd8db9a6cea3453cf5948377bc5",
+   "chars": 3931,
+   "lines": 140,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv-linux-user/tests/fuzz.rs",
+   "sha256": "89f278890634444214d2d53ef3f066cb8727e2395314b2bb75d622e2c2af8201",
+   "chars": 11222,
+   "lines": 308,
+   "test_tag": true,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/app.rs",
+   "sha256": "76a7da98b52f68f154fdce41dfd7d689337e4bd3a68bf35b72b32e251bd0ea2c",
+   "chars": 263167,
+   "lines": 6307,
+   "test_tag": false,
+   "split": "held"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/checkpoints.rs",
+   "sha256": "0397b6be7c50cbe1411566ac2e9423909a5d388fc0df1d4600b4e3df764e892c",
+   "chars": 44863,
+   "lines": 1203,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/debug.rs",
+   "sha256": "6b60f2cefba28b5c465177c348d2ec9d7b3e119b4f4e4adf39c04e42c850751b",
+   "chars": 6725,
+   "lines": 232,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/disasm.rs",
+   "sha256": "df0d2f049b6eddaa0f3564325b2e41c9596bdefcfc55fa6ae5904ee78d3d938a",
+   "chars": 27711,
+   "lines": 850,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/emu_thread.rs",
+   "sha256": "141a7297a1062f8e3e5f464fbd1daf735248611100423a1c1e4597b0b0f579b7",
+   "chars": 174232,
+   "lines": 4441,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/host_ram.rs",
+   "sha256": "c5dee7ae6e6256697c2109c89260cc01be00e974ef32f8dec508a94f96ad6073",
+   "chars": 6390,
+   "lines": 169,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/machine.rs",
+   "sha256": "891e1848356128065ff07ac901d8a8f7c04f766d44272bf3c45d0ce72995a16c",
+   "chars": 32967,
+   "lines": 928,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/main.rs",
+   "sha256": "eb8b93ba4a317085b055ba06c644278e10537284dab53628abfda112d89dd93e",
+   "chars": 294,
+   "lines": 19,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/console.rs",
+   "sha256": "548f2ec626e8870566871ed18782927a9aeee8fe7f88296240006fae168a8aae",
+   "chars": 12459,
+   "lines": 347,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/debug.rs",
+   "sha256": "8782d17591bc5b45180bf549fec76fb260449729228acf50c685eaaab06e4217",
+   "chars": 40407,
+   "lines": 1139,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/display.rs",
+   "sha256": "3fef5bcf5a5da420715bc76430d5ecbd2c9ae68d6bf66a31f8d256812b38b161",
+   "chars": 16834,
+   "lines": 446,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/hardware.rs",
+   "sha256": "ec008321dbdf97f2c820cf87568cb7549b286fb147721ec7e4f81dd70c4ae80f",
+   "chars": 45975,
+   "lines": 1211,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/log.rs",
+   "sha256": "a0a60a5825354cefb2826aee15fa20fbb2345dfaaf52e18aa3cca3f988ef0788",
+   "chars": 11701,
+   "lines": 379,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/mod.rs",
+   "sha256": "c740b3c6d45c52d329577518877e4e01d959977aaa9f9847ca535727209c9776",
+   "chars": 13532,
+   "lines": 405,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/performance.rs",
+   "sha256": "21961d5bbcb55101b9fe0e382beffc40416823d66d084ae5e7124c87439492e9",
+   "chars": 14026,
+   "lines": 398,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/serial.rs",
+   "sha256": "dc70431c7d121feb34fda8f393985fee0dba3d45e0acb5292767b23aad4dab18",
+   "chars": 13622,
+   "lines": 380,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/panes/snapshots.rs",
+   "sha256": "129a39844f60ee4851e5771ee210847c8ace9a2dc0eb29326ba20aa44bc71add",
+   "chars": 18101,
+   "lines": 495,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/perf.rs",
+   "sha256": "057ce1ea441a2325477226bd15e630cc6774669eb5a4834d38fa3ff986a5e0b3",
+   "chars": 21486,
+   "lines": 576,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/theme.rs",
+   "sha256": "4b3d1d95c65b69296b045d543c5a2b2ae355cb045a33d9ff72a2d4fb12b0d894",
+   "chars": 8664,
+   "lines": 243,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "risky",
+   "path": "infektedpc/risky-riscv-emulator/crates/rv64-emu-gui/src/wizard.rs",
+   "sha256": "b0b31f9fa2afc7e00e120864dd376308e378840a00d36681f09062447be8b634",
+   "chars": 23544,
+   "lines": 655,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/cell.rs",
+   "sha256": "8b1bf625e1919a048e5d20d6e1dd4ac91a3ccf8ffc5a799dd60c00c748c5c726",
+   "chars": 3941,
+   "lines": 91,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/context.rs",
+   "sha256": "10c9e6b27d1fcb7733460508a7ee9658ad775d6f3d9f29742547ed9e48ebe6b2",
+   "chars": 5226,
+   "lines": 143,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/csr.rs",
+   "sha256": "5d9845e9b45edd222981dd75c13a3eec283eae2b7475f6d26038b0a4e53f19c8",
+   "chars": 6590,
+   "lines": 243,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/dtb.rs",
+   "sha256": "23b05e6d276a4e716b2d53bcf63b01712443b86a99222d5181825eca113cabdd",
+   "chars": 30085,
+   "lines": 789,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/heap.rs",
+   "sha256": "fd44987ec055f9f286ed1b61913abc6a1f00865dd1974cc292e09732102eab04",
+   "chars": 24882,
+   "lines": 656,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/lib.rs",
+   "sha256": "49f156ab360806616895181e34dc3f015ffe52676c92c29c05febc25214e4e32",
+   "chars": 1114,
+   "lines": 38,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/mmio.rs",
+   "sha256": "9b26c2ecb2f39f714da9199097c0c3e0a7377c4e403000209a7f78de876bbc2e",
+   "chars": 6512,
+   "lines": 172,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/plic.rs",
+   "sha256": "057fec52dc9a08685fac8e728f2b55fa3f98aba47b07c3e43dd98c95621c06da",
+   "chars": 4866,
+   "lines": 131,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/sbi.rs",
+   "sha256": "875084ed47d025147d6e369234366445a30c48142df392e830676296c00e1102",
+   "chars": 4680,
+   "lines": 135,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/task.rs",
+   "sha256": "9568dedf8a669b7743abf774a03745b69ae2abfbe3db7b832f0a39cd0d27d655",
+   "chars": 8607,
+   "lines": 210,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/trap.rs",
+   "sha256": "c7a7a6f0bcd29eef120cb75b7cd768e8016a525c82af68bdb47fb9ed904a13dd",
+   "chars": 20499,
+   "lines": 559,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/uart.rs",
+   "sha256": "8cede3db7c93ed526ba04ca1e983255645430f448d2aeec8be87bfe0c4905ee0",
+   "chars": 11338,
+   "lines": 305,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/user.rs",
+   "sha256": "4cc5bf2caf3e7a9b68b861d02b0dbe26558ed0f31a2a87337ed43ad23e7a67ac",
+   "chars": 9332,
+   "lines": 247,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/virtio.rs",
+   "sha256": "b9622d121d7c7f84493cfcd1897bfe01e8f5dbe05e1c760781176db6452938fa",
+   "chars": 28247,
+   "lines": 722,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/hal/src/vm.rs",
+   "sha256": "02f2e702908d2fd6eb9fb40e0f9d8c567ca339bc7188bfec72d1e6aa59d81f5c",
+   "chars": 24822,
+   "lines": 636,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/build.rs",
+   "sha256": "4f69e04c7730060eda57edf6c50aadb0974b120f7bae0178deb5257b684c877e",
+   "chars": 6309,
+   "lines": 150,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/blk.rs",
+   "sha256": "526baedebe4429011dc48e584471314ec34161f2ace2e2ebf30052bdef1e0116",
+   "chars": 38970,
+   "lines": 974,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/devices.rs",
+   "sha256": "e0afa8df6e4f2294316ac7943edb94a8ea42a4660fc90acae6a799f318eb235a",
+   "chars": 13580,
+   "lines": 340,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/diag.rs",
+   "sha256": "5dd76b441dd485fee1db6852928e53b007155ebd89c837c6235ad63e6f33c3ba",
+   "chars": 12226,
+   "lines": 353,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/elf.rs",
+   "sha256": "3bf07ee200fee340e920b663229da273765eb2a80c4cbcd8a439959063653008",
+   "chars": 8402,
+   "lines": 261,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/fs.rs",
+   "sha256": "e368f28234cf6baec488914add9ff22effbe2b1e9d715be4ae9f45fbbb34ba7b",
+   "chars": 28847,
+   "lines": 730,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/gpu.rs",
+   "sha256": "7c3c58c81b5444ec58b06d50d1be931f5679b4b806d7d0451d7f3f20a4cc6bd8",
+   "chars": 40596,
+   "lines": 998,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/handles.rs",
+   "sha256": "3d9d719f498690a4346b1ab1a6c7ab84571a7cb113a72de63cf1aff45da40f49",
+   "chars": 16611,
+   "lines": 448,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/input.rs",
+   "sha256": "e80467569b7fc3a58c0f162b2c867081cfc260cc47610203572f08ec049a6673",
+   "chars": 3994,
+   "lines": 152,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/ipc.rs",
+   "sha256": "aa3a7e3dc1ae0008c56c6810245f6ef7ba5bce82ee75075822bb6a38a2f954cb",
+   "chars": 10584,
+   "lines": 281,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/lib.rs",
+   "sha256": "1795a8855375bdd7b772635df262acfdecdbf6b23adaa586b7415c0d8fae252b",
+   "chars": 12485,
+   "lines": 304,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/main.rs",
+   "sha256": "06ad10da2a16f044820553e5e485698567a573704db685cbd0c90c4039e41ace",
+   "chars": 1942,
+   "lines": 48,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/names.rs",
+   "sha256": "4322cd2fd4df8c38a3c1cc5f924b8aaef45d766b9066912b324555a873ee598c",
+   "chars": 7485,
+   "lines": 223,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/net.rs",
+   "sha256": "96eafe442cb6387f2ccbb99b0453269ff1694c36e0f4bbdad542c606bcce02a0",
+   "chars": 33111,
+   "lines": 834,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/netstack.rs",
+   "sha256": "70a110482216578211025b3d2bac21fe3a60000fef6f8e18d614b2c0fc6b6087",
+   "chars": 14490,
+   "lines": 407,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/partition.rs",
+   "sha256": "cef3ed84d8332e07494043efe6750c8f09e745e47cbc0a56e87c62e50966de0a",
+   "chars": 15268,
+   "lines": 392,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/rustfs.rs",
+   "sha256": "7b726127fefd144dd225a8eee580f59d291f843748babef4f1d3e0cf67d44650",
+   "chars": 21089,
+   "lines": 536,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/smp.rs",
+   "sha256": "19131e782a83d95c898b9c798905488eb71d5ad0990114e3a70b02918a66002a",
+   "chars": 5758,
+   "lines": 167,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/stack.rs",
+   "sha256": "8355657f39eff6f9e73f4a4ad787749125669ecf3e36bd3097f98b72d33ba584",
+   "chars": 47357,
+   "lines": 1352,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/start.rs",
+   "sha256": "48adcb0741b17dc1a3faccdb3d628f00395be3059e1230e91156d96b0715d1bf",
+   "chars": 3703,
+   "lines": 120,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/surfaces.rs",
+   "sha256": "358c1cef592961aa1f87403461e7bfb4066868b4b1a2bf698b9096b5c7ac347b",
+   "chars": 18909,
+   "lines": 511,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/syscall.rs",
+   "sha256": "d3aac273b8d39aa8a5d8438ade3d80546f2727a2d4e24739fb5fb415c8cbdbfa",
+   "chars": 51448,
+   "lines": 1499,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/tasks.rs",
+   "sha256": "4469d79bd79c8da78953688a89f0b2b4d53936f946524a4b2979306da7328141",
+   "chars": 39619,
+   "lines": 1054,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/timer.rs",
+   "sha256": "e443cbd6016aa88990b9347d23265e47142d09c5d897ddc1c3536a65a429647f",
+   "chars": 7073,
+   "lines": 202,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/trap.rs",
+   "sha256": "086f458eb4e74eb139bdfef610242b519884a6bf20ae61dea4d52575b50c2b2d",
+   "chars": 6831,
+   "lines": 160,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/userspace.rs",
+   "sha256": "6abc6c045128e5261193501cc40ef48a47cf58532baffd0b860b348b8b305766",
+   "chars": 45356,
+   "lines": 1253,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/kernel/src/vinput.rs",
+   "sha256": "aa7ad3c5fb3a75f561f7e41756ad7669c97260194ea32cb808676316dfc18332",
+   "chars": 33506,
+   "lines": 867,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/tools/manifest-gen/src/main.rs",
+   "sha256": "c1fdfd951424082a6d76ba12df60af9ba0b64837141bb8c9e8be104d14060c5e",
+   "chars": 2258,
+   "lines": 68,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/init/build.rs",
+   "sha256": "0bd9a1ebfb041d45ba19e731f7cce64fba4d14c53f9a971f8bf2b01979665c24",
+   "chars": 2873,
+   "lines": 76,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/init/src/bin/init.rs",
+   "sha256": "e146fa77e8e4a9dfc61bed80ad2ea0057b752b4891ab794b26971767fe7322fc",
+   "chars": 196,
+   "lines": 9,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/init/src/lib.rs",
+   "sha256": "f1b61ad40813162158eecd830d1fdd3003ba2884d048beebcd6a47593716da4d",
+   "chars": 30404,
+   "lines": 824,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/initctl/build.rs",
+   "sha256": "609db93d4a7648feafc990775bc99405b978f3b587eaea0370d86f93141be588",
+   "chars": 547,
+   "lines": 18,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/initctl/src/bin/initctl.rs",
+   "sha256": "94afaa9a33223ab1f1e129191652e602d092ce6cb2aa43bee19d9428864304e1",
+   "chars": 205,
+   "lines": 9,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/initctl/src/lib.rs",
+   "sha256": "c1b0204e599dc474f7652cf086bad397bda13b944f221028df7361e8042b74c6",
+   "chars": 6699,
+   "lines": 217,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/net/build.rs",
+   "sha256": "a76f9c28eafe296dfb8d8c34fa2f53ad0aed985d108f1b981a31845ff8f4968e",
+   "chars": 543,
+   "lines": 18,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/net/src/bin/net.rs",
+   "sha256": "60fccbb650c70d8b76699758033d9add1425da4a317e8cd195c736db29310192",
+   "chars": 201,
+   "lines": 9,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/net/src/lib.rs",
+   "sha256": "cfcfeb3dbaf5f3c1f21093fa2434d320b4fd335a2b655339586c3ddfb4657d8f",
+   "chars": 11647,
+   "lines": 325,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/proto/src/lib.rs",
+   "sha256": "6f193b529cc44e51457c7c1e577436bc7e49e05cb824ae12fa79ecd0857fea5b",
+   "chars": 23366,
+   "lines": 643,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/rt/src/lib.rs",
+   "sha256": "3ad8514df593ea06a3383896257757bc4e19863c870b650ded47332e63696b23",
+   "chars": 24463,
+   "lines": 752,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/seat/build.rs",
+   "sha256": "0c59ddff0af577c6202b224b07f347c342ae395276bae76792977e769a984ae1",
+   "chars": 544,
+   "lines": 18,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/seat/src/bin/seat.rs",
+   "sha256": "6e217e3a6126d93581c9f140c26993ec478ab321f3f15deab150b0327f708beb",
+   "chars": 204,
+   "lines": 9,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "rustv",
+   "path": "infektedpc/rustv/userspace/seat/src/lib.rs",
+   "sha256": "1ef97b745c561d7f5fec6e181da0a02f09fe5e1dce06d1cd6513225db6f75fac",
+   "chars": 7475,
+   "lines": 212,
+   "test_tag": false,
+   "split": "probe"
+  },
+  {
+   "repo": "tok-ui",
+   "path": "tok-ui/crates/tokui/build.rs",
+   "sha256": "3a595bd175762508e63f4a7e73383994d083cf9faed2e29cd0b24bf2bdb8db4b",
+   "chars": 2480,
+   "lines": 67,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "tok-ui",
+   "path": "tok-ui/crates/tokui/examples/hello.rs",
+   "sha256": "d76dac97c67f23324ba1c14d219afc5396ba4ed2eb78b219ec41be3449768784",
+   "chars": 701,
+   "lines": 21,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "tok-ui",
+   "path": "tok-ui/crates/tokui/src/lib.rs",
+   "sha256": "77c720fe08f1a95a7fdabacf36f3bf9449ec4990ec1c6a63e9d84086920427a1",
+   "chars": 36467,
+   "lines": 903,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto-android",
+   "path": "pluto-android/core/src/lib.rs",
+   "sha256": "059a9ecbf02a61328b2e4b8c4bcb88fbf84b7ab77b655c15cdedc7880111f8b6",
+   "chars": 24692,
+   "lines": 654,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "pluto-android",
+   "path": "pluto-android/vendor-stub/renderer_process_android.rs",
+   "sha256": "612bfc0dcfec2c3b79c79d5639bdd2b4d6c636d71e2bb89c81ab6d6b108b1232",
+   "chars": 2704,
+   "lines": 95,
+   "test_tag": false,
+   "split": "train"
+  },
+  {
+   "repo": "rustide",
+   "path": "rustide/examples/hello-world/src/main.rs",
+   "sha256": "dedd849bf86ef0505bfd0e5c3e25842b3c0508bae76f51f257dd419d4d989a34",
+   "chars": 540,
+   "lines": 19,
+   "test_tag": false,
+   "split": "train"
+  }
+ ]
+}

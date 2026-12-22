@@ -1,0 +1,265 @@
+{
+ "phase": 1,
+ "local_only": true,
+ "question": "1M tied/RoPE + Rust BPE + FIM proof on local Rust, Pluto capped 30%, RustV probe held out?",
+ "seed": 20261222,
+ "params": 1024000,
+ "cfg": {
+  "vocab": 771,
+  "d": 224,
+  "layers": 2,
+  "heads": 7,
+  "ctx": 256,
+  "mlp": 496,
+  "rope": 1,
+  "tied": 1,
+  "act": "relu",
+  "rms": 0
+ },
+ "recipe": "muon-hidden lr0.02 + adamw beta2=0.95 wd=0.1 + wsd; batch half L2R / half PSM FIM (cycle-6 machinery)",
+ "steps": 600,
+ "batch": 8,
+ "seq": 128,
+ "token_positions": 614400,
+ "corpus": {
+  "unique_files": 665,
+  "total_chars": 26558893,
+  "duplicates_dropped": 1,
+  "summary": {
+   "pluto": {
+    "files": 215,
+    "chars": 14686597,
+    "train_files": 204,
+    "held_files": 11,
+    "probe_files": 0,
+    "train_chars": 14266574,
+    "held_chars": 420023,
+    "probe_chars": 0
+   },
+   "rustos": {
+    "files": 284,
+    "chars": 4688370,
+    "train_files": 270,
+    "held_files": 14,
+    "probe_files": 0,
+    "train_chars": 4539553,
+    "held_chars": 148817,
+    "probe_chars": 0
+   },
+   "RustyIDE": {
+    "files": 49,
+    "chars": 3334731,
+    "train_files": 47,
+    "held_files": 2,
+    "probe_files": 0,
+    "train_chars": 3300770,
+    "held_chars": 33961,
+    "probe_chars": 0
+   },
+   "risky": {
+    "files": 54,
+    "chars": 2933696,
+    "train_files": 51,
+    "held_files": 3,
+    "probe_files": 0,
+    "train_chars": 2440397,
+    "held_chars": 493299,
+    "probe_chars": 0
+   },
+   "rustv": {
+    "files": 57,
+    "chars": 847915,
+    "train_files": 0,
+    "held_files": 0,
+    "probe_files": 57,
+    "train_chars": 0,
+    "held_chars": 0,
+    "probe_chars": 847915
+   },
+   "tok-ui": {
+    "files": 3,
+    "chars": 39648,
+    "train_files": 3,
+    "held_files": 0,
+    "probe_files": 0,
+    "train_chars": 39648,
+    "held_chars": 0,
+    "probe_chars": 0
+   },
+   "pluto-android": {
+    "files": 2,
+    "chars": 27396,
+    "train_files": 2,
+    "held_files": 0,
+    "probe_files": 0,
+    "train_chars": 27396,
+    "held_chars": 0,
+    "probe_chars": 0
+   },
+   "rustide": {
+    "files": 1,
+    "chars": 540,
+    "train_files": 1,
+    "held_files": 0,
+    "probe_files": 0,
+    "train_chars": 540,
+    "held_chars": 0,
+    "probe_chars": 0
+   }
+  },
+  "target_shares": {
+   "pluto": 0.3,
+   "rustos": 0.3071,
+   "RustyIDE": 0.2233,
+   "risky": 0.1651,
+   "tok-ui": 0.0027,
+   "pluto-android": 0.0019,
+   "rustide": 0.0
+  },
+  "sampling_shares": {
+   "pluto": 0.3,
+   "rustos": 0.3071,
+   "RustyIDE": 0.2233,
+   "risky": 0.1651,
+   "tok-ui": 0.0027,
+   "pluto-android": 0.0019
+  },
+  "train_tokens_by_repo": {
+   "pluto": 6287472,
+   "rustos": 2138484,
+   "RustyIDE": 1297753,
+   "risky": 1096969,
+   "tok-ui": 19190,
+   "pluto-android": 12002,
+   "rustide": 311
+  },
+  "unique_train_tokens": 10852181,
+  "est_epochs": 0.0566,
+  "held_chars_per_token": 2.224
+ },
+ "tokenizer": {
+  "file": "tokenizer/rust_bpe771_fim.json",
+  "vocab": 771,
+  "specials": [
+   "<fim_pre>",
+   "<fim_suf>",
+   "<fim_mid>"
+  ],
+  "sample_chars": 2500000,
+  "note": "768 merges on stratified train sample + 3 FIM specials; ASCII base alphabet, non-ASCII sanitizes to space"
+ },
+ "loss_first10": 6.0392,
+ "loss_last10": 3.1797,
+ "train_seconds": 2442.8,
+ "eval_bits_per_char": {
+  "pluto_held": {
+   "bits_per_char": 2.355,
+   "nll_per_token": 3.2065,
+   "eval_tokens": 29952,
+   "eval_chars": 58836
+  },
+  "rustos_held": {
+   "bits_per_char": 2.1921,
+   "nll_per_token": 3.1648,
+   "eval_tokens": 29952,
+   "eval_chars": 62387
+  },
+  "RustyIDE_held": {
+   "bits_per_char": 1.9295,
+   "nll_per_token": 3.0669,
+   "eval_tokens": 14592,
+   "eval_chars": 33461
+  },
+  "risky_held": {
+   "bits_per_char": 2.2595,
+   "nll_per_token": 3.2232,
+   "eval_tokens": 29952,
+   "eval_chars": 61642
+  },
+  "rustv_probe": {
+   "bits_per_char": 2.1022,
+   "nll_per_token": 3.0842,
+   "eval_tokens": 29952,
+   "eval_chars": 63396
+  }
+ },
+ "overall_held": {
+  "bits_per_char": 2.215,
+  "eval_chars": 216326
+ },
+ "fim": {
+  "spans": 80,
+  "teacher_forced": {
+   "fim": {
+    "middle_nll_per_token": 3.2894,
+    "n_tokens": 1920,
+    "argmax_accuracy": 0.3214
+   },
+   "l2r": {
+    "middle_nll_per_token": 3.1094,
+    "n_tokens": 1920,
+    "argmax_accuracy": 0.3474
+   }
+  },
+  "greedy_fim": {
+   "n": 12,
+   "exact": 0,
+   "mean_edit_sim": 0.1859
+  },
+  "greedy_samples": [
+   {
+    "repo": "pluto",
+    "middle": " r, y + r), r, -90.0, 0.0);\n    ",
+    "fim_text": " \"gr\" | \"gr\" | \"gr\" | \"gr\" | \"gr",
+    "exact": false,
+    "edit_sim": 0.3438
+   },
+   {
+    "repo": "pluto",
+    "middle": "= 2 {\n            let prefix_path = path_through(&pre",
+    "fim_text": " the real the real the real the real the real the real is",
+    "exact": false,
+    "edit_sim": 0.1091
+   },
+   {
+    "repo": "pluto",
+    "middle": " expect_r) && approx(short.g, expect",
+    "fim_text": " { (MELELELELELELELELELELELELELE",
+    "exact": false,
+    "edit_sim": 0.0882
+   },
+   {
+    "repo": "pluto",
+    "middle": "compat): Pluto used to classify every\n    ",
+    "fim_text": " the real the real the real the real is the real the real",
+    "exact": false,
+    "edit_sim": 0.1414
+   }
+  ]
+ },
+ "sample_completions": [
+  {
+   "prompt": "fn main() {\n    let xs = vec![1, 2, 3];\n    ",
+   "greedy_completion": "let mut c = [1;\n    let mut c = [1;\n    let mut c = [1;\n    let mut c = [1;\n    "
+  },
+  {
+   "prompt": "impl Point {\n    fn new(x: i64, y: i64) -> Self {\n        ",
+   "greedy_completion": "let mut cpu = self.cpu.get(hart, & 1);\n        let mut cpu = self.cpu.csrs.iter().unwrap();\n        let "
+  },
+  {
+   "prompt": "fn count_even(xs: &[i64]) -> usize {\n    let mut n = 0;\n    ",
+   "greedy_completion": "let mut cpu = self.cpu.csrs.iter().unwrap();\n    let mut cpu = self.cpu.csrs.iter().unwrap();\n    let mut "
+  },
+  {
+   "prompt": "match result {\n        Ok(value) => ",
+   "greedy_completion": "{\n            return Err(elf::Config => {\n                self.clecs = self.cleavigation(self.clist_mard = self.clea"
+  }
+ ],
+ "weights": "weights_rust_phase1.bin",
+ "weights_bytes": 4104604,
+ "weights_sha256": "3d0a4b892dfa7f00d3b627175945b288517b1ddbe8216283fb533faf129a56fc",
+ "weights_load_verified_params": 1024000,
+ "command": "python3 train_rust.py --steps 600 --batch 8 --seq 128",
+ "total_seconds": 2589.1,
+ "at": "2026-12-22T10:14:32Z"
+}
