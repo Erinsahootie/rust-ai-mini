@@ -1,0 +1,72 @@
+{
+ "source": "synthetic_fixture",
+ "dataset": "Fortytwo-Network/Strandset-Rust-v1",
+ "license": "apache-2.0",
+ "rows_in": 10,
+ "kept": 4,
+ "rejects": {
+  "exact_dup": 1,
+  "near_dup": 1,
+  "no_code_field": 1,
+  "placeholder": 1,
+  "too_short": 1,
+  "not_rust": 1
+ },
+ "by_category": {
+  "code_generation": 3,
+  "code_completion": 1
+ },
+ "by_kind": {
+  "doc": 3,
+  "fim": 1
+ },
+ "by_tier": {
+  "B:no_rustc": 3,
+  "B:external_crate:serde": 1
+ },
+ "by_split": {
+  "train": 4
+ },
+ "blocklist_hashes": 87,
+ "rustc": null,
+ "budget": {
+  "sample_rows": 10,
+  "kept": 4,
+  "keep_rate": 0.4,
+  "sample_chars": 731,
+  "sample_est_tokens": 329,
+  "avg_est_tokens_per_doc": 82.2,
+  "target": {
+   "total_positions": 20000000,
+   "local_share": 0.3,
+   "public_tokens": 14000000,
+   "public_docs_needed_est": 170212,
+   "strandset_rows_to_scan_est": 191008,
+   "strandset_total_rows": 191008
+  },
+  "train_steps": {
+   "batch32_seq128": 4882,
+   "batch8_seq128": 19531
+  },
+  "aio_hours_est": {
+   "basis": "3000 steps batch8 in 29min on AIO = 1765 tok/s; fast-trainer +32% tok/s sandbox smoke, unproven AIO",
+   "old_shape": 3.15,
+   "fast_shape": 2.38
+  },
+  "compile_verify": {
+   "basis": "rustc ~0.2-1s/snippet; verify stratified sample, estimate rate, do not check every doc",
+   "sample_2000_minutes": [
+    6.7,
+    33.3
+   ],
+   "all_docs_needed_hours": [
+    9.5,
+    47.3
+   ]
+  },
+  "caveat": "avg doc size/keep-rate from this sample only; re-measure on a 2k-row fetch before committing"
+ },
+ "out": "phase2_data/strandset_docs.jsonl",
+ "seconds": 0.05,
+ "note": "dry-run/prep only, no training, nothing pushed; tier B = unverified, never claimed compiled"
+}

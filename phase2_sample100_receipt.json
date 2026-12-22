@@ -1,0 +1,75 @@
+{
+ "source": "rows_api:100",
+ "dataset": "Fortytwo-Network/Strandset-Rust-v1",
+ "license": "apache-2.0",
+ "rows_in": 100,
+ "kept": 84,
+ "rejects": {
+  "not_rust": 8,
+  "too_short": 7,
+  "near_dup": 1
+ },
+ "by_category": {
+  "comment_generation": 12,
+  "code_generation": 24,
+  "code_review": 3,
+  "docstring_generation": 28,
+  "bug_detection": 1,
+  "function_naming": 8,
+  "code_summarization": 5,
+  "code_refactoring": 2,
+  "code_optimization": 1
+ },
+ "by_kind": {
+  "doc": 84
+ },
+ "by_tier": {
+  "B:compile_not_sampled": 84
+ },
+ "by_split": {
+  "train": 82,
+  "held": 2
+ },
+ "blocklist_hashes": 87,
+ "rustc": null,
+ "budget": {
+  "sample_rows": 100,
+  "kept": 84,
+  "keep_rate": 0.84,
+  "sample_chars": 25156,
+  "sample_est_tokens": 11308,
+  "avg_est_tokens_per_doc": 134.6,
+  "target": {
+   "total_positions": 20000000,
+   "local_share": 0.3,
+   "public_tokens": 14000000,
+   "public_docs_needed_est": 103997,
+   "strandset_rows_to_scan_est": 123805,
+   "strandset_total_rows": 191008
+  },
+  "train_steps": {
+   "batch32_seq128": 4882,
+   "batch8_seq128": 19531
+  },
+  "aio_hours_est": {
+   "basis": "3000 steps batch8 in 29min on AIO = 1765 tok/s; fast-trainer +32% tok/s sandbox smoke, unproven AIO",
+   "old_shape": 3.15,
+   "fast_shape": 2.38
+  },
+  "compile_verify": {
+   "basis": "rustc ~0.2-1s/snippet; verify stratified sample, estimate rate, do not check every doc",
+   "sample_2000_minutes": [
+    6.7,
+    33.3
+   ],
+   "all_docs_needed_hours": [
+    5.8,
+    28.9
+   ]
+  },
+  "caveat": "avg doc size/keep-rate from this sample only; re-measure on a 2k-row fetch before committing"
+ },
+ "out": "phase2_data/strandset_sample100.jsonl",
+ "seconds": 1.24,
+ "note": "dry-run/prep only, no training, nothing pushed; tier B = unverified, never claimed compiled"
+}

@@ -1,0 +1,102 @@
+{
+ "kind": "phase2_sampler_dryrun",
+ "local_only": true,
+ "note": "tiny wiring proof on sample100 JSONL; NOT a training run, no weights exported, nothing pushed, AIO untouched; real 10M-position run is Erin's call (PHASE2.md budget)",
+ "jsonl": "phase2_data/strandset_sample100.jsonl",
+ "steps": 2,
+ "batch": 8,
+ "seq": 128,
+ "positions": 2048,
+ "local_share": 0.3,
+ "probe_25_batches": {
+  "local_share_target": 0.3,
+  "rows_emitted": 200,
+  "local_rows": 60,
+  "strand_rows": 140,
+  "local_share_realized": 0.3,
+  "counts": {
+   "local_l2r": 30,
+   "strand_l2r": 70,
+   "strand_fim_synth": 70,
+   "strand_fim": 70,
+   "local_fim": 30
+  },
+  "local_repos": {
+   "pluto": 0.3,
+   "rustos": 0.3071,
+   "RustyIDE": 0.2233,
+   "risky": 0.1651,
+   "tok-ui": 0.0027,
+   "pluto-android": 0.0019
+  },
+  "strand": {
+   "train_doc": 82,
+   "held_doc": 2,
+   "train_docs": 82,
+   "held_docs": 2,
+   "native_fim_train": 0,
+   "train_tokens": 12151,
+   "held_tokens": 116,
+   "native_fim_usable": 0
+  }
+ },
+ "train_sampler": {
+  "local_share_target": 0.3,
+  "rows_emitted": 16,
+  "local_rows": 5,
+  "strand_rows": 11,
+  "local_share_realized": 0.3125,
+  "counts": {
+   "strand_l2r": 5,
+   "local_l2r": 3,
+   "strand_fim_synth": 6,
+   "strand_fim": 6,
+   "local_fim": 2
+  },
+  "local_repos": {
+   "pluto": 0.3,
+   "rustos": 0.3071,
+   "RustyIDE": 0.2233,
+   "risky": 0.1651,
+   "tok-ui": 0.0027,
+   "pluto-android": 0.0019
+  },
+  "strand": {
+   "train_doc": 82,
+   "held_doc": 2,
+   "train_docs": 82,
+   "held_docs": 2,
+   "native_fim_train": 0,
+   "train_tokens": 12151,
+   "held_tokens": 116,
+   "native_fim_usable": 0
+  }
+ },
+ "losses": [
+  6.6815,
+  6.6177
+ ],
+ "train_seconds": 15.79,
+ "held_tokens_never_trained": 116,
+ "strandset_held_eval": {
+  "source": "strandset_held_crate_hash_split",
+  "never_trained_on": true,
+  "held_docs": 2,
+  "held_docs_scored": 2,
+  "held_tokens_total": 114,
+  "held_tokens_considered": 114,
+  "truncated": false,
+  "window": 128,
+  "cap_tokens": 30000,
+  "windows": 2,
+  "eval_tokens": 112,
+  "eval_chars": 235,
+  "skipped_special_targets": 0,
+  "bits_per_char": 4.476,
+  "nll_per_token": 6.5098,
+  "uniform_bits_per_char": 4.5708,
+  "note": "per-doc windows, first token of each window context-only, DOC_SEP/FIM targets skipped; NOT folded into phase-1 overall_held"
+ },
+ "total_seconds": 16.09,
+ "at": "2026-12-22T17:04:24Z"
+}

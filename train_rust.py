@@ -28,7 +28,7 @@ Usage:
 Writes rust_phase1_receipt.json + weights_rust_phase1.bin
 (gitignored) + checkpoints/rust_phase1.npz (gitignored).
 """
-import argparse, difflib, hashlib, json, os, pickle, time
+import argparse, difflib, hashlib, json, os, pickle, re, time
 
 import numpy as np
 
@@ -36,6 +36,8 @@ from bpe import BASE, BPE, sanitize, train_bpe
 from corpus import WORKSPACE, build_manifest, load_texts
 from model2 import backward, export2, forward, init_params, load2
 from optim import is_hidden, newton_schulz, wsd_lr
+from fasttrain import (BatchPrefetcher, lr_scale_for_batch,
+                       thread_env_guidance, validate_batch)
 
 SEED = 20261222
 TARGET = 1024000
@@ -48,6 +50,131 @@ PRE, SUF, MID = BPE_VOCAB, BPE_VOCAB + 1, BPE_VOCAB + 2
 DOC_SEP = BASE.index("\x00")
 FIM_SPAN = 125
 PROGRESS = "checkpoints/rust_phase1_progress.pkl"
+# Round U (R2 continuation): outputs a continuation may NEVER
+# write. The 12k AIO checkpoint lives at PROGRESS; its weights/
+# receipt/npz siblings are equally protected, as is phase-2
+# progress. A continuation reads its source, writes only its
+# own tagged namespace, and refuses (before any training) if
+# any output resolves onto a protected path, onto the source,
+# or onto another output.
+PROTECTED_OUTPUTS = (
+    PROGRESS, "weights_rust_phase1.bin", "rust_phase1_receipt.json",
+    "checkpoints/rust_phase1.npz", "checkpoints/phase2_progress.pkl",
+)
+_TAG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,40}$")
+
+
+def _real(path):
+    return os.path.realpath(os.path.expanduser(str(path)))
+
+
+def plan_continuation(source, tag=None, row_mix="cycle7",
+                      weights=None, receipt=None, progress=None,
+                      npz=None):
+    """Pure path plan for an R2 continuation. No file writes.
+
+    Default tag/outputs derive from the arm (r2_cycle7 /
+    r2_psm_control); explicit outputs are honoured only if
+    they pass the same no-clobber checks. Raises ValueError
+    on any protected/source/duplicate output or bad tag."""
+    if row_mix not in ("cycle7", "psm_control"):
+        raise ValueError(
+            f"continuation row_mix {row_mix!r}: R2 arms are "
+            "cycle7 (bundle) or psm_control (matched control)")
+    tag = f"r2_{row_mix}" if tag is None else tag
+    if not _TAG_RE.match(tag):
+        raise ValueError(f"continue tag {tag!r}: [a-z0-9_-], <=41")
+    plan = dict(
+        source=str(source), tag=tag, row_mix=row_mix,
+        progress=progress or f"checkpoints/{tag}_progress.pkl",
+        weights=weights or f"weights_rust_{tag}.bin",
+        receipt=receipt or f"rust_{tag}_receipt.json",
+        npz=npz or f"checkpoints/rust_{tag}.npz")
+    protected = {_real(x) for x in PROTECTED_OUTPUTS}
+    protected_names = {os.path.basename(x) for x in PROTECTED_OUTPUTS}
+    seen = {}
+    for key in ("progress", "weights", "receipt", "npz"):
+        rp = _real(plan[key])
+        if rp == _real(source):
+            raise ValueError(f"{key} output {plan[key]} is the "
+                             "continuation source; refusing")
+        if rp in protected or os.path.basename(rp) in protected_names:
+            raise ValueError(f"{key} output {plan[key]} is a "
+                             "protected phase-1/phase-2 path; refusing")
+        if rp in seen:
+            raise ValueError(f"{key} output {plan[key]} duplicates "
+                             f"{seen[rp]} output; refusing")
+        seen[rp] = key
+    return plan
+
+
+def check_continuation_outputs(plan, resume=False):
+    """Existing outputs: fresh run refuses (never clobber a
+    prior continuation); --resume may overwrite only its own
+    tagged outputs, and only if its progress file exists to
+    resume from (else it is a fresh run wearing resume)."""
+    existing = [plan[k] for k in ("progress", "weights",
+                                  "receipt", "npz")
+                if os.path.exists(plan[k])]
+    if existing and not resume:
+        raise ValueError(
+            f"continuation outputs already exist {existing}; "
+            "refusing to clobber -- use --resume to continue "
+            "that run or a new --continue-tag")
+    if resume and existing and not os.path.exists(plan["progress"]):
+        raise ValueError(
+            f"--resume but no progress file {plan['progress']} "
+            f"(existing {existing}); refusing to guess")
+    return existing
+
+
+def load_continuation(source):
+    """Read-only load + validate a progress checkpoint as an
+    R2 source. Returns deep-copied params (source arrays are
+    never mutated), base_step, data RNG state, source sha256.
+    Optimizer moments are returned too; train_arm decides
+    carry vs reset (default reset, see --continue-optimizer)."""
+    if not os.path.isfile(source):
+        raise ValueError(f"continuation source not found: {source}")
+    raw = open(source, "rb").read()
+    saved = pickle.loads(raw)
+    if not isinstance(saved, dict) or "p" not in saved \
+            or "step" not in saved:
+        raise ValueError(f"{source}: not a progress checkpoint "
+                         "(needs p + step)")
+    base_step = saved["step"]
+    if not isinstance(base_step, int) or base_step <= 0:
+        raise ValueError(f"{source}: bad base step {base_step!r}")
+    shapes = {k: x.shape for k, x in
+              init_params(CFG, np.random.default_rng(0)).items()}
+    p = {}
+    for k, shape in shapes.items():
+        if k not in saved["p"]:
+            raise ValueError(f"{source}: missing param {k}")
+        arr = np.array(saved["p"][k], dtype=np.float32, copy=True)
+        if arr.shape != shape:
+            raise ValueError(f"{source}: param {k} shape "
+                             f"{arr.shape} != {shape}")
+        if not np.isfinite(arr).all():
+            raise ValueError(f"{source}: param {k} not finite")
+        p[k] = arr
+    extra = set(saved["p"]) - set(shapes)
+    if extra:
+        raise ValueError(f"{source}: unexpected params {sorted(extra)}")
+    assert sum(x.size for x in p.values()) == TARGET
+    moments = {}
+    for name in ("m", "v"):
+        if isinstance(saved.get(name), dict):
+            moments[name] = {
+                k: np.array(saved[name][k], dtype=np.float32,
+                            copy=True)
+                for k in shapes if k in saved[name]
+                and np.shape(saved[name][k]) == shapes[k]}
+    return dict(p=p, base_step=base_step,
+                rng_state=saved.get("rng_state"),
+                moments=moments, source=str(source),
+                source_sha256=hashlib.sha256(raw).hexdigest(),
+                source_bytes=len(raw))
 TOKENIZER_SAMPLE_CHARS = 2_500_000
 
 
@@ -161,59 +288,183 @@ def fim_sequence(span, rng):
          [DOC_SEP]]).astype(np.int64)
 
 
-def make_batch(arrays, repos, probs, rng, batch, seq):
-    assert seq == FIM_SPAN + 3
-    rows = []
-    for i in range(batch):
+def make_batch(arrays, repos, probs, rng, batch, seq,
+               row_mix="legacy", middle_weight=2.0, tokens=None):
+    """Legacy (default): half L2R / half PSM, seq128, (idx, tgt),
+    RNG order exactly as phase 1. cycle7 (round S, R prereg):
+    L2R2/SPM5/PSM1 per 8, middle-only weights, (idx, tgt, w);
+    seq 128 or 256; block-aligned iff tokens (BPE pieces) given.
+    psm_control (round U): legacy kinds, cycle7 geometry,
+    loss-everywhere weights -- the R2 matched control.
+    Local-only path -- phase-2/Strandset uses MixedSampler."""
+    if row_mix == "legacy":
+        assert seq == FIM_SPAN + 3
+        rows = []
+        for i in range(batch):
+            repo = repos[int(rng.choice(len(repos), p=probs))]
+            arr = arrays[repo]["train"]
+            if i < batch // 2:
+                s = int(rng.random() * (len(arr) - seq - 1))
+                rows.append(arr[s:s + seq + 1])
+            else:
+                for _try in range(20):
+                    s = int(rng.random() * (len(arr) - FIM_SPAN - 1))
+                    span = arr[s:s + FIM_SPAN]
+                    if not (span == DOC_SEP).any():
+                        break
+                rows.append(fim_sequence(span, rng))
+        rows = np.stack(rows)
+        return rows[:, :-1], rows[:, 1:]
+    if row_mix not in ("cycle7", "psm_control"):
+        raise ValueError(f"row_mix {row_mix!r}")
+    from phase2_sampler import fim_row_and_weights, row_kinds
+    span_len = seq - 3
+    rows, weights = [], []
+    for kind in row_kinds(batch, row_mix):
         repo = repos[int(rng.choice(len(repos), p=probs))]
         arr = arrays[repo]["train"]
-        if i < batch // 2:
-            s = int(rng.random() * (len(arr) - seq - 1))
-            rows.append(arr[s:s + seq + 1])
+        if kind == "l2r":
+            s = int(rng.integers(0, len(arr) - seq))
+            rows.append(np.asarray(arr[s:s + seq + 1], dtype=np.int64))
+            weights.append(np.ones(seq))
         else:
+            span = None
             for _try in range(20):
-                s = int(rng.random() * (len(arr) - FIM_SPAN - 1))
-                span = arr[s:s + FIM_SPAN]
-                if not (span == DOC_SEP).any():
+                s = int(rng.integers(0, len(arr) - span_len))
+                cand = np.asarray(arr[s:s + span_len], dtype=np.int64)
+                if not (cand == DOC_SEP).any():
+                    span = cand
                     break
-            rows.append(fim_sequence(span, rng))
+            if span is None:
+                span = cand  # phase-1 behaviour: last try wins
+            row, w, _tier = fim_row_and_weights(
+                span, rng, seq, (PRE, SUF, MID, DOC_SEP), fmt=kind,
+                tokens=tokens, middle_weight=middle_weight)
+            if row_mix == "psm_control":
+                # matched control: same spans/geometry, legacy
+                # half-L2R/half-PSM mix, loss everywhere
+                w = np.ones(seq)
+            rows.append(row); weights.append(w)
     rows = np.stack(rows)
-    return rows[:, :-1], rows[:, 1:]
+    return rows[:, :-1], rows[:, 1:], np.stack(weights)
 
 
-def train_arm(arrays, shares, steps, batch, seq, resume=False):
+def train_arm(arrays, shares, steps, batch, seq, resume=False,
+              lr_scale_mode="sqrt", log_every=25, ckpt_every=50,
+              prefetch=2, batch_fn=None, progress_path=None,
+              row_mix="legacy", middle_weight=2.0, tokens=None,
+              init_state=None, continue_optimizer="reset"):
+    # batch_fn(rng, batch, seq) -> (idx, tgt) or (idx, tgt, w)
+    # overrides make_batch (phase-2 MixedSampler); progress_path
+    # overrides the phase-1 checkpoint so a phase-2/dry run can
+    # never clobber phase 1. row_mix="cycle7" (round S) is the
+    # R-prereg mix + middle-only loss; default legacy unchanged.
+    # init_state (round U, load_continuation): steps counts
+    # ADDITIONAL steps; LR schedule + Adam bias correction run
+    # on local step 1..steps (fresh WSD over the continuation
+    # horizon -- the 12k schedule had decayed to its floor),
+    # global step = base_step + local in logs/checkpoints.
+    # Optimizer moments reset by default (new recipe/horizon;
+    # stale Muon/Adam state would confound the arm), carry is
+    # explicit. Data RNG state carries from the source when
+    # present, so the data sequence continues, not repeats.
+    # progress_path must already be a no-clobber plan path
+    # (plan_continuation) -- enforced here too: a continuation
+    # may never write the phase-1 progress file.
+    progress_path = progress_path or PROGRESS
+    if init_state is not None and _real(progress_path) == _real(PROGRESS):
+        raise ValueError("continuation progress_path is the "
+                         "phase-1 checkpoint; refusing")
+    if continue_optimizer not in ("reset", "carry"):
+        raise ValueError(f"continue_optimizer {continue_optimizer!r}")
+    if steps < 1:
+        raise ValueError(f"steps {steps} < 1")
+    validate_batch(batch, seq, row_mix=row_mix)
+    lr_scale = lr_scale_for_batch(batch, mode=lr_scale_mode)
+    print(f"row_mix {row_mix} middle_weight {middle_weight} "
+          f"block_aligned {tokens is not None}", flush=True)
+    print(f"batch {batch} seq {seq} lr_scale {lr_scale:.3f} "
+          f"({lr_scale_mode}) log_every {log_every} "
+          f"ckpt_every {ckpt_every} prefetch {prefetch}", flush=True)
+    print("threads:", thread_env_guidance(), flush=True)
     repos = [r for r in shares if shares[r] > 0
              and len(arrays[r].get("train", [])) > seq + 1]
     probs = np.array([shares[r] for r in repos], dtype=np.float64)
     probs = probs / probs.sum()
     print("sampling repos", dict(zip(repos, np.round(probs, 4))),
           flush=True)
-    rng_init = np.random.default_rng(SEED)
-    p = {k: x.astype(np.float32)
-         for k, x in init_params(CFG, rng_init).items()}
+    base_step = int(init_state["base_step"]) if init_state else 0
+    if init_state is not None:
+        p = {k: np.array(x, dtype=np.float32, copy=True)
+             for k, x in init_state["p"].items()}
+        print(f"continuation from step {base_step} "
+              f"(+{steps} steps, optimizer {continue_optimizer}, "
+              f"source sha256 {init_state.get('source_sha256', '?')[:12]})",
+              flush=True)
+    else:
+        rng_init = np.random.default_rng(SEED)
+        p = {k: x.astype(np.float32)
+             for k, x in init_params(CFG, rng_init).items()}
     params = sum(x.size for x in p.values())
     assert params == TARGET, (params, TARGET)
     rng_data = np.random.default_rng(SEED)
+    if init_state is not None and init_state.get("rng_state"):
+        rng_data.bit_generator.state = init_state["rng_state"]
     m = {k: np.zeros_like(x) for k, x in p.items()}
     v = {k: np.zeros_like(x) for k, x in p.items()}
+    if init_state is not None and continue_optimizer == "carry":
+        for name, dst in (("m", m), ("v", v)):
+            for k, x in init_state.get("moments", {}).get(
+                    name, {}).items():
+                if k in dst and x.shape == dst[k].shape:
+                    dst[k] = np.array(x, dtype=np.float32, copy=True)
     losses, start_step = [], 0
-    if resume and os.path.exists(PROGRESS):
-        saved = pickle.load(open(PROGRESS, "rb"))
+    if resume and os.path.exists(progress_path):
+        saved = pickle.load(open(progress_path, "rb"))
+        if init_state is not None:
+            if int(saved.get("base_step", -1)) != base_step:
+                raise ValueError(
+                    f"resume progress base_step "
+                    f"{saved.get('base_step')} != source base_step "
+                    f"{base_step}; refusing (wrong tag/source?)")
+            start_step = int(saved.get("local_step", 0))
+            if not 0 < start_step <= steps:
+                raise ValueError(
+                    f"resume local_step {start_step} not in "
+                    f"(0, {steps}]; wrong --steps?")
+            # local_step == steps: training finished but the
+            # process died before eval/receipt; loop is empty
+            # and main regenerates weights/receipt from p.
+        else:
+            start_step = saved["step"]
         p, m, v = saved["p"], saved["m"], saved["v"]
-        losses, start_step = saved["losses"], saved["step"]
+        losses = saved["losses"]
         rng_data.bit_generator.state = saved["rng_state"]
-        print(f"resumed at step {start_step}", flush=True)
+        print(f"resumed at local step {start_step} "
+              f"(global {base_step + start_step})", flush=True)
     t0 = time.time()
+    if batch_fn is not None:
+        make = lambda: batch_fn(rng_data, batch, seq)
+    else:
+        make = lambda: make_batch(arrays, repos, probs, rng_data,
+                                  batch, seq, row_mix=row_mix,
+                                  middle_weight=middle_weight,
+                                  tokens=tokens)
+    prefetcher = BatchPrefetcher(make, depth=prefetch)
     for step in range(start_step + 1, steps + 1):
-        idx, tgt = make_batch(arrays, repos, probs, rng_data, batch, seq)
-        loss, cache = forward(p, CFG, idx, tgt)
-        g = backward(p, CFG, idx, tgt, cache)
+        batch_out = prefetcher.next()
+        idx, tgt = batch_out[0], batch_out[1]
+        loss_w = batch_out[2] if len(batch_out) > 2 else None
+        if row_mix in ("cycle7", "psm_control") and loss_w is None:
+            raise ValueError(f"{row_mix} batch without loss_weights")
+        loss, cache = forward(p, CFG, idx, tgt, loss_weights=loss_w)
+        g = backward(p, CFG, idx, tgt, cache, loss_weights=loss_w)
         norm = np.sqrt(sum(float((x * x).sum()) for x in g.values()))
         if norm > 1.0:
             for k in g:
                 g[k] = g[k] / norm
-        lr = wsd_lr(step, steps, LR_BASE)
-        mlr = MUON_LR * (lr / LR_BASE)
+        lr = wsd_lr(step, steps, LR_BASE * lr_scale)
+        mlr = MUON_LR * lr_scale * (lr / (LR_BASE * lr_scale))
         for k in p:
             if is_hidden(k):
                 m[k] = 0.95 * m[k] + g[k].astype(np.float32)
@@ -231,19 +482,26 @@ def train_arm(arrays, shares, steps, batch, seq, resume=False):
                 if p[k].ndim == 2:
                     p[k] -= (lr * WD * p[k]).astype(np.float32)
         losses.append(float(loss))
-        if step % 25 == 0 or step == steps:
+        if step % log_every == 0 or step == steps:
             elapsed = time.time() - t0
             done = step - start_step
             eta = elapsed / max(done, 1) * (steps - step)
-            print(f"rust phase1 step {step}/{steps} "
-                  f"loss {np.mean(losses[-25:]):.3f} "
+            print(f"rust phase1 step {base_step + step}/"
+                  f"{base_step + steps} (local {step}/{steps}) "
+                  f"loss {np.mean(losses[-log_every:]):.3f} "
                   f"elapsed {elapsed:.0f}s eta {eta:.0f}s", flush=True)
-        if step % 50 == 0 or step == steps:
-            os.makedirs("checkpoints", exist_ok=True)
-            with open(PROGRESS + ".tmp", "wb") as f:
-                pickle.dump(dict(p=p, m=m, v=v, losses=losses, step=step,
-                                 rng_state=rng_data.bit_generator.state), f)
-            os.replace(PROGRESS + ".tmp", PROGRESS)
+        if step % ckpt_every == 0 or step == steps:
+            parent = os.path.dirname(progress_path)
+            if parent:
+                os.makedirs(parent, exist_ok=True)
+            with open(progress_path + ".tmp", "wb") as f:
+                pickle.dump(dict(
+                    p=p, m=m, v=v, losses=losses,
+                    step=base_step + step, base_step=base_step,
+                    local_step=step, row_mix=row_mix,
+                    rng_state=rng_data.bit_generator.state), f)
+            os.replace(progress_path + ".tmp", progress_path)
+    prefetcher.close()
     return p, losses, time.time() - t0, dict(zip(repos, probs.tolist()))
 
 
@@ -369,13 +627,102 @@ def main():
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--seq", type=int, default=128)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--lr-scale", default="sqrt",
+                    choices=["sqrt", "linear", "none"],
+                    help="LR scaling vs tuned batch 8 (sqrt default)")
+    ap.add_argument("--log-every", type=int, default=25)
+    ap.add_argument("--ckpt-every", type=int, default=50)
+    ap.add_argument("--prefetch", type=int, default=2,
+                    help="batch prefetch depth, 0=inline")
     ap.add_argument("--workspace", default=None,
                     help="folder containing the canonical repos "
                          "(AIO: /media/infektedpc/1TB/Workspace)")
     ap.add_argument("--data-only", action="store_true")
-    ap.add_argument("--receipt", default="rust_phase1_receipt.json")
-    ap.add_argument("--weights", default="weights_rust_phase1.bin")
+    ap.add_argument("--phase2-jsonl", default=None,
+                    help="Strandset JSONL docs (phase2_strandset.py); "
+                         "enables the 30/70 mixed sampler")
+    ap.add_argument("--row-mix", default="legacy",
+                    choices=["legacy", "cycle7", "psm_control"],
+                    help="legacy half L2R/PSM (default), cycle7 "
+                         "L2R2/SPM5/PSM1 + middle-only loss "
+                         "(R prereg, round S), or psm_control "
+                         "matched R2 control (round U)")
+    ap.add_argument("--middle-weight", type=float, default=2.0,
+                    help="cycle7 FIM middle+doc-sep loss weight")
+    ap.add_argument("--local-share", type=float, default=0.3,
+                    help="local fraction of rows with --phase2-jsonl")
+    ap.add_argument("--receipt", default=None,
+                    help="default rust_phase1_receipt.json; "
+                         "continuation derives from --continue-tag")
+    ap.add_argument("--weights", default=None,
+                    help="default weights_rust_phase1.bin; "
+                         "continuation derives from --continue-tag")
+    ap.add_argument("--continue-from", default=None, metavar="PKL",
+                    help="R2 continuation: read-only source "
+                         "progress checkpoint (e.g. the 12k "
+                         "checkpoints/rust_phase1_progress.pkl). "
+                         "--steps then counts ADDITIONAL steps. "
+                         "Outputs go to a tagged namespace and "
+                         "can never clobber the source/phase-1.")
+    ap.add_argument("--continue-tag", default=None,
+                    help="output namespace tag (default "
+                         "r2_cycle7 / r2_psm_control)")
+    ap.add_argument("--continue-optimizer", default="reset",
+                    choices=["reset", "carry"],
+                    help="reset (default): fresh Muon/Adam + "
+                         "fresh WSD over continuation horizon; "
+                         "carry: keep source moments")
+    ap.add_argument("--progress", default=None,
+                    help="continuation progress path override "
+                         "(still no-clobber checked)")
+    ap.add_argument("--npz", default=None,
+                    help="continuation npz path override "
+                         "(still no-clobber checked)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="continuation only: validate source + "
+                         "output plan, print it, write nothing, "
+                         "train nothing")
     args = ap.parse_args()
+    plan = init_state = None
+    if args.dry_run and not args.continue_from:
+        ap.error("--dry-run is continuation-only "
+                 "(needs --continue-from)")
+    if args.continue_from:
+        if args.phase2_jsonl:
+            ap.error("--continue-from + --phase2-jsonl refused: "
+                     "R2 is local-only (R1 fold-in is a "
+                     "separate arm, Erin's pick)")
+        try:
+            plan = plan_continuation(
+                args.continue_from, tag=args.continue_tag,
+                row_mix=args.row_mix, weights=args.weights,
+                receipt=args.receipt, progress=args.progress,
+                npz=args.npz)
+            check_continuation_outputs(plan, resume=args.resume)
+            init_state = load_continuation(args.continue_from)
+        except ValueError as e:
+            ap.error(str(e))
+        print("continuation plan", json.dumps(
+            dict(plan, base_step=init_state["base_step"],
+                 additional_steps=args.steps,
+                 optimizer=args.continue_optimizer,
+                 source_sha256=init_state["source_sha256"]),
+            indent=1), flush=True)
+        if args.dry_run:
+            print("dry-run: source valid, outputs clear, "
+                  "nothing written, nothing trained")
+            return
+        args.weights, args.receipt = plan["weights"], plan["receipt"]
+    else:
+        if args.row_mix == "psm_control":
+            ap.error("--row-mix psm_control is the R2 control; "
+                     "it needs --continue-from")
+        if args.row_mix == "cycle7" and args.resume:
+            ap.error("--row-mix cycle7 --resume without "
+                     "--continue-from refused: that would resume "
+                     "into phase-1 progress with a new recipe")
+        args.weights = args.weights or "weights_rust_phase1.bin"
+        args.receipt = args.receipt or "rust_phase1_receipt.json"
     t_start = time.time()
     manifest = build_manifest(workspace=args.workspace)
     print(f"manifest {manifest['unique_files']} files "
@@ -395,9 +742,32 @@ def main():
           f"{held_chars / max(held_tokens,1):.3f}", flush=True)
     if args.data_only:
         return
+    sampler = None
+    strand = None
+    batch_fn = None
+    progress_path = plan["progress"] if plan else None
+    if args.phase2_jsonl:
+        from phase2_sampler import MixedSampler, load_strandset_jsonl
+        strand = load_strandset_jsonl(args.phase2_jsonl, bpe.encode)
+        sampler = MixedSampler(arrays, manifest["target_shares"],
+                               strand, local_share=args.local_share,
+                               row_mix=args.row_mix,
+                               middle_weight=args.middle_weight,
+                               tokens=bpe.tokens)
+        batch_fn = sampler.make_batch
+        progress_path = "checkpoints/phase2_progress.pkl"
+        print("phase2 sampler", sampler.stats(), flush=True)
     p, losses, secs, sampling = train_arm(
         arrays, manifest["target_shares"], args.steps, args.batch,
-        args.seq, resume=args.resume)
+        args.seq, resume=args.resume, lr_scale_mode=args.lr_scale,
+        log_every=args.log_every, ckpt_every=args.ckpt_every,
+        prefetch=args.prefetch, batch_fn=batch_fn,
+        progress_path=progress_path, row_mix=args.row_mix,
+        middle_weight=args.middle_weight, tokens=bpe.tokens,
+        init_state=init_state,
+        continue_optimizer=args.continue_optimizer)
+    if sampler is not None:
+        print("phase2 sampler final", sampler.stats(), flush=True)
     p32 = {k: x.astype(np.float32) for k, x in p.items()}
     evals = {}
     for repo, splits in arrays.items():
@@ -407,6 +777,15 @@ def main():
                 if ev:
                     evals[f"{repo}_{split}"] = ev
                     print(f"eval {repo}_{split}", ev, flush=True)
+    # Round E: Strandset held bpc reported separately, NEVER in
+    # evals/overall_held (different corpus; phase-1 held stays
+    # comparable across runs with and without --phase2-jsonl).
+    strand_held = None
+    if strand is not None:
+        from phase2_eval import eval_strand_held
+        strand_held = eval_strand_held(p32, bpe, strand, CFG,
+                                       forward)
+        print("eval strandset_held", strand_held, flush=True)
     held_evs = [v for k, v in evals.items() if k.endswith("_held")]
     overall_held = dict(
         bits_per_char=round(
@@ -415,9 +794,11 @@ def main():
         eval_chars=sum(v["eval_chars"] for v in held_evs))
     fim = fim_eval(p32, bpe, arrays)
     samples = sample_completions(p32, bpe)
-    os.makedirs("checkpoints", exist_ok=True)
-    np.savez("checkpoints/rust_phase1.npz",
-             **{("p:" + k): x for k, x in p.items()})
+    npz_path = plan["npz"] if plan else "checkpoints/rust_phase1.npz"
+    parent = os.path.dirname(npz_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    np.savez(npz_path, **{("p:" + k): x for k, x in p.items()})
     export2({k: x.astype(np.float64) for k, x in p.items()}, CFG, bpe,
             args.weights)
     p_back, cfg_back, _ = load2(args.weights)
@@ -429,8 +810,26 @@ def main():
         question="1M tied/RoPE + Rust BPE + FIM proof on local Rust, "
                  "Pluto capped 30%, RustV probe held out?",
         seed=SEED, params=TARGET, cfg=CFG,
+        phase2_sampler=sampler.stats() if sampler else None,
+        strandset_held_eval=strand_held,
         recipe="muon-hidden lr0.02 + adamw beta2=0.95 wd=0.1 + wsd; "
-               "batch half L2R / half PSM FIM (cycle-6 machinery)",
+               + ("batch half L2R / half PSM FIM (cycle-6 machinery)"
+                  if args.row_mix == "legacy" else
+                  "psm_control half L2R / half PSM, cycle7 span "
+                  "geometry, loss everywhere (R2 matched control)"
+                  if args.row_mix == "psm_control" else
+                  "cycle7 L2R2/SPM5/PSM1 per 8, middle-only loss "
+                  f"x{args.middle_weight}, block-aligned spans"),
+        row_mix=args.row_mix, middle_weight=args.middle_weight,
+        continuation=(dict(
+            source=plan["source"], tag=plan["tag"],
+            base_step=init_state["base_step"],
+            additional_steps=args.steps,
+            global_step=init_state["base_step"] + args.steps,
+            optimizer=args.continue_optimizer,
+            source_sha256=init_state["source_sha256"],
+            progress=plan["progress"], npz=plan["npz"])
+            if plan else None),
         steps=args.steps, batch=args.batch, seq=args.seq,
         token_positions=positions,
         corpus=dict(unique_files=manifest["unique_files"],
@@ -464,7 +863,10 @@ def main():
             open(args.weights, "rb").read()).hexdigest(),
         weights_load_verified_params=params_back,
         command=(f"python3 train_rust.py --steps {args.steps} "
-                 f"--batch {args.batch} --seq {args.seq}"),
+                 f"--batch {args.batch} --seq {args.seq}"
+                 + (f" --row-mix {args.row_mix} --continue-from "
+                    f"{plan['source']} --continue-tag {plan['tag']}"
+                    if plan else "")),
         total_seconds=round(time.time() - t_start, 1),
         at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     json.dump(receipt, open(args.receipt, "w"), indent=1)

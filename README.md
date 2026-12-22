@@ -104,3 +104,28 @@ repetitive/wrong (`let mut c = [1;` loops, emulator identifiers
 leaking into generic prompts) -- expected at 0.057 epoch / 1M
 params. Receipt: `rust_phase1_receipt.json`. Next: AIO 3,000-step
 run (AIO.md), then phase-2 data decision.
+
+## Quantization eval (2026-12-22, sandbox 600-step weights)
+Post-hoc rounding, no retrain (`quantize_eval.py`, receipt
+`quantize_receipt.json`; held splits capped 8,192 tokens each,
+identical windows per variant, fp32 capped held 2.2691 vs
+receipt full 2.215): int8 per-channel 4.10MB -> 1.07MB,
+delta +0.0001 bpc (free); int4 per-channel -> 0.56MB,
++0.0174; int2 +1.36 and 1-bit +0.91 (destroyed post-hoc,
+needs quantization-aware training). Same verdict as
+tok-ai-mini: ship int8 per-channel. Rerun on AIO
+3,000/12,000-step weights for shipping numbers -- sandbox
+weights are only the 600-step proof.
+
+## Phase-2 Strandset prep + int8 pack (2026-12-22, local)
+
+`PHASE2.md` + `phase2_strandset.py`: Strandset-Rust-v1
+(Apache-2.0, public) extract/FIM/dedupe/compile-tier/split
+pipeline, dry-run on synthetic fixture + real 100-row rows-API
+sample (84/100 kept, ~135 est tokens/doc; 103.8MB parquet NOT
+downloaded). Budget options in PHASE2.md; recommended first
+phase-2 run is 10M positions (30% local / 70% public), Erin's
+call. Compile tier A unproven (no sandbox rustc).
+`int8_pack.py` + `INT8_PACK.md`: TOKGPTQ2 per-channel pack,
+phase1 weights 4,104,604 -> 1,065,094 bytes; rerun bench on AIO
+12,000-step weights for shipping numbers. Nothing pushed.

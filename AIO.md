@@ -95,3 +95,12 @@ says to move them.
   below ~5.4 by step 25 and ~4.0 by step 150 (sandbox numbers).
 - Out of memory — shouldn't happen (model 1M params, encoded
   corpus ~90MB); close Pluto/browser tabs and resume.
+
+## Fast trainer (2026-12-22, local, not pushed)
+Do NOT pull while a train is running (bash reads run_aio.sh).
+After current run finishes + pull: Muon NS float32, RoPE fp32,
+batch prefetch, cadence options, OpenBLAS threads=4 exported.
+Next run: `BATCH=32 STEPS=3000 ./run_aio.sh train`
+(= equal tokens to 12000 steps x batch8, LR sqrt-scaled x2).
+Equal-token comparison vs old shape is the honest speedup test;
+watch loss first 50 steps at new LR scale.

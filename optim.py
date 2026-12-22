@@ -13,9 +13,14 @@ def is_hidden(k):
 
 
 def newton_schulz(g, steps=5):
-    """Orthogonalize g (Muon). Coefficients from Keller Jordan's Muon."""
+    """Orthogonalize g (Muon). Coefficients from Keller Jordan's Muon.
+
+    float32 (was float64): NS was ~39% of step time in fp64;
+    fp32 max-abs diff vs fp64 measured 3.7e-05 on real grads,
+    far below update noise. Muon reference runs bf16/fp32.
+    """
     a, b, c = 3.4445, -4.7750, 2.0315
-    x = g.astype(np.float64)
+    x = g.astype(np.float32)
     transposed = x.shape[0] > x.shape[1]
     if transposed:
         x = x.T

@@ -1,0 +1,43 @@
+{
+ "weights": "weights_rust_phase1.bin",
+ "pack": "weights_rust_phase1.int8.bin",
+ "params": 1024000,
+ "cfg": {
+  "vocab": 771,
+  "d": 224,
+  "layers": 2,
+  "heads": 7,
+  "ctx": 256,
+  "mlp": 496,
+  "rope": 1,
+  "tied": 1,
+  "act": "relu",
+  "rms": 0
+ },
+ "fp32_bytes": 4104604,
+ "int8_bytes": 1065094,
+ "ratio": 3.854,
+ "max_abs_err_overall": 0.00229655671864748,
+ "max_abs_err_by_tensor": {
+  "tok_emb": 0.002297,
+  "l0.wqkv": 0.000857,
+  "l0.wo": 0.000803,
+  "l0.w1": 0.001197,
+  "l0.w2": 0.001674,
+  "l1.wqkv": 0.001169,
+  "l1.wo": 0.001229,
+  "l1.w1": 0.00106,
+  "l1.w2": 0.002259
+ },
+ "logits_maxdiff_seq128": 0.062330007553100586,
+ "logits_argmax_same": true,
+ "load_median_s": {
+  "fp32": 0.0224,
+  "int8": 0.0155
+ },
+ "forward_median_s_seq128_batch1": {
+  "fp32": 0.1007,
+  "int8_dequant": 0.1672
+ },
+ "note": "compute stays float32 after dequant-on-load; win is size/load/embedding, not forward speed; quality delta in quantize_receipt.json (int8-channel ~free)"
+}

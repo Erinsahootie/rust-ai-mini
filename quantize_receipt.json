@@ -1,0 +1,64 @@
+{
+ "weights": "weights_rust_phase1.bin",
+ "cap_tokens_per_split": 8192,
+ "header_overhead_bytes": 8604,
+ "rows": [
+  {
+   "variant": "fp32",
+   "payload_bytes": 4096000,
+   "file_bytes_est": 4104604,
+   "held_bpc": 2.2691,
+   "rustv_probe_bpc": 2.5274,
+   "delta_held_bpc": 0.0
+  },
+  {
+   "variant": "int8-tensor",
+   "payload_bytes": 1040452,
+   "file_bytes_est": 1049056,
+   "held_bpc": 2.271,
+   "rustv_probe_bpc": 2.5292,
+   "delta_held_bpc": 0.0019
+  },
+  {
+   "variant": "int8-channel",
+   "payload_bytes": 1056428,
+   "file_bytes_est": 1065032,
+   "held_bpc": 2.2692,
+   "rustv_probe_bpc": 2.5278,
+   "delta_held_bpc": 0.0001
+  },
+  {
+   "variant": "int4-tensor",
+   "payload_bytes": 531188,
+   "file_bytes_est": 539792,
+   "held_bpc": 2.3877,
+   "rustv_probe_bpc": 2.6832,
+   "delta_held_bpc": 0.1186
+  },
+  {
+   "variant": "int4-channel",
+   "payload_bytes": 547164,
+   "file_bytes_est": 555768,
+   "held_bpc": 2.2865,
+   "rustv_probe_bpc": 2.5444,
+   "delta_held_bpc": 0.0174
+  },
+  {
+   "variant": "int2-channel",
+   "payload_bytes": 292532,
+   "file_bytes_est": 301136,
+   "held_bpc": 3.6326,
+   "rustv_probe_bpc": 4.0846,
+   "delta_held_bpc": 1.3635
+  },
+  {
+   "variant": "1bit-channel",
+   "payload_bytes": 165216,
+   "file_bytes_est": 173820,
+   "held_bpc": 3.1765,
+   "rustv_probe_bpc": 3.5836,
+   "delta_held_bpc": 0.9074
+  }
+ ],
+ "note": "sandbox 600-step weights; rerun on AIO weights for shipping numbers"
+}

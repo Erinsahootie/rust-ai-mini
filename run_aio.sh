@@ -13,6 +13,15 @@ set -u
 cd "$(dirname "$0")"
 WS="${RUST_AI_MINI_WORKSPACE:-/media/infektedpc/1TB/Workspace}"
 STEPS="${STEPS:-3000}"
+BATCH="${BATCH:-8}"
+LOG_EVERY="${LOG_EVERY:-25}"
+CKPT_EVERY="${CKPT_EVERY:-50}"
+LR_SCALE="${LR_SCALE:-sqrt}"
+# OpenBLAS threads: AIO i5-4590S = 4 physical cores. Must be set
+# before python3/numpy import. Do not oversubscribe.
+export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-4}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
+export MKL_NUM_THREADS="${MKL_NUM_THREADS:-4}"
 MODE="${1:-check}"
 if [ "${2:-}" != "" ]; then STEPS="$2"; fi
 
@@ -42,9 +51,11 @@ fi
 
 RESUME=""
 if [ "$MODE" = "resume" ]; then RESUME="--resume"; fi
-echo "== training $STEPS steps (batch 8 seq 128, checkpoint every 50) =="
-echo "interrupt any time; resume with: STEPS=$STEPS ./run_aio.sh resume"
-python3 train_rust.py --steps "$STEPS" --batch 8 --seq 128 \
+echo "== training $STEPS steps (batch $BATCH seq 128, checkpoint every $CKPT_EVERY, lr-scale $LR_SCALE, blas threads $OPENBLAS_NUM_THREADS) =="
+echo "interrupt any time; resume with: STEPS=$STEPS BATCH=$BATCH ./run_aio.sh resume"
+python3 train_rust.py --steps "$STEPS" --batch "$BATCH" --seq 128 \
+  --lr-scale "$LR_SCALE" --log-every "$LOG_EVERY" \
+  --ckpt-every "$CKPT_EVERY" \
   --workspace "$WS" $RESUME 2>&1 | tee -a rust_aio.log
 STATUS=${PIPESTATUS[0]}
 if [ "$STATUS" -eq 0 ]; then

@@ -3,3 +3,4 @@ __pycache__/
 weights*.bin
 checkpoints/
 encoded/
+phase2_data/
