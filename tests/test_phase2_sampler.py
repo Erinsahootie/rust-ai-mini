@@ -144,6 +144,23 @@ def test_real_sample100_loads_and_mixes():
     assert st["counts"].get("strand_fim_fallback_l2r", 0) == 0, st
 
 
+def test_probe_only_repo_skipped_not_keyerror():
+    # encode_all shape on the box: RustV is probe-only, no "train"
+    # key. MixedSampler must skip it, not KeyError: 'train'.
+    strand = load_strandset_jsonl(_jsonl(_docs()), enc)
+    rng = np.random.default_rng(0)
+    local = {"pluto": {"train": rng.integers(1, 90, 200000),
+                       "held": rng.integers(1, 90, 5000)},
+             "rustv": {"probe": rng.integers(1, 90, 5000)},
+             "empty": {"train": np.array([], dtype=np.int64)},
+             "none": {"train": None}}
+    s = MixedSampler(local, {"pluto": 0.3}, strand, local_share=0.3)
+    assert s.repos == ["pluto"], s.repos
+    assert "rustv" not in s.arrays
+    idx, tgt = s.make_batch(rng, 32, 128)
+    assert idx.shape == tgt.shape == (32, 128)
+
+
 def test_share_edges():
     s, _ = _sampler(local_share=1.0)
     rng = np.random.default_rng(0)

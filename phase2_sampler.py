@@ -477,7 +477,9 @@ class MixedSampler:
     """make_batch-compatible: sampler(rng, batch, seq) -> (idx, tgt).
 
     local_arrays: {repo: {"train": np.array}} (phase-1 shape) or
-    {repo: np.array}. local_shares: {repo: share} (target_shares).
+    {repo: np.array}. Repos with only held/probe splits (e.g. the
+    RustV probe) have no train array and are skipped, never sampled.
+    local_shares: {repo: share} (target_shares).
     """
 
     def __init__(self, local_arrays, local_shares, strand,
@@ -497,7 +499,11 @@ class MixedSampler:
         self.strand = strand
         self.arrays = {}
         for repo, splits in local_arrays.items():
-            arr = splits["train"] if isinstance(splits, dict) else splits
+            # encode_all returns every split a repo has; probe/held-
+            # only repos (RustV) have no "train" key. Skip those --
+            # they must never be sampled for training anyway.
+            arr = splits.get("train") if isinstance(splits, dict) \
+                else splits
             if arr is not None and len(arr) > 0:
                 self.arrays[repo] = arr
         repos = [r for r in local_shares
