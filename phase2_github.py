@@ -23,6 +23,7 @@ from collections import Counter
 ROOT=os.path.join(os.path.dirname(__file__),'phase2_data/github_repos')
 OUT=os.path.join(os.path.dirname(__file__),'phase2_data/github_rust.jsonl')
 MAN=os.path.join(os.path.dirname(__file__),'corpus_manifest.json')
+RECEIPT=os.path.join(os.path.dirname(__file__),'phase2_github_receipt.json')
 TRAIN_CAP_CHARS=2_500_000
 LICENSE={'serde':'MIT OR Apache-2.0','anyhow':'MIT OR Apache-2.0','thiserror':'MIT OR Apache-2.0','clap':'MIT OR Apache-2.0','ripgrep':'Unlicense OR MIT','fd':'MIT OR Apache-2.0','bat':'MIT OR Apache-2.0','hyperfine':'MIT OR Apache-2.0','rand':'MIT OR Apache-2.0','image':'MIT OR Apache-2.0','egui':'MIT OR Apache-2.0','wgpu':'MIT OR Apache-2.0','tokio':'MIT','hyper':'MIT','reqwest':'MIT OR Apache-2.0','regex':'MIT OR Apache-2.0'}
 EXCL={'.git','target','tests','test','fixtures','examples','benches','fuzz','vendor','third-party'}
@@ -75,6 +76,6 @@ def main():
     with open(OUT,'w') as f:
         for d in docs: f.write(json.dumps(d)+'\n')
     receipt=dict(train_cap_chars_per_repo=TRAIN_CAP_CHARS,repos=per,docs=len(docs),train_docs=sum(d['split']=='train' for d in docs),held_docs=sum(d['split']=='held' for d in docs),chars=sum(d['chars'] for d in docs),train_chars=sum(d['chars'] for d in docs if d['split']=='train'),held_chars=sum(d['chars'] for d in docs if d['split']=='held'),est_tokens=sum(d['est_tokens'] for d in docs),stats=dict(stats),out=OUT)
-    json.dump(receipt,open(os.path.join(os.path.dirname(__file__),'phase2_github_receipt.json'),'w'),indent=1)
+    json.dump(receipt,open(RECEIPT,'w'),indent=1)
     print(json.dumps(receipt,indent=1))
 if __name__=='__main__': main()
