@@ -1,0 +1,133 @@
+{
+ "strip_comments": true,
+ "train_cap_chars_per_repo": 2500000,
+ "repos": {
+  "anyhow": {
+   "train_docs": 22,
+   "train_chars": 105245,
+   "license": "MIT OR Apache-2.0"
+  },
+  "bat": {
+   "train_docs": 76,
+   "train_chars": 406025,
+   "held_docs": 6,
+   "held_chars": 43502,
+   "license": "MIT OR Apache-2.0"
+  },
+  "clap": {
+   "train_docs": 154,
+   "train_chars": 761004,
+   "held_docs": 17,
+   "held_chars": 97212,
+   "license": "MIT OR Apache-2.0"
+  },
+  "egui": {
+   "train_docs": 473,
+   "train_chars": 2499992,
+   "held_docs": 46,
+   "held_chars": 269649,
+   "capped_docs": 102,
+   "capped_chars": 534956,
+   "license": "MIT OR Apache-2.0"
+  },
+  "fd": {
+   "train_docs": 31,
+   "train_chars": 155093,
+   "license": "MIT OR Apache-2.0"
+  },
+  "hyper": {
+   "train_docs": 102,
+   "train_chars": 569538,
+   "held_docs": 2,
+   "held_chars": 10665,
+   "license": "MIT"
+  },
+  "hyperfine": {
+   "train_docs": 48,
+   "train_chars": 190458,
+   "held_docs": 4,
+   "held_chars": 22895,
+   "license": "MIT OR Apache-2.0"
+  },
+  "image": {
+   "train_docs": 155,
+   "train_chars": 1016302,
+   "held_docs": 9,
+   "held_chars": 64828,
+   "license": "MIT OR Apache-2.0"
+  },
+  "rand": {
+   "held_docs": 5,
+   "held_chars": 31222,
+   "train_docs": 37,
+   "train_chars": 191366,
+   "license": "MIT OR Apache-2.0"
+  },
+  "regex": {
+   "train_docs": 326,
+   "train_chars": 2000419,
+   "held_docs": 12,
+   "held_chars": 66507,
+   "license": "MIT OR Apache-2.0"
+  },
+  "reqwest": {
+   "train_docs": 72,
+   "train_chars": 388086,
+   "held_docs": 11,
+   "held_chars": 76908,
+   "license": "MIT OR Apache-2.0"
+  },
+  "ripgrep": {
+   "train_docs": 193,
+   "train_chars": 1202609,
+   "held_docs": 4,
+   "held_chars": 18305,
+   "license": "Unlicense OR MIT"
+  },
+  "serde": {
+   "train_docs": 115,
+   "train_chars": 649691,
+   "held_docs": 4,
+   "held_chars": 8666,
+   "license": "MIT OR Apache-2.0"
+  },
+  "thiserror": {
+   "train_docs": 24,
+   "train_chars": 91079,
+   "license": "MIT OR Apache-2.0"
+  },
+  "tokio": {
+   "train_docs": 512,
+   "train_chars": 1860445,
+   "held_docs": 29,
+   "held_chars": 83803,
+   "license": "MIT"
+  },
+  "wgpu": {
+   "train_docs": 360,
+   "train_chars": 2499803,
+   "held_docs": 70,
+   "held_chars": 362003,
+   "capped_docs": 1102,
+   "capped_chars": 6677740,
+   "license": "MIT OR Apache-2.0"
+  }
+ },
+ "docs": 2919,
+ "train_docs": 2700,
+ "held_docs": 219,
+ "chars": 15743320,
+ "train_chars": 14587155,
+ "held_chars": 1156165,
+ "est_tokens": 7078925,
+ "stats": {
+  "chars_removed_by_strip": 11998077,
+  "too_small": 52,
+  "too_small_after_strip": 66,
+  "capped_docs": 1204,
+  "capped_chars": 7212696,
+  "nonascii": 17,
+  "dup_within": 1
+ },
+ "out": "phase2_data/github_rust_nocomments.jsonl"
+}

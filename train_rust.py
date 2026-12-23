@@ -122,13 +122,52 @@ def plan_continuation(source, tag=None, row_mix="cycle7",
     return plan
 
 
+def _check_tagged_outputs(plan, source=None):
+    protected = {_real(x) for x in PROTECTED_OUTPUTS}
+    protected_names = {os.path.basename(x) for x in PROTECTED_OUTPUTS}
+    seen = {}
+    for key in ("progress", "weights", "receipt", "npz"):
+        rp = _real(plan[key])
+        if source and rp == _real(source):
+            raise ValueError(f"{key} output {plan[key]} is the "
+                             "continuation source; refusing")
+        if rp in protected or os.path.basename(rp) in protected_names:
+            raise ValueError(f"{key} output {plan[key]} is a "
+                             "protected phase-1/phase-2 path; refusing")
+        if rp in seen:
+            raise ValueError(f"{key} output {plan[key]} duplicates "
+                             f"{seen[rp]} output; refusing")
+        seen[rp] = key
+    return plan
+
+
+def plan_fresh(tag, weights=None, receipt=None, progress=None,
+               npz=None, phase2_jsonl=None):
+    """Pure path plan for a FRESH tagged run (random init,
+    github-only arm). Same no-clobber rules as a continuation:
+    outputs live in the tag namespace and can never resolve
+    onto phase-1/phase-2 protected paths. No file writes."""
+    if not tag or not _TAG_RE.match(tag):
+        raise ValueError(f"fresh tag {tag!r}: [a-z0-9_-], <=41")
+    plan = dict(
+        source=None, tag=tag, fresh=True,
+        phase2_jsonl=str(phase2_jsonl) if phase2_jsonl else None,
+        progress=progress or f"checkpoints/{tag}_progress.pkl",
+        weights=weights or f"weights_rust_{tag}.bin",
+        receipt=receipt or f"rust_{tag}_receipt.json",
+        npz=npz or f"checkpoints/rust_{tag}.npz")
+    return _check_tagged_outputs(plan)
+
+
 def resolve_progress_path(plan, phase2_jsonl):
     """Where training progress checkpoints go. A continuation
     always uses its tagged plan progress -- including the
     phase2_github arm, which must never fall back to the
     fresh phase-2 checkpoints/phase2_progress.pkl (or the
-    phase-1 PROGRESS). Fresh phase-2 keeps phase2_progress;
-    fresh local-only keeps None (-> PROGRESS in train_arm)."""
+    phase-1 PROGRESS). A fresh-tag plan likewise uses its
+    tagged progress. Untagged fresh phase-2 keeps
+    phase2_progress; fresh local-only keeps None
+    (-> PROGRESS in train_arm)."""
     if plan is not None:
         return plan["progress"]
     if phase2_jsonl:
@@ -146,9 +185,9 @@ def check_continuation_outputs(plan, resume=False):
                 if os.path.exists(plan[k])]
     if existing and not resume:
         raise ValueError(
-            f"continuation outputs already exist {existing}; "
+            f"tagged outputs already exist {existing}; "
             "refusing to clobber -- use --resume to continue "
-            "that run or a new --continue-tag")
+            "that run or a new tag")
     if resume and existing and not os.path.exists(plan["progress"]):
         raise ValueError(
             f"--resume but no progress file {plan['progress']} "
@@ -466,7 +505,11 @@ def train_arm(arrays, shares, steps, batch, seq, resume=False,
             # process died before eval/receipt; loop is empty
             # and main regenerates weights/receipt from p.
         else:
-            start_step = saved["step"]
+            start_step = int(saved["step"])
+            if not 0 < start_step <= steps:
+                raise ValueError(
+                    f"resume step {start_step} not in "
+                    f"(0, {steps}]; wrong --steps?")
         p, m, v = saved["p"], saved["m"], saved["v"]
         losses = saved["losses"]
         rng_data.bit_generator.state = saved["rng_state"]
@@ -710,20 +753,34 @@ def main():
                          "fresh WSD over continuation horizon; "
                          "carry: keep source moments")
     ap.add_argument("--progress", default=None,
-                    help="continuation progress path override "
+                    help="tagged progress path override "
                          "(still no-clobber checked)")
     ap.add_argument("--npz", default=None,
-                    help="continuation npz path override "
+                    help="tagged npz path override "
                          "(still no-clobber checked)")
+    ap.add_argument("--fresh-tag", default=None,
+                    help="FRESH random-init tagged arm (github-"
+                         "only): requires --phase2-jsonl and "
+                         "--local-share 0; outputs go to the tag "
+                         "namespace (weights_rust_<tag>.bin, "
+                         "rust_<tag>_receipt.json, checkpoints/"
+                         "<tag>_progress.pkl, checkpoints/"
+                         "rust_<tag>.npz) and can never clobber "
+                         "phase-1/24k or phase2_github outputs; "
+                         "existing tagged outputs refuse unless "
+                         "--resume. Mutually exclusive with "
+                         "--continue-from")
     ap.add_argument("--dry-run", action="store_true",
-                    help="continuation only: validate source + "
-                         "output plan, print it, write nothing, "
-                         "train nothing")
+                    help="validate source/tagged output plan, "
+                         "print it, write nothing, train nothing "
+                         "(needs --continue-from or --fresh-tag)")
     args = ap.parse_args()
-    plan = init_state = None
-    if args.dry_run and not args.continue_from:
-        ap.error("--dry-run is continuation-only "
-                 "(needs --continue-from)")
+    plan = fresh_plan = init_state = None
+    if args.dry_run and not (args.continue_from or args.fresh_tag):
+        ap.error("--dry-run needs --continue-from or --fresh-tag")
+    if args.fresh_tag and args.continue_from:
+        ap.error("--fresh-tag and --continue-from are mutually "
+                 "exclusive (fresh random init vs continuation)")
     if args.continue_from:
         if args.phase2_jsonl and not (
                 os.path.isfile(args.phase2_jsonl)
@@ -755,6 +812,43 @@ def main():
                   "nothing written, nothing trained")
             return
         args.weights, args.receipt = plan["weights"], plan["receipt"]
+    elif args.fresh_tag:
+        if not args.phase2_jsonl:
+            ap.error("--fresh-tag is the github-only arm; it "
+                     "needs --phase2-jsonl")
+        if args.local_share != 0:
+            ap.error("--fresh-tag github-only arm requires "
+                     f"--local-share 0 (got {args.local_share}); "
+                     "local rows would train on Joel's repos")
+        if not (os.path.isfile(args.phase2_jsonl)
+                and os.path.getsize(args.phase2_jsonl) > 0):
+            ap.error(f"--phase2-jsonl {args.phase2_jsonl} missing "
+                     "or empty; build it first "
+                     "(github_only_nocomments_aio.sh) -- it is "
+                     "gitignored, a pull does not bring it")
+        if args.row_mix == "psm_control":
+            ap.error("--row-mix psm_control is the R2 control; "
+                     "it needs --continue-from")
+        try:
+            fresh_plan = plan_fresh(
+                args.fresh_tag, weights=args.weights,
+                receipt=args.receipt, progress=args.progress,
+                npz=args.npz, phase2_jsonl=args.phase2_jsonl)
+            check_continuation_outputs(fresh_plan,
+                                       resume=args.resume)
+        except ValueError as e:
+            ap.error(str(e))
+        print("fresh plan", json.dumps(
+            dict(fresh_plan, steps=args.steps, batch=args.batch,
+                 seq=args.seq, local_share=args.local_share,
+                 positions=args.steps * args.batch * args.seq),
+            indent=1), flush=True)
+        if args.dry_run:
+            print("dry-run: fresh tagged outputs clear, "
+                  "nothing written, nothing trained")
+            return
+        args.weights, args.receipt = (fresh_plan["weights"],
+                                      fresh_plan["receipt"])
     else:
         if args.row_mix == "psm_control":
             ap.error("--row-mix psm_control is the R2 control; "
@@ -797,7 +891,8 @@ def main():
     sampler = None
     strand = None
     batch_fn = None
-    progress_path = resolve_progress_path(plan, args.phase2_jsonl)
+    progress_path = resolve_progress_path(plan or fresh_plan,
+                                          args.phase2_jsonl)
     if args.phase2_jsonl:
         from phase2_sampler import MixedSampler, load_strandset_jsonl
         strand = load_strandset_jsonl(args.phase2_jsonl, bpe.encode)
@@ -846,7 +941,8 @@ def main():
         eval_chars=sum(v["eval_chars"] for v in held_evs))
     fim = fim_eval(p32, bpe, arrays)
     samples = sample_completions(p32, bpe)
-    npz_path = plan["npz"] if plan else "checkpoints/rust_phase1.npz"
+    tagged = plan or fresh_plan
+    npz_path = tagged["npz"] if tagged else "checkpoints/rust_phase1.npz"
     parent = os.path.dirname(npz_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
@@ -888,6 +984,12 @@ def main():
             source_sha256=init_state["source_sha256"],
             progress=plan["progress"], npz=plan["npz"])
             if plan else None),
+        fresh=(dict(tag=fresh_plan["tag"], random_init=True,
+                    phase2_jsonl=fresh_plan["phase2_jsonl"],
+                    local_share=args.local_share,
+                    progress=fresh_plan["progress"],
+                    npz=fresh_plan["npz"])
+               if fresh_plan else None),
         steps=args.steps, batch=args.batch, seq=args.seq,
         token_positions=positions,
         corpus=dict(unique_files=manifest["unique_files"],
@@ -928,19 +1030,25 @@ def main():
                  + (f" --row-mix {args.row_mix} --continue-from "
                     f"{plan['source']} --continue-tag {plan['tag']}"
                     if plan else "")
+                 + (f" --fresh-tag {fresh_plan['tag']}"
+                    if fresh_plan else "")
                  + (f" --workspace {args.workspace}"
                     if args.workspace else "")),
         total_seconds=round(time.time() - t_start, 1),
         at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     json.dump(receipt, open(args.receipt, "w"), indent=1)
-    print(f"VERDICT phase1 proof done: held bpc "
+    label = (plan or fresh_plan or {}).get("tag", "phase1")
+    print(f"VERDICT {label} done: local held bpc "
           f"{overall_held['bits_per_char']}, rustv probe "
           f"{evals.get('rustv_probe', {}).get('bits_per_char')}, "
           f"FIM middle NLL "
           f"{fim['teacher_forced']['fim']['middle_nll_per_token']} vs "
           f"L2R {fim['teacher_forced']['l2r']['middle_nll_per_token']}, "
           f"positions {positions} = {receipt['corpus']['est_epochs']} "
-          f"epoch of {unique_train} unique train tokens")
+          f"epoch of {unique_train} unique train tokens"
+          + (f", github held bpc "
+             f"{strand_held['bits_per_char']}"
+             if strand_held else ""))
 
 
 if __name__ == "__main__":
