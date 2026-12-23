@@ -1,0 +1,134 @@
+{
+ "train_cap_chars_per_repo": 2500000,
+ "repos": {
+  "anyhow": {
+   "train_docs": 26,
+   "train_chars": 149491,
+   "license": "MIT OR Apache-2.0"
+  },
+  "bat": {
+   "train_docs": 84,
+   "train_chars": 468072,
+   "held_docs": 7,
+   "held_chars": 51473,
+   "license": "MIT OR Apache-2.0"
+  },
+  "clap": {
+   "train_docs": 212,
+   "train_chars": 1245586,
+   "held_docs": 22,
+   "held_chars": 149025,
+   "license": "MIT OR Apache-2.0"
+  },
+  "egui": {
+   "train_docs": 423,
+   "train_chars": 2499702,
+   "held_docs": 63,
+   "held_chars": 411527,
+   "capped_docs": 302,
+   "capped_chars": 1793734,
+   "license": "MIT OR Apache-2.0"
+  },
+  "fd": {
+   "train_docs": 36,
+   "train_chars": 197792,
+   "license": "MIT OR Apache-2.0"
+  },
+  "hyper": {
+   "train_docs": 134,
+   "train_chars": 764403,
+   "held_docs": 4,
+   "held_chars": 20230,
+   "license": "MIT"
+  },
+  "hyperfine": {
+   "train_docs": 51,
+   "train_chars": 209085,
+   "held_docs": 4,
+   "held_chars": 24372,
+   "license": "MIT OR Apache-2.0"
+  },
+  "image": {
+   "train_docs": 212,
+   "train_chars": 1364399,
+   "held_docs": 13,
+   "held_chars": 96672,
+   "license": "MIT OR Apache-2.0"
+  },
+  "rand": {
+   "held_docs": 7,
+   "held_chars": 45140,
+   "train_docs": 53,
+   "train_chars": 320513,
+   "license": "MIT OR Apache-2.0"
+  },
+  "regex": {
+   "train_docs": 358,
+   "train_chars": 2499891,
+   "held_docs": 23,
+   "held_chars": 163974,
+   "capped_docs": 281,
+   "capped_chars": 1982053,
+   "license": "MIT OR Apache-2.0"
+  },
+  "reqwest": {
+   "train_docs": 94,
+   "train_chars": 582596,
+   "held_docs": 11,
+   "held_chars": 82146,
+   "license": "MIT OR Apache-2.0"
+  },
+  "ripgrep": {
+   "train_docs": 260,
+   "train_chars": 1700269,
+   "held_docs": 6,
+   "held_chars": 29719,
+   "license": "Unlicense OR MIT"
+  },
+  "serde": {
+   "train_docs": 138,
+   "train_chars": 839296,
+   "held_docs": 4,
+   "held_chars": 12868,
+   "license": "MIT OR Apache-2.0"
+  },
+  "thiserror": {
+   "train_docs": 24,
+   "train_chars": 104134,
+   "license": "MIT OR Apache-2.0"
+  },
+  "tokio": {
+   "train_docs": 477,
+   "train_chars": 2499713,
+   "held_docs": 43,
+   "held_chars": 167975,
+   "capped_docs": 300,
+   "capped_chars": 1646596,
+   "license": "MIT"
+  },
+  "wgpu": {
+   "train_docs": 344,
+   "train_chars": 2499827,
+   "held_docs": 83,
+   "held_chars": 507862,
+   "capped_docs": 1469,
+   "capped_chars": 9826745,
+   "license": "MIT OR Apache-2.0"
+  }
+ },
+ "docs": 3216,
+ "train_docs": 2926,
+ "held_docs": 290,
+ "chars": 19707752,
+ "train_chars": 17944769,
+ "held_chars": 1762983,
+ "est_tokens": 8861574,
+ "stats": {
+  "too_small": 52,
+  "capped_docs": 2352,
+  "capped_chars": 15249128,
+  "nonascii": 17,
+  "dup_within": 1
+ },
+ "out": "/home/hatch/workspace/rust-ai-mini/phase2_data/github_rust.jsonl"
+}

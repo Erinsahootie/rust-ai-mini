@@ -70,22 +70,36 @@ def _real(path):
 
 def plan_continuation(source, tag=None, row_mix="cycle7",
                       weights=None, receipt=None, progress=None,
-                      npz=None):
-    """Pure path plan for an R2 continuation. No file writes.
+                      npz=None, phase2_jsonl=None):
+    """Pure path plan for a continuation. No file writes.
 
-    Default tag/outputs derive from the arm (r2_cycle7 /
-    r2_psm_control); explicit outputs are honoured only if
-    they pass the same no-clobber checks. Raises ValueError
-    on any protected/source/duplicate output or bad tag."""
-    if row_mix not in ("cycle7", "psm_control"):
-        raise ValueError(
-            f"continuation row_mix {row_mix!r}: R2 arms are "
-            "cycle7 (bundle) or psm_control (matched control)")
-    tag = f"r2_{row_mix}" if tag is None else tag
+    Arms: R2 local-only (cycle7 bundle / psm_control matched
+    control; default tags r2_cycle7 / r2_psm_control) and the
+    phase-2 data arm (--phase2-jsonl given: legacy half-L2R/
+    half-PSM or cycle7 via MixedSampler, default tag
+    phase2_github; psm_control is local-only, refused there).
+    Explicit outputs are honoured only if they pass the same
+    no-clobber checks. Raises ValueError on any protected/
+    source/duplicate output or bad tag."""
+    if phase2_jsonl:
+        if row_mix not in ("legacy", "cycle7"):
+            raise ValueError(
+                f"phase2 continuation row_mix {row_mix!r}: "
+                "MixedSampler arms are legacy or cycle7 "
+                "(psm_control is the local-only R2 control)")
+        default_tag = "phase2_github"
+    else:
+        if row_mix not in ("cycle7", "psm_control"):
+            raise ValueError(
+                f"continuation row_mix {row_mix!r}: R2 arms are "
+                "cycle7 (bundle) or psm_control (matched control)")
+        default_tag = f"r2_{row_mix}"
+    tag = default_tag if tag is None else tag
     if not _TAG_RE.match(tag):
         raise ValueError(f"continue tag {tag!r}: [a-z0-9_-], <=41")
     plan = dict(
         source=str(source), tag=tag, row_mix=row_mix,
+        phase2_jsonl=str(phase2_jsonl) if phase2_jsonl else None,
         progress=progress or f"checkpoints/{tag}_progress.pkl",
         weights=weights or f"weights_rust_{tag}.bin",
         receipt=receipt or f"rust_{tag}_receipt.json",
@@ -106,6 +120,20 @@ def plan_continuation(source, tag=None, row_mix="cycle7",
                              f"{seen[rp]} output; refusing")
         seen[rp] = key
     return plan
+
+
+def resolve_progress_path(plan, phase2_jsonl):
+    """Where training progress checkpoints go. A continuation
+    always uses its tagged plan progress -- including the
+    phase2_github arm, which must never fall back to the
+    fresh phase-2 checkpoints/phase2_progress.pkl (or the
+    phase-1 PROGRESS). Fresh phase-2 keeps phase2_progress;
+    fresh local-only keeps None (-> PROGRESS in train_arm)."""
+    if plan is not None:
+        return plan["progress"]
+    if phase2_jsonl:
+        return "checkpoints/phase2_progress.pkl"
+    return None
 
 
 def check_continuation_outputs(plan, resume=False):
@@ -372,9 +400,11 @@ def train_arm(arrays, shares, steps, batch, seq, resume=False,
     # (plan_continuation) -- enforced here too: a continuation
     # may never write the phase-1 progress file.
     progress_path = progress_path or PROGRESS
-    if init_state is not None and _real(progress_path) == _real(PROGRESS):
-        raise ValueError("continuation progress_path is the "
-                         "phase-1 checkpoint; refusing")
+    if init_state is not None and _real(progress_path) in (
+            _real(PROGRESS), _real("checkpoints/phase2_progress.pkl")):
+        raise ValueError("continuation progress_path is a "
+                         "protected phase-1/phase-2 checkpoint; "
+                         "refusing (use the tagged plan progress)")
     if continue_optimizer not in ("reset", "carry"):
         raise ValueError(f"continue_optimizer {continue_optimizer!r}")
     if steps < 1:
@@ -639,8 +669,12 @@ def main():
                          "(AIO: /media/infektedpc/1TB/Workspace)")
     ap.add_argument("--data-only", action="store_true")
     ap.add_argument("--phase2-jsonl", default=None,
-                    help="Strandset JSONL docs (phase2_strandset.py); "
-                         "enables the 30/70 mixed sampler")
+                    help="phase-2 JSONL docs (phase2_strandset.py / "
+                         "phase2_github.py); enables the 30/70 mixed "
+                         "sampler. With --continue-from this is the "
+                         "tagged phase2_github continuation arm; "
+                         "WITHOUT it, this is a FRESH run that "
+                         "overwrites the phase-1 weights/receipt/npz")
     ap.add_argument("--row-mix", default="legacy",
                     choices=["legacy", "cycle7", "psm_control"],
                     help="legacy half L2R/PSM (default), cycle7 "
@@ -658,15 +692,18 @@ def main():
                     help="default weights_rust_phase1.bin; "
                          "continuation derives from --continue-tag")
     ap.add_argument("--continue-from", default=None, metavar="PKL",
-                    help="R2 continuation: read-only source "
-                         "progress checkpoint (e.g. the 12k "
-                         "checkpoints/rust_phase1_progress.pkl). "
-                         "--steps then counts ADDITIONAL steps. "
-                         "Outputs go to a tagged namespace and "
-                         "can never clobber the source/phase-1.")
+                    help="continuation: read-only source progress "
+                         "checkpoint (e.g. checkpoints/"
+                         "rust_phase1_progress.pkl). --steps then "
+                         "counts ADDITIONAL steps. Outputs go to a "
+                         "tagged namespace and can never clobber "
+                         "the source/phase-1. Combine with "
+                         "--phase2-jsonl for the phase2_github arm "
+                         "(legacy row-mix allowed there).")
     ap.add_argument("--continue-tag", default=None,
                     help="output namespace tag (default "
-                         "r2_cycle7 / r2_psm_control)")
+                         "r2_cycle7 / r2_psm_control / "
+                         "phase2_github with --phase2-jsonl)")
     ap.add_argument("--continue-optimizer", default="reset",
                     choices=["reset", "carry"],
                     help="reset (default): fresh Muon/Adam + "
@@ -688,16 +725,19 @@ def main():
         ap.error("--dry-run is continuation-only "
                  "(needs --continue-from)")
     if args.continue_from:
-        if args.phase2_jsonl:
-            ap.error("--continue-from + --phase2-jsonl refused: "
-                     "R2 is local-only (R1 fold-in is a "
-                     "separate arm, Erin's pick)")
+        if args.phase2_jsonl and not (
+                os.path.isfile(args.phase2_jsonl)
+                and os.path.getsize(args.phase2_jsonl) > 0):
+            ap.error(f"--phase2-jsonl {args.phase2_jsonl} missing "
+                     "or empty; build it first (phase2_github.py / "
+                     "phase2_github_aio.sh) -- it is gitignored, "
+                     "a pull does not bring it")
         try:
             plan = plan_continuation(
                 args.continue_from, tag=args.continue_tag,
                 row_mix=args.row_mix, weights=args.weights,
                 receipt=args.receipt, progress=args.progress,
-                npz=args.npz)
+                npz=args.npz, phase2_jsonl=args.phase2_jsonl)
             check_continuation_outputs(plan, resume=args.resume)
             init_state = load_continuation(args.continue_from)
         except ValueError as e:
@@ -705,6 +745,8 @@ def main():
         print("continuation plan", json.dumps(
             dict(plan, base_step=init_state["base_step"],
                  additional_steps=args.steps,
+                 local_share=(args.local_share
+                              if args.phase2_jsonl else None),
                  optimizer=args.continue_optimizer,
                  source_sha256=init_state["source_sha256"]),
             indent=1), flush=True)
@@ -723,6 +765,16 @@ def main():
                      "into phase-1 progress with a new recipe")
         args.weights = args.weights or "weights_rust_phase1.bin"
         args.receipt = args.receipt or "rust_phase1_receipt.json"
+        if args.phase2_jsonl:
+            print("WARNING: --phase2-jsonl WITHOUT --continue-from "
+                  "is a FRESH run from random init; at the end it "
+                  f"OVERWRITES {args.weights}, {args.receipt} and "
+                  "checkpoints/rust_phase1.npz (progress: "
+                  "checkpoints/phase2_progress.pkl). To continue "
+                  "the trained model instead, add --continue-from "
+                  "checkpoints/rust_phase1_progress.pkl (tagged "
+                  "phase2_github outputs, nothing clobbered).",
+                  flush=True)
     t_start = time.time()
     manifest = build_manifest(workspace=args.workspace)
     print(f"manifest {manifest['unique_files']} files "
@@ -745,7 +797,7 @@ def main():
     sampler = None
     strand = None
     batch_fn = None
-    progress_path = plan["progress"] if plan else None
+    progress_path = resolve_progress_path(plan, args.phase2_jsonl)
     if args.phase2_jsonl:
         from phase2_sampler import MixedSampler, load_strandset_jsonl
         strand = load_strandset_jsonl(args.phase2_jsonl, bpe.encode)
@@ -755,8 +807,8 @@ def main():
                                middle_weight=args.middle_weight,
                                tokens=bpe.tokens)
         batch_fn = sampler.make_batch
-        progress_path = "checkpoints/phase2_progress.pkl"
         print("phase2 sampler", sampler.stats(), flush=True)
+        print(f"progress checkpoint: {progress_path}", flush=True)
     p, losses, secs, sampling = train_arm(
         arrays, manifest["target_shares"], args.steps, args.batch,
         args.seq, resume=args.resume, lr_scale_mode=args.lr_scale,
@@ -806,7 +858,10 @@ def main():
     assert params_back == TARGET and cfg_back == CFG
     positions = args.steps * args.batch * args.seq
     receipt = dict(
-        phase=1, local_only=True,
+        phase=2 if sampler is not None else 1,
+        local_only=sampler is None,
+        phase2_jsonl=args.phase2_jsonl,
+        local_share=args.local_share if sampler is not None else None,
         question="1M tied/RoPE + Rust BPE + FIM proof on local Rust, "
                  "Pluto capped 30%, RustV probe held out?",
         seed=SEED, params=TARGET, cfg=CFG,
@@ -827,6 +882,9 @@ def main():
             additional_steps=args.steps,
             global_step=init_state["base_step"] + args.steps,
             optimizer=args.continue_optimizer,
+            phase2_jsonl=plan["phase2_jsonl"],
+            local_share=(args.local_share
+                         if plan["phase2_jsonl"] else None),
             source_sha256=init_state["source_sha256"],
             progress=plan["progress"], npz=plan["npz"])
             if plan else None),
@@ -864,9 +922,14 @@ def main():
         weights_load_verified_params=params_back,
         command=(f"python3 train_rust.py --steps {args.steps} "
                  f"--batch {args.batch} --seq {args.seq}"
+                 + (f" --phase2-jsonl {args.phase2_jsonl} "
+                    f"--local-share {args.local_share}"
+                    if args.phase2_jsonl else "")
                  + (f" --row-mix {args.row_mix} --continue-from "
                     f"{plan['source']} --continue-tag {plan['tag']}"
-                    if plan else "")),
+                    if plan else "")
+                 + (f" --workspace {args.workspace}"
+                    if args.workspace else "")),
         total_seconds=round(time.time() - t_start, 1),
         at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     json.dump(receipt, open(args.receipt, "w"), indent=1)
