@@ -129,3 +129,7 @@ call. Compile tier A unproven (no sandbox rustc).
 `int8_pack.py` + `INT8_PACK.md`: TOKGPTQ2 per-channel pack,
 phase1 weights 4,104,604 -> 1,065,094 bytes; rerun bench on AIO
 12,000-step weights for shipping numbers. Nothing pushed.
+
+## Licence
+
+GPL-3.0-or-later (see LICENSE). Training data and dependencies keep their own licences.
